@@ -11,12 +11,12 @@ import lagosImage from "@/assets/images/lagos.jpg";
 import lekkiImage from "@/assets/images/lekki.png";
 import { LocationCard } from "./location-card";
 import { useTranslation } from "@/components/language/use-translation";
+import { useListingStats } from "@/hooks/use-listing-stats";
 
 const LOCATIONS = [
   {
     name: "Kigali",
     country: "Rwanda",
-    homes: 247,
     image: kigaliImage,
     focalPoint: "50% 52%",
     className: "lg:col-span-7",
@@ -24,7 +24,6 @@ const LOCATIONS = [
   {
     name: "Gisenyi",
     country: "Rwanda",
-    homes: 86,
     image: gisenyiImage,
     focalPoint: "50% 52%",
     className: "lg:col-span-5",
@@ -32,7 +31,6 @@ const LOCATIONS = [
   {
     name: "Karongi",
     country: "Rwanda",
-    homes: 54,
     image: karongiImage,
     focalPoint: "50% 54%",
     className: "lg:col-span-4",
@@ -40,7 +38,6 @@ const LOCATIONS = [
   {
     name: "Lagos",
     country: "Nigeria",
-    homes: 412,
     image: lagosImage,
     focalPoint: "50% 50%",
     className: "lg:col-span-4",
@@ -48,7 +45,6 @@ const LOCATIONS = [
   {
     name: "Abuja",
     country: "Nigeria",
-    homes: 196,
     image: abujaImage,
     focalPoint: "50% 52%",
     className: "lg:col-span-4",
@@ -56,7 +52,6 @@ const LOCATIONS = [
   {
     name: "Lekki",
     country: "Nigeria",
-    homes: 173,
     image: lekkiImage,
     focalPoint: "50% 52%",
     className: "lg:col-span-12 lg:min-h-[360px]",
@@ -73,6 +68,7 @@ export function TrendingLocations({
   variant = "page",
 }: TrendingLocationsProps = {}) {
   const { t } = useTranslation();
+  const stats = useListingStats();
   const embedded = variant === "embedded";
 
   return (
@@ -121,6 +117,7 @@ export function TrendingLocations({
             <LocationCard
               key={`${location.country}-${location.name}`}
               {...location}
+              homes={stats.countByPlace(location.name)}
               href={
                 audience === "renter"
                   ? `/renter-dashboard/properties?location=${encodeURIComponent(location.name)}`

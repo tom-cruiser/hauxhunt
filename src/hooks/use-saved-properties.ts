@@ -20,7 +20,17 @@ function isRenter() {
   );
 }
 
-async function loadSaved() {
+// Every listing card mounts this hook; share one request between them.
+let loading: Promise<void> | null = null;
+
+function loadSaved() {
+  loading ??= fetchSaved().finally(() => {
+    loading = null;
+  });
+  return loading;
+}
+
+async function fetchSaved() {
   if (!isRenter()) {
     savedListings = [];
     savedIds = [];

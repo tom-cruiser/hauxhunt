@@ -1,7 +1,7 @@
 "use client";
 
 import { logout } from "@/lib/api/session";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -27,6 +27,16 @@ import {
   useDisplayCurrency,
 } from "@/components/currency/currency-selector";
 import { ListingCard } from "@/components/sections/featured-listings/listing-card";
+import type { MockListing } from "@/data/hero-search-demo";
+import { useSavedProperties } from "@/hooks/use-saved-properties";
+import { useViewingRequests } from "@/hooks/use-viewing-requests";
+import {
+  RENTER_APPLICATIONS,
+  type RenterApplication,
+} from "@/data/renter-applications";
+import { subscribeToOwnerApplications } from "@/lib/owner-data";
+import { fetchListings } from "@/lib/api/listings";
+import { listingImage } from "@/lib/listing-images";
 import { VoiceInputButton } from "@/components/listings/voice-input-button";
 import { TrendingLocations } from "@/components/sections/trending-locations/trending-locations";
 import { useScrolled } from "@/hooks/use-scrolled";
@@ -39,185 +49,83 @@ import { NotificationsDrawer } from "@/components/renter/notifications-drawer";
 import { LanguageSwitcher } from "@/components/language/language-switcher";
 import { useTranslation } from "@/components/language/use-translation";
 import heroImage from "@/assets/images/house-isolated-field.jpg";
-import houseOne from "@/assets/images/house1.jpg";
-import houseTwo from "@/assets/images/house2.jpg";
-import houseThree from "@/assets/images/house3.jpg";
-import houseFour from "@/assets/images/house4.jpg";
-import houseFive from "@/assets/images/house5.jpg";
-import houseSix from "@/assets/images/house6.jpeg";
 import julienProfile from "@/assets/images/julien.jpg";
 import emptyIllustration from "@/assets/images/empty.png";
 
-const LISTINGS = [
-  {
-    id: "kacyiru-2br",
-    titleKey: "renterDashboard.overview.listings.brightTwoBedroom",
-    type: "Apartment",
-    location: "Kacyiru, Kigali",
-    price: "USD 520",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 112,
-    furnished: true,
-    saves: 38,
-    image: houseOne,
-    href: "/properties/kacyiru-2br",
-  },
-  {
-    id: "kibagabaga-modern-family-home",
-    titleKey: "featuredListings.listings.modernFamilyHome",
-    type: "House",
-    location: "Kibagabaga, Kigali",
-    price: "USD 830",
-    bedrooms: 3,
-    bathrooms: 2,
-    area: 186,
-    furnished: false,
-    saves: 62,
-    image: houseTwo,
-    href: "/properties/kibagabaga-modern-family-home",
-  },
-  {
-    id: "nyarutarama-2br",
-    titleKey: "renterDashboard.overview.listings.quietCompoundApartment",
-    type: "Apartment",
-    location: "Nyarutarama, Kigali",
-    price: "USD 660",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 128,
-    furnished: true,
-    saves: 45,
-    image: houseThree,
-    href: "/properties/nyarutarama-2br",
-  },
-  {
-    id: "remera-3br",
-    titleKey: "renterDashboard.overview.listings.gardenFamilyResidence",
-    type: "House",
-    location: "Remera, Kigali",
-    price: "USD 540",
-    bedrooms: 3,
-    bathrooms: 2,
-    area: 164,
-    furnished: false,
-    saves: 27,
-    image: houseFour,
-    href: "/properties/remera-3br",
-  },
-  {
-    id: "maitama-quiet-city-villa",
-    titleKey: "featuredListings.listings.quietCityVilla",
-    type: "Villa",
-    location: "Maitama, Abuja",
-    price: "USD 2,500",
-    bedrooms: 5,
-    bathrooms: 5,
-    area: 310,
-    furnished: false,
-    saves: 81,
-    image: houseFive,
-    href: "/properties/maitama-quiet-city-villa",
-  },
-  {
-    id: "ikoyi-waterfront-apartment",
-    titleKey: "featuredListings.listings.waterfrontApartment",
-    type: "Apartment",
-    location: "Ikoyi, Lagos",
-    price: "USD 1,700",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: 184,
-    furnished: true,
-    saves: 34,
-    image: houseSix,
-    href: "/properties/ikoyi-waterfront-apartment",
-  },
-  {
-    id: "gacuriro-townhouse",
-    titleKey: "renterDashboard.overview.listings.secureCompoundTownhouse",
-    type: "House",
-    location: "Gacuriro, Kigali",
-    price: "USD 920",
-    bedrooms: 4,
-    bathrooms: 3,
-    area: 214,
-    furnished: false,
-    saves: 29,
-    image: houseOne,
-    href: "/properties/wuse-1br",
-  },
-  {
-    id: "kimihurura-city-apartment",
-    titleKey: "renterDashboard.overview.listings.cityViewApartment",
-    type: "Apartment",
-    location: "Kimihurura, Kigali",
-    price: "USD 740",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 132,
-    furnished: true,
-    saves: 51,
-    image: houseTwo,
-    href: "/properties/lekki-2br",
-  },
-  {
-    id: "kigali-heights-studio",
-    titleKey: "renterDashboard.overview.listings.furnishedExecutiveStudio",
-    type: "Studio",
-    location: "Kacyiru, Kigali",
-    price: "USD 410",
-    bedrooms: 1,
-    bathrooms: 1,
-    area: 68,
-    furnished: true,
-    saves: 44,
-    image: houseThree,
-    href: "/properties/ikoyi-3br",
-  },
-  {
-    id: "kanombe-family-house",
-    titleKey: "renterDashboard.overview.listings.spaciousFamilyHouse",
-    type: "House",
-    location: "Kanombe, Kigali",
-    price: "USD 610",
-    bedrooms: 4,
-    bathrooms: 3,
-    area: 226,
-    furnished: false,
-    saves: 23,
-    image: houseFour,
-    href: "/properties/lekki-contemporary-duplex",
-  },
-  {
-    id: "rebero-hillside-home",
-    titleKey: "renterDashboard.overview.listings.hillsideHomeWithViews",
-    type: "House",
-    location: "Rebero, Kigali",
-    price: "USD 1,050",
-    bedrooms: 4,
-    bathrooms: 4,
-    area: 248,
-    furnished: true,
-    saves: 67,
-    image: houseFive,
-    href: "/properties/nyarutarama-garden-penthouse",
-  },
-  {
-    id: "gisenyi-lakefront-residence",
-    titleKey: "featuredListings.listings.lakefrontResidence",
-    type: "House",
-    location: "Gisenyi, Rwanda",
-    price: "USD 590",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 120,
-    furnished: true,
-    saves: 45,
-    image: houseSix,
-    href: "/properties/gisenyi-lakefront-residence",
-  },
-] as const;
+const UPCOMING_VISIT_STATUSES = new Set([
+  "awaiting_confirmation",
+  "confirmed",
+  "new_time_suggested",
+  "reschedule_requested",
+]);
+
+const DATE_LOCALES: Record<string, string> = {
+  en: "en-GB",
+  fr: "fr-FR",
+};
+
+// Browsers ship no Kinyarwanda date names, so they are written out here in
+// the same style as the existing translations ("Ku wa Kabiri, itariki 11 Kanama").
+const RW_WEEKDAYS = ["Ku cyumweru", "Ku wa Mbere", "Ku wa Kabiri", "Ku wa Gatatu", "Ku wa Kane", "Ku wa Gatanu", "Ku wa Gatandatu"];
+const RW_MONTHS = ["Mutarama", "Gashyantare", "Werurwe", "Mata", "Gicurasi", "Kamena", "Nyakanga", "Kanama", "Nzeri", "Ukwakira", "Ugushyingo", "Ukuboza"];
+
+function formatVisitWhen(locale: string, startsAt: string | undefined, date: string, time: string) {
+  const when = new Date(startsAt ?? `${date}T00:00:00`);
+  if (locale === "rw") {
+    const day = `${RW_WEEKDAYS[when.getDay()]}, itariki ${when.getDate()} ${RW_MONTHS[when.getMonth()]}`;
+    if (!startsAt) return `${day} · ${time}`;
+    const clock = `${String(when.getHours()).padStart(2, "0")}:${String(when.getMinutes()).padStart(2, "0")}`;
+    return `${day} · Saa ${clock}`;
+  }
+  const dateLocale = DATE_LOCALES[locale] ?? "en-GB";
+  const day = when.toLocaleDateString(dateLocale, { weekday: "short", day: "numeric", month: "short" });
+  const clock = startsAt
+    ? when.toLocaleTimeString(dateLocale, { hour: "numeric", minute: "2-digit" })
+    : time;
+  return `${day} · ${clock}`;
+}
+
+const APPLICATION_STATUS_KEYS: Record<string, string> = {
+  Draft: "draft",
+  Submitted: "submitted",
+  "Under Review": "underReview",
+  "Action Required": "actionRequired",
+  "Decision Pending": "decisionPending",
+  Approved: "approved",
+  "Not Selected": "notSelected",
+  Completed: "completed",
+  Withdrawn: "withdrawn",
+};
+
+type DashboardListing = {
+  id: string;
+  title: string;
+  type: string;
+  location: string;
+  price: string;
+  bedrooms: number;
+  bathrooms?: number;
+  area?: number;
+  furnished: boolean;
+  image: StaticImageData;
+  href: string;
+};
+
+function toDashboardListing(listing: MockListing): DashboardListing {
+  return {
+    id: listing.id,
+    title: listing.title,
+    type: listing.typeLabel ?? "House",
+    location: listing.location,
+    price: `${listing.currency} ${listing.price.toLocaleString()}`,
+    bedrooms: listing.bedrooms,
+    bathrooms: listing.bathrooms,
+    area: listing.areaM2,
+    furnished: listing.furnished ?? listing.amenities.includes("Furnished"),
+    image: listingImage(listing.id),
+    href: `/properties/${listing.id}`,
+  };
+}
 
 const RENTER_NAV_GROUPS = [
   {
@@ -291,7 +199,7 @@ function subscribeToStorage(callback: () => void) {
 }
 
 export default function RenterDashboardPage() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const router = useRouter();
   // Mock, session-only count (not a real synced inbox) — same source the
   // shared nav bar reads, kept in sync here since this page has its own
@@ -325,7 +233,44 @@ export default function RenterDashboardPage() {
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const voiceTranscriptRef = useRef("");
-  const filteredListings = LISTINGS.filter((listing) => {
+  const [listings, setListings] = useState<DashboardListing[]>([]);
+  const viewings = useViewingRequests();
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const upcomingVisits = viewings
+    .filter(
+      (visit) =>
+        visit.date >= todayKey && UPCOMING_VISIT_STATUSES.has(visit.status),
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const nextVisit = upcomingVisits[0];
+  const [applications, setApplications] = useState<RenterApplication[]>([]);
+  useEffect(() => {
+    const sync = () => setApplications([...RENTER_APPLICATIONS]);
+    sync();
+    return subscribeToOwnerApplications(sync);
+  }, []);
+  const latestApplication = applications.find(
+    (application) =>
+      application.status !== "Draft" && application.status !== "Withdrawn",
+  );
+  const { listings: savedListings } = useSavedProperties();
+  useEffect(() => {
+    let cancelled = false;
+    fetchListings()
+      .then((data) => {
+        if (!cancelled)
+          setListings(
+            data
+              .filter((listing) => (listing.purpose ?? "rent") === "rent")
+              .map(toDashboardListing),
+          );
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const filteredListings = listings.filter((listing) => {
     const locationMatches = listing.location
       .toLowerCase()
       .includes(locationFilter.trim().toLowerCase());
@@ -349,7 +294,7 @@ export default function RenterDashboardPage() {
     const bathroomsMatch =
       bathroomFilter === "Any" ||
       (bathroomFilter === "4+"
-        ? listing.bathrooms >= 4
+        ? (listing.bathrooms ?? 0) >= 4
         : listing.bathrooms === Number(bathroomFilter));
     return (
       locationMatches &&
@@ -782,11 +727,10 @@ export default function RenterDashboardPage() {
 
         {visibleListings.length ? (
           <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {visibleListings.map(({ titleKey, ...listing }) => (
+            {visibleListings.map((listing) => (
               <ListingCard
                 key={listing.id}
                 {...listing}
-                title={t(titleKey)}
                 period={t("featuredListings.perMonth")}
                 href={`${listing.href}?from=renter`}
               />
@@ -814,7 +758,7 @@ export default function RenterDashboardPage() {
             </button>
           </div>
         )}
-        {filteredListings.length === LISTINGS.length ? (
+        {filteredListings.length === listings.length ? (
           <nav
             aria-label={t("renterDashboard.overview.pagination.ariaLabel")}
             className="mt-12 flex items-center justify-center gap-2"
@@ -871,27 +815,33 @@ export default function RenterDashboardPage() {
               <ArrowUpRight className="size-4" />
             </Link>
           </div>
+          {savedListings.length === 0 ? (
+            <p className="text-carbon-500 mt-8 rounded-2xl bg-black/[0.04] px-6 py-8 text-sm">
+              {t("renterDashboard.overview.favourites.empty")}
+            </p>
+          ) : null}
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {LISTINGS.slice(0, 3).map((listing) => (
+            {savedListings.slice(0, 3).map((listing) => (
               <Link
                 key={`saved-${listing.id}`}
-                href={`${listing.href}?from=renter`}
+                href={`/properties/${listing.id}?from=renter`}
                 className="flex min-w-0 items-center gap-4 rounded-2xl bg-black/[0.04] p-3 transition-colors hover:bg-black/[0.07]"
               >
                 <Image
-                  src={listing.image}
+                  src={listingImage(listing.id)}
                   alt=""
                   className="size-24 shrink-0 rounded-xl object-cover"
                 />
                 <div className="min-w-0">
                   <h3 className="font-bricolage truncate font-medium">
-                    {t(listing.titleKey)}
+                    {listing.title}
                   </h3>
                   <p className="text-carbon-500 mt-1 truncate text-sm">
                     {listing.location}
                   </p>
                   <p className="mt-3 text-sm font-medium">
-                    {listing.price} · {t("featuredListings.perMonth")}
+                    {listing.currency} {listing.price.toLocaleString()} ·{" "}
+                    {t("featuredListings.perMonth")}
                   </p>
                 </div>
               </Link>
@@ -903,9 +853,32 @@ export default function RenterDashboardPage() {
           <RenterActivityCard
             icon={CalendarDays}
             title={t("renterDashboard.overview.activity.visitsTitle")}
-            description={t("renterDashboard.overview.activity.visitsDescription")}
-            property={t("featuredListings.listings.modernFamilyHome")}
-            update={t("renterDashboard.overview.activity.visitsUpdate")}
+            description={
+              upcomingVisits.length
+                ? t("renterDashboard.overview.activity.visitsCount", {
+                    count: upcomingVisits.length,
+                  })
+                : t("renterDashboard.overview.activity.visitsDescription")
+            }
+            property={
+              nextVisit?.title ||
+              t("renterDashboard.overview.activity.visitsNone")
+            }
+            update={
+              nextVisit
+                ? [
+                    formatVisitWhen(
+                      locale,
+                      nextVisit.startsAt,
+                      nextVisit.date,
+                      nextVisit.time,
+                    ),
+                    t(
+                      `renterDashboard.overview.activity.visitStatus.${nextVisit.status}`,
+                    ),
+                  ].join(" · ")
+                : t("renterDashboard.overview.activity.visitsNoneHint")
+            }
             href="/renter-dashboard/visits"
             action={t("renterDashboard.overview.activity.visitsAction")}
           />
@@ -915,9 +888,24 @@ export default function RenterDashboardPage() {
             description={t(
               "renterDashboard.overview.activity.applicationsDescription",
             )}
-            property={t("renterDashboard.overview.listings.brightTwoBedroom")}
-            update={t("renterDashboard.overview.activity.applicationsUpdate")}
-            href="/renter-dashboard/applications"
+            property={
+              latestApplication?.title ||
+              t("renterDashboard.overview.activity.applicationsNone")
+            }
+            update={
+              latestApplication
+                ? APPLICATION_STATUS_KEYS[latestApplication.status]
+                  ? t(
+                      `renterDashboard.applicationsList.statusLabels.${APPLICATION_STATUS_KEYS[latestApplication.status]}`,
+                    )
+                  : latestApplication.status
+                : t("renterDashboard.overview.activity.applicationsNoneHint")
+            }
+            href={
+              latestApplication
+                ? `/renter-dashboard/applications/${latestApplication.id}`
+                : "/renter-dashboard/applications"
+            }
             action={t("renterDashboard.overview.activity.applicationsAction")}
           />
         </section>

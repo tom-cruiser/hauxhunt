@@ -135,7 +135,7 @@ export default function SavedHomesPage() {
                   )}
                 </p>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {savedListings.map((property, index) => (
+                  {savedListings.map((property) => (
                     <ListingCard
                       key={property.id}
                       propertyId={property.id}
@@ -144,10 +144,12 @@ export default function SavedHomesPage() {
                       price={`${property.currency} ${property.price.toLocaleString()}`}
                       period={t("featuredListings.perMonth")}
                       bedrooms={property.bedrooms}
-                      bathrooms={Math.max(1, property.bedrooms - 1)}
-                      area={62 + index * 18}
-                      furnished={property.amenities.includes("Furnished")}
-                      saves={12 + ((index * 17) % 71)}
+                      bathrooms={property.bathrooms}
+                      area={property.areaM2}
+                      furnished={
+                        property.furnished ??
+                        property.amenities.includes("Furnished")
+                      }
                       image={LISTING_IMAGES[property.id] ?? house1}
                       href={`/properties/${property.id}?from=renter`}
                     />

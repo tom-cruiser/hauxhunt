@@ -26,6 +26,7 @@ import {
   type Notification,
 } from "@/lib/notifications";
 import { useTranslation } from "@/components/language/use-translation";
+import { useTranslatedNotifications } from "@/lib/notification-text";
 import emptyIllustration from "@/assets/images/empty.png";
 
 type Group = "Today" | "Yesterday" | "Earlier";
@@ -85,11 +86,12 @@ export function NotificationsDrawer({
 
   useEffect(() => { setMounted(true); }, []);
 
-  const notifications = useSyncExternalStore(
+  const storedNotifications = useSyncExternalStore(
     subscribeToNotifications,
     getNotifications,
     () => EMPTY_NOTIFICATIONS,
   );
+  const notifications = useTranslatedNotifications(storedNotifications);
 
   const unreadCount = useSyncExternalStore(
     subscribeToNotifications,

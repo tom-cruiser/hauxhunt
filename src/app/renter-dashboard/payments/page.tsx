@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Building2,
   Check,
-  ChevronDown,
   CircleAlert,
   Download,
   X,
@@ -129,24 +128,51 @@ function currentRental() {
   };
 }
 
+/** Where the next unpaid payment stands today, from its real due date. */
+function stateOf(payment: UpcomingPayment | undefined): PageState {
+  if (!payment) return "active";
+  const row = getOwnerPayments().find((item) => item.id === payment.id);
+  if (row?.status === "Overdue") return "overdue";
+  const due = new Date(payment.due);
+  if (Number.isNaN(due.getTime())) return "active";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  due.setHours(0, 0, 0, 0);
+  if (due < today) return "overdue";
+  if (due.getTime() === today.getTime()) return "due";
+  return "active";
+}
+
+function monthOf(date: string) {
+  const parsed = new Date(date);
+  return Number.isNaN(parsed.getTime())
+    ? date
+    : parsed.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+}
+
+/** Sums amounts only when they share a currency; never relabels one as another. */
 function totalOf(payments: UpcomingPayment[]) {
-  return formatRwf(
-    payments.reduce(
-      (total, payment) => total + Number(payment.amount.replace(/\D/g, "")),
-      0,
-    ),
+  const currencies = new Set(
+    payments.map((payment) => payment.amount.match(/^[A-Z]{3}/)?.[0] ?? ""),
   );
+  if (currencies.size !== 1) return payments.length ? "Mixed currencies" : "—";
+  const [currency] = [...currencies];
+  const sum = payments.reduce(
+    (total, payment) => total + Number(payment.amount.replace(/[^0-9.]/g, "")),
+    0,
+  );
+  return currency === "RWF" || !currency
+    ? formatRwf(sum)
+    : `${currency} ${sum.toLocaleString()}`;
 }
 
 export default function PaymentsPage() {
   const upcomingPayments = upcomingFromStore();
   const history = historyFromStore();
   const nextPayment = upcomingPayments[0];
-  const hasPaymentDueToday = Boolean(nextPayment);
   const [paymentAccess, setPaymentAccess] = useState<PaymentAccess>("enabled");
-  const [pageState, setPageState] = useState<PageState>(
-    hasPaymentDueToday ? "due" : "active",
-  );
+  // Derived from the real due date; never chosen by the renter.
+  const pageState = stateOf(nextPayment);
   const [modal, setModal] = useState<Modal>(null);
   const [method, setMethod] = useState<PaymentMethod>("Mobile Money");
   const [historyFilter, setHistoryFilter] = useState<HistoryFilter>("All");
@@ -192,7 +218,6 @@ export default function PaymentsPage() {
     if (!linkedPayment) return;
     const openLinkedPayment = window.setTimeout(() => {
       setSelectedPayment({ ...linkedPayment, purpose: linkedPayment.title });
-      setPageState("due");
       setModal("pay");
     }, 0);
     return () => window.clearTimeout(openLinkedPayment);
@@ -213,26 +238,6 @@ export default function PaymentsPage() {
                 </p>
               ) : null}
             </div>
-            {paymentAccess === "enabled" ? (
-              <label className="flex items-center gap-2 text-xs text-black/45">
-                Payment status
-                <span className="relative">
-                  <select
-                    value={pageState}
-                    onChange={(event) => (
-                      setPageState(event.target.value as PageState),
-                      setSelectedPayment(null)
-                    )}
-                    className="h-11 appearance-none rounded-full border-0 bg-white pr-10 pl-4 text-sm font-medium text-black shadow-[0_8px_24px_rgba(0,0,0,0.06)] ring-0 outline-none focus:ring-0"
-                  >
-                    <option value="active">Upcoming</option>
-                    <option value="due">Due today</option>
-                    <option value="overdue">Overdue</option>
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-black/45" />
-                </span>
-              </label>
-            ) : null}
           </div>
         </header>
 
@@ -277,7 +282,6 @@ export default function PaymentsPage() {
           setModal={setModal}
           enablePayments={() => {
             setPaymentAccess("enabled");
-            setPageState(hasPaymentDueToday ? "due" : "active");
             setModal("setup-success");
           }}
         />
@@ -382,12 +386,10 @@ function ActivePayments({
   const overdue = pageState === "overdue";
   const due = pageState === "due";
   const upcoming = pageState === "active";
-  const paymentPurpose = upcoming ? "September Rent" : "August Rent";
-  const paymentDue = overdue
-    ? "1 August 2026"
-    : due
-      ? "16 August 2026"
-      : rental.due;
+  const nextPayment = upcomingPayments[0];
+  const paymentPurpose = nextPayment?.title ?? "";
+  const paymentDue = rental.due;
+  const deposit = history.find((item) => item.type === "Deposits");
   return (
     <div className="px-5 py-8 sm:px-6 lg:px-11 xl:px-[52px]">
       <div className="mx-auto max-w-[1200px] space-y-6">
@@ -425,27 +427,35 @@ function ActivePayments({
                   ? "Payment overdue"
                   : due
                     ? "Rent due today"
-                    : "Upcoming payments next month"}
+                    : nextPayment
+                      ? "Next payment"
+                      : "No payments due"}
               </p>
               <p className="font-bricolage mt-3 text-4xl font-medium tracking-tight sm:text-5xl">
                 {upcoming ? upcomingTotal : rental.rent}
               </p>
               <p className="mt-3 text-sm text-white/70">
                 {upcoming
-                  ? `Total across ${upcomingPayments.length} rentals`
+                  ? `Total across ${upcomingPayments.length} ${upcomingPayments.length === 1 ? "payment" : "payments"}`
                   : `${paymentPurpose} · ${rental.title}`}
               </p>
               <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
                 <Data
                   label={upcoming ? "Payment month" : "Due"}
-                  value={upcoming ? "September 2026" : paymentDue}
+                  value={
+                    upcoming
+                      ? nextPayment
+                        ? monthOf(nextPayment.due)
+                        : "—"
+                      : paymentDue
+                  }
                   inverse
                 />
                 <Data
-                  label={upcoming ? "Rentals" : "Status"}
+                  label={upcoming ? "Payments" : "Status"}
                   value={
                     upcoming
-                      ? `${upcomingPayments.length} properties`
+                      ? `${upcomingPayments.length} upcoming`
                       : overdue
                         ? "Overdue"
                         : "Due"
@@ -460,7 +470,7 @@ function ActivePayments({
               ) : null}
             </div>
             <div className="flex flex-wrap gap-3">
-              {upcoming ? (
+              {upcoming && !nextPayment ? null : upcoming ? (
                 <button
                   onClick={() =>
                     document
@@ -532,22 +542,24 @@ function ActivePayments({
               </div>
             </Card>
           </div>
+          {deposit ? (
           <Card title="Security Deposit">
-            <p className="font-bricolage text-2xl font-medium">{rental.rent}</p>
+            <p className="font-bricolage text-2xl font-medium">{deposit.amount}</p>
             <div className="mt-3 flex items-center gap-2">
               <Status>Paid</Status>
-              <span className="text-carbon-500 text-xs">28 July 2026</span>
+              <span className="text-carbon-500 text-xs">{deposit.date}</span>
             </div>
             <p className="text-carbon-500 mt-3 text-sm leading-6">
-              Paid during rental setup after the agreement was signed.
+              {deposit.description} · {deposit.property}
             </p>
             <button
-              onClick={() => openReceipt(history[0])}
+              onClick={() => openReceipt(deposit)}
               className="mt-5 text-sm font-medium underline underline-offset-4"
             >
               View Receipt
             </button>
           </Card>
+          ) : null}
         </div>
 
         <Card title="Payment History">
@@ -684,8 +696,8 @@ function PaymentModal({
       >
         <SummaryRows
           rows={[
-            ["Paid", "16 August 2026"],
-            ["Reference", "HH-PAY-20481"],
+            ["Paid", receipt.date || "Just now"],
+            ["Reference", receipt.reference || "Pending"],
             ["Payment method", method],
           ]}
         />

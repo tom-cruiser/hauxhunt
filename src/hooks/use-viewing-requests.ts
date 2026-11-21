@@ -13,6 +13,8 @@ export type ViewingRequest = {
   time: string;
   note: string;
   status: string;
+  /** ISO start time, for formatting in the viewer's language. */
+  startsAt?: string;
 };
 
 type ApiViewing = {
@@ -47,6 +49,7 @@ function toRequest(viewing: ApiViewing): ViewingRequest {
     }),
     note: viewing.note ?? "",
     status: viewing.status,
+    startsAt: viewing.startsAt,
   };
 }
 

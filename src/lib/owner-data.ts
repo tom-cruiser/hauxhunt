@@ -277,9 +277,9 @@ export type OwnerListing = {
 
 export const OWNER_LISTINGS: OwnerListing[] = [
   { propertyId: "kacyiru-2br", status: "Not Listed", views: null, saves: null, enquiries: null, applications: 1 },
-  { propertyId: "nyarutarama-2br", status: "Paused", views: 618, saves: 54, enquiries: 12, applications: 1 },
+  { propertyId: "nyarutarama-2br", status: "Paused", views: null, saves: null, enquiries: null, applications: 1 },
   { propertyId: "remera-3br", status: "Not Listed", views: null, saves: null, enquiries: null, applications: 1 },
-  { propertyId: "kibagabaga-modern-family-home", status: "Live", views: 742, saves: 67, enquiries: 18, applications: 2 },
+  { propertyId: "kibagabaga-modern-family-home", status: "Live", views: null, saves: null, enquiries: null, applications: 2 },
   { propertyId: "kimironko-1br", status: "Draft", views: null, saves: null, enquiries: null, applications: 1 },
 ];
 

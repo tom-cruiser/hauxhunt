@@ -9,7 +9,8 @@ import { useTranslation } from "@/components/language/use-translation";
 type LocationCardProps = {
   name: string;
   country: string;
-  homes: number;
+  /** Live count; `null` while loading or unknown. */
+  homes: number | null;
   href: string;
   image: StaticImageData;
   className?: string;
@@ -30,7 +31,16 @@ export function LocationCard({
   return (
     <Link
       href={href}
-      aria-label={t("trendingLocations.exploreAria", { count: homes, name, country })}
+      aria-label={
+        homes
+          ? t(
+              homes === 1
+                ? "trendingLocations.exploreAriaOne"
+                : "trendingLocations.exploreAria",
+              { count: homes, name, country },
+            )
+          : `${name}, ${country}`
+      }
       className={`group relative isolate min-h-[310px] overflow-hidden rounded-2xl ${className ?? ""}`}
     >
       <Image
@@ -51,7 +61,11 @@ export function LocationCard({
             {name}
           </h3>
           <p className="mt-2 text-sm text-white/85">
-            {homes.toLocaleString()}+ {t("trendingLocations.housesSuffix")}
+            {homes === null
+              ? "\u00a0"
+              : homes === 0
+                ? t("exploreCategories.comingSoon")
+                : `${homes.toLocaleString()} ${t(homes === 1 ? "trendingLocations.housesSuffixOne" : "trendingLocations.housesSuffix")}`}
           </p>
         </div>
 

@@ -30,6 +30,7 @@ import {
   type NotificationCategory,
 } from "@/lib/notifications";
 import { useTranslation } from "@/components/language/use-translation";
+import { useTranslatedNotifications } from "@/lib/notification-text";
 
 // ---------------------------------------------------------------------------
 // Category icon map
@@ -104,11 +105,12 @@ export default function NotificationsPage() {
   const { t } = useTranslation();
   const router = useRouter();
 
-  const notifications = useSyncExternalStore(
+  const storedNotifications = useSyncExternalStore(
     subscribeToNotifications,
     getNotifications,
     getNotifications,
   );
+  const notifications = useTranslatedNotifications(storedNotifications);
 
   const unreadCount = useSyncExternalStore(
     subscribeToNotifications,

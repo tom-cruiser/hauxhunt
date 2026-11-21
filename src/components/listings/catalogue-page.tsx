@@ -248,7 +248,7 @@ export async function CataloguePage({
       ? "Explore long-term rentals across Rwanda, Nigeria, and Kenya, with clear details and trusted property representatives."
       : "Explore all available rental homes across Rwanda, Nigeria, and Kenya.";
 
-  function renderListingCard(listing: MockListing, index: number) {
+  function renderListingCard(listing: MockListing) {
     return (
       <ListingCard
         key={listing.id}
@@ -259,10 +259,11 @@ export async function CataloguePage({
           (listing.purpose ?? "rent") === "rent" ? "per month" : "total price"
         }
         bedrooms={listing.bedrooms}
-        bathrooms={Math.max(1, listing.bedrooms - 1)}
-        area={Math.max(60, listing.bedrooms * 52)}
-        furnished={listing.amenities.includes("Furnished")}
-        saves={12 + ((index * 17) % 71)}
+        bathrooms={listing.bathrooms}
+        area={listing.areaM2}
+        furnished={
+          listing.furnished ?? listing.amenities.includes("Furnished")
+        }
         image={LISTING_IMAGES[listing.id] ?? house1}
         href={`/properties/${listing.id}${audience === "renter" ? "?from=renter" : ""}`}
         requiresLogin={audience === "guest"}
@@ -758,8 +759,8 @@ export async function CataloguePage({
               </RenterMapCatalogue>
             ) : listings.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {visibleListings.map((listing, index) =>
-                  renderListingCard(listing, pageStart + index),
+                {visibleListings.map((listing) =>
+                  renderListingCard(listing),
                 )}
               </div>
             ) : (

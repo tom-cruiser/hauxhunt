@@ -17,10 +17,14 @@ type ListingCardProps = {
   price: string;
   period: string;
   bedrooms: number;
-  bathrooms: number;
-  area: number;
+  /** Omitted when the listing doesn't say; the card never guesses. */
+  bathrooms?: number;
+  area?: number;
   furnished: boolean;
-  saves: number;
+  /** Real save count. Omitted when unknown, so no number is shown. */
+  saves?: number;
+  /** Why this home matches the visitor's search, from the API. */
+  matchReason?: string;
   image: StaticImageData;
   href: string;
   focalPoint?: string;
@@ -38,6 +42,7 @@ export function ListingCard({
   area,
   furnished,
   saves,
+  matchReason,
   image,
   href,
   focalPoint = "50% 55%",
@@ -210,13 +215,22 @@ export function ListingCard({
 
           <dl className="border-carbon-900/10 text-carbon-600 mt-6 flex items-center justify-between gap-2 border-t pt-5 text-xs">
             <Fact icon={BedDouble} value={t("listingCard.beds", { count: bedrooms })} />
-            <Fact icon={Bath} value={t("listingCard.baths", { count: bathrooms })} />
-            <Fact icon={Expand} value={t("listingCard.areaUnit", { area })} />
+            {bathrooms ? (
+              <Fact icon={Bath} value={t("listingCard.baths", { count: bathrooms })} />
+            ) : null}
+            {area ? (
+              <Fact icon={Expand} value={t("listingCard.areaUnit", { area })} />
+            ) : null}
             <Fact
               icon={Sofa}
               value={t(furnished ? "listingCard.furnished" : "listingCard.unfurnished")}
             />
           </dl>
+          {matchReason ? (
+            <p className="text-carbon-600 mt-4 text-xs leading-5">
+              {matchReason}
+            </p>
+          ) : null}
         </div>
       </Link>
 
@@ -236,9 +250,11 @@ export function ListingCard({
           className="size-5"
           fill={liked ? "currentColor" : "none"}
         />
-        <span className="font-bricolage text-xs tabular-nums">
-          {saves + (liked ? 1 : 0)}
-        </span>
+        {saves !== undefined ? (
+          <span className="font-bricolage text-xs tabular-nums">
+            {saves + (liked ? 1 : 0)}
+          </span>
+        ) : null}
       </button>
     </article>
   );

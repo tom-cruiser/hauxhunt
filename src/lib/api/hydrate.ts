@@ -680,7 +680,9 @@ export async function hydrateStores(me: Me) {
               views: null,
               saves: null,
               enquiries: null,
-              applications: 0,
+              applications: applications.data.filter(
+                (application) => application.propertyId === listing.propertyId,
+              ).length,
             },
           ]
         : [],

@@ -17,7 +17,7 @@ import { SearchQueryField } from "@/components/listings/search-query-field";
 import { CurrencyFilterSelect } from "@/components/currency/currency-selector";
 import { ListingCard } from "@/components/sections/featured-listings/listing-card";
 import { fetchPreviews, searchListings } from "@/lib/api/listings";
-import type { PropertyPreview } from "@/types";
+import type { ParsedFilter, PropertyPreview } from "@/types";
 
 const RESULT_IMAGES: Record<string, StaticImageData> = {
   "kacyiru-2br": house1,
@@ -38,13 +38,6 @@ const RESULT_IMAGES: Record<string, StaticImageData> = {
   "remera-garden-house-sale": house3,
   "gisenyi-lake-residence-sale": house2,
 };
-
-const BEACH_FRONT_PROPERTY_IDS = new Set([
-  "gisenyi-lakefront-residence",
-  "gisenyi-lake-view-apartment",
-  "ikoyi-waterfront-apartment",
-  "ikoyi-3br",
-]);
 
 const CATEGORY_RESULTS: Record<
   string,
@@ -106,21 +99,6 @@ function valueOf(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : (value ?? "");
 }
 
-function propertyType(property: PropertyPreview) {
-  if (BEACH_FRONT_PROPERTY_IDS.has(property.id))
-    return "Beach Front Apartments";
-  const title = property.title.toLowerCase();
-  if (title.includes("penthouse")) return "Penthouse";
-  if (title.includes("mansion")) return "Mansion";
-  if (title.includes("shared")) return "Shared apartment";
-  if (title.includes("single room") || title.includes("private room"))
-    return "Single room";
-  if (title.includes("studio")) return "Studio apartment";
-  if (title.includes("apartment")) return "Apartment";
-  if (title.includes("villa")) return "Villa";
-  if (title.includes("duplex")) return "Duplex";
-  return "House";
-}
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
@@ -177,7 +155,7 @@ async function SearchResults({
   const bedrooms = Number.parseInt(bedroomsValue, 10) || 0;
   const bathrooms = Number.parseInt(bathroomsValue, 10) || 0;
   const results = baseResults
-    .filter((property) => !type || propertyType(property) === type)
+    .filter((property) => !type || property.typeLabel === type)
     .filter((property) => {
       if (!priceRange) return true;
       const [minimum, maximum] = priceRange
@@ -195,14 +173,13 @@ async function SearchResults({
           ? property.bedrooms >= 5
           : property.bedrooms === bedrooms,
     )
-    .filter((property) => {
-      const propertyBathrooms = Math.max(1, property.bedrooms - 1);
-      return !bathrooms
+    .filter((property) =>
+      !bathrooms
         ? true
         : bathroomsValue === "5+"
-          ? propertyBathrooms >= 5
-          : propertyBathrooms === bathrooms;
-    })
+          ? property.bathrooms >= 5
+          : property.bathrooms === bathrooms,
+    )
     .sort((a, b) => {
       if (sort === "price-low") return a.price - b.price;
       if (sort === "price-high") return b.price - a.price;
@@ -302,6 +279,8 @@ async function SearchResults({
           query={resultLabel}
           locationSearch={locationSearch}
           results={results}
+          understood={filters}
+          showMatchReasons={Boolean(searched)}
           filters={{
             query,
             locationSearch,
@@ -370,12 +349,16 @@ function ResultsGrid({
   query,
   locationSearch,
   results,
+  understood,
+  showMatchReasons,
   filters,
   renterView,
 }: {
   query: string;
   locationSearch: boolean;
   results: PropertyPreview[];
+  understood: ParsedFilter[];
+  showMatchReasons: boolean;
   filters: {
     query: string;
     locationSearch: boolean;
@@ -416,6 +399,26 @@ function ResultsGrid({
               {results.length} matching{" "}
               {results.length === 1 ? "home" : "homes"}
             </h1>
+            {understood.length ? (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="text-carbon-500 text-sm">We understood:</span>
+                <ul className="flex flex-wrap gap-2">
+                  {understood.map((filter) => (
+                    <li
+                      key={filter.id}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                        filter.unclear
+                          ? "border-dashed border-black/30 text-carbon-600"
+                          : "border-black/10 bg-white text-carbon-900"
+                      }`}
+                    >
+                      {filter.label}
+                      {filter.unclear ? " (unsure)" : ""}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
           <AutoSubmitFilterForm
             key={`sort-${filters.sort}`}
@@ -473,11 +476,7 @@ function ResultsGrid({
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {results.map((property, index) => {
-            const furnished = property.amenities.some((amenity) =>
-              amenity.toLowerCase().includes("furnished"),
-            );
-
+          {results.map((property) => {
             return (
               <ListingCard
                 requiresLogin={!renterView}
@@ -489,10 +488,14 @@ function ResultsGrid({
                   property.purpose === "sale" ? "total price" : "per month"
                 }
                 bedrooms={property.bedrooms}
-                bathrooms={Math.max(1, property.bedrooms - 1)}
-                area={62 + index * 18}
-                furnished={furnished}
-                saves={[62, 12, 45, 27, 81, 34, 19, 56][index % 8]}
+                bathrooms={property.bathrooms}
+                area={property.areaM2}
+                furnished={property.furnished}
+                matchReason={
+                  showMatchReasons
+                    ? `${property.matchPercentage}% match · ${property.whyItMatches}`
+                    : undefined
+                }
                 image={RESULT_IMAGES[property.id] ?? house1}
                 href={`/properties/${property.id}${renterView ? "?from=renter" : ""}`}
                 focalPoint="50% 52%"

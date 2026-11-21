@@ -7,7 +7,8 @@ import { useTranslation } from "@/components/language/use-translation";
 
 type CategoryCardProps = {
   titleKey: string;
-  count: number;
+  /** Live count; `null` while loading or unknown, so nothing is shown. */
+  count: number | null;
   href: string;
   icon: LucideIcon;
   countLabelKey?: string;
@@ -22,16 +23,20 @@ export function CategoryCard({
 }: CategoryCardProps) {
   const { t } = useTranslation();
   const title = t(titleKey);
-  const countLabel = t(countLabelKey);
+  const countLabel = t(
+    count === 1 && countLabelKey === "exploreCategories.defaultCountLabel"
+      ? "exploreCategories.defaultCountLabelOne"
+      : countLabelKey,
+  );
 
   return (
     <Link
       href={href}
-      aria-label={t("exploreCategories.exploreAria", {
-        count,
-        countLabel,
-        title,
-      })}
+      aria-label={
+        count
+          ? t("exploreCategories.exploreAria", { count, countLabel, title })
+          : title
+      }
       className="category-glass hover:border-carbon-900 group flex min-h-[170px] flex-col rounded-2xl p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-7"
     >
       <Icon
@@ -46,7 +51,11 @@ export function CategoryCard({
 
       <div className="mt-auto flex items-center justify-between gap-4 pt-3">
         <p className="text-body-s text-carbon-600">
-          {count.toLocaleString()}+ {countLabel}
+          {count === null
+            ? "\u00a0"
+            : count === 0
+              ? t("exploreCategories.comingSoon")
+              : `${count.toLocaleString()} ${countLabel}`}
         </p>
         <ArrowRight
           aria-hidden="true"

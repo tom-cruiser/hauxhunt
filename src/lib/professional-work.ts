@@ -27,6 +27,16 @@
 
 import { syncWrite } from "@/lib/api/client";
 import {
+  bodyOf,
+  loadNotifications,
+  markAllRemoteRead,
+  markRemoteRead,
+  remoteNotifications,
+  subscribeToRemoteNotifications,
+  timestampOf,
+  type RemoteNotification,
+} from "@/lib/api/notifications";
+import {
   getOwnerApplication,
   getOwnerApplications,
   updateOwnerApplication,
@@ -180,9 +190,11 @@ function writeList<T>(key: string, list: T[]) {
 export function subscribeToProfessionalWork(callback: () => void) {
   window.addEventListener(WORK_EVENT, callback);
   window.addEventListener("storage", callback);
+  const unsubscribeNotifications = subscribeToRemoteNotifications(callback);
   return () => {
     window.removeEventListener(WORK_EVENT, callback);
     window.removeEventListener("storage", callback);
+    unsubscribeNotifications();
   };
 }
 
@@ -600,228 +612,95 @@ export type ProfessionalNotification = {
   actionHref?: string;
 };
 
-const SEED_NOTIFICATIONS: ProfessionalNotification[] = [
-  {
-    id: "notif-kevin-enquiry",
-    professionalId: "kevin-nshuti",
-    category: "enquiry",
-    title: "New enquiry",
-    body: "Aline Mukamana enquired about Modern Family Home.",
-    timestamp: Date.now() - 20 * 60_000,
-    read: false,
-    actionLabel: "View Enquiry",
-    actionHref: "/partner-dashboard/enquiries?open=enq-aline-kibagabaga",
-  },
-  {
-    id: "notif-kevin-viewing",
-    professionalId: "kevin-nshuti",
-    category: "viewing",
-    title: "Viewing confirmed",
-    body: "Julien Mugisha's viewing at Remera House is confirmed for today at 14:30.",
-    timestamp: Date.now() - 2 * 3_600_000,
-    read: false,
-    actionLabel: "View Calendar",
-    actionHref: "/partner-dashboard/enquiries?view=calendar",
-  },
-  {
-    id: "notif-kevin-authorization",
-    professionalId: "kevin-nshuti",
-    category: "authorization",
-    title: "Authorization Verified",
-    body: "Your authorization to represent Remera House has been verified.",
-    timestamp: Date.now() - 8 * 86_400_000,
-    read: true,
-    actionLabel: "View Property",
-    actionHref: "/partner-dashboard/properties/remera-house-independent",
-  },
-  {
-    id: "notif-kevin-assigned",
-    professionalId: "kevin-nshuti",
-    category: "property",
-    title: "Property assigned",
-    body: "You were assigned to Kimihurura Apartment on Kigali Homes.",
-    timestamp: Date.now() - 17 * 86_400_000,
-    read: true,
-    actionLabel: "View Property",
-    actionHref: "/partner-dashboard/properties/kimihurura-apartment",
-  },
-  {
-    id: "notif-sarah-enquiry",
-    professionalId: "sarah-uwase",
-    category: "enquiry",
-    title: "New enquiry",
-    body: "Grace Niyonsaba enquired about Remera Family House.",
-    timestamp: Date.now() - 1 * 3_600_000,
-    read: false,
-    actionLabel: "View Enquiry",
-    actionHref: "/partner-dashboard/enquiries?open=enq-grace-remera-3br",
-  },
-  {
-    id: "notif-sarah-authorization",
-    professionalId: "sarah-uwase",
-    category: "authorization",
-    title: "Authorization Needs Attention",
-    body: "We need additional information before we can verify your authorization for Nyamirambo Studio.",
-    timestamp: Date.now() - 6 * 86_400_000,
-    read: false,
-    actionLabel: "Review Property",
-    actionHref: "/partner-dashboard/properties/nyamirambo-studio-independent",
-  },
-  {
-    id: "notif-sarah-application",
-    professionalId: "sarah-uwase",
-    category: "application",
-    title: "Sent for decision",
-    body: "Your recommendation on Julien Mugisha's renewal was sent to Pacifique Harerimana for decision.",
-    timestamp: Date.now() - 1 * 86_400_000,
-    read: true,
-    actionLabel: "View Application",
-    actionHref: "/partner-dashboard/applications?open=HH-APP-0250",
-  },
-  // Property Manager Dashboard phase -- Jean (multiple responsibilities,
-  // canManageAgents) and Patrick (Review applications only, canManageAgents
-  // false) each get a distinct notification mix, matching their distinct
-  // responsibility scope rather than a generic PM feed.
-  {
-    id: "notif-jean-payment-overdue",
-    professionalId: "jean-mugisha",
-    category: "payment",
-    title: "Rent overdue",
-    body: "Julien Mugisha's August rent for Remera Family House is 5 days overdue.",
-    timestamp: Date.now() - 2 * 86_400_000,
-    read: false,
-    actionLabel: "View Payment",
-    actionHref: "/partner-dashboard/payments?open=HH-PAY-20397",
-  },
-  {
-    id: "notif-jean-maintenance",
-    professionalId: "jean-mugisha",
-    category: "maintenance",
-    title: "Urgent maintenance reported",
-    body: "Julien Mugisha reported no running water at Remera Family House.",
-    timestamp: Date.now() - 4 * 3_600_000,
-    read: false,
-    actionLabel: "View Request",
-    actionHref: "/partner-dashboard/maintenance?open=HH-MNT-1050",
-  },
-  {
-    id: "notif-jean-authorization",
-    professionalId: "jean-mugisha",
-    category: "authorization",
-    title: "Authorization Under Review",
-    body: "Your authorization to manage Kibagabaga Residence is still under review.",
-    timestamp: Date.now() - 9 * 86_400_000,
-    read: true,
-    actionLabel: "View Property",
-    actionHref: "/partner-dashboard/properties/kibagabaga-residence-independent",
-  },
-  {
-    id: "notif-patrick-application",
-    professionalId: "patrick",
-    category: "application",
-    title: "New application to review",
-    body: "Divine Keza applied for Modern Family Home.",
-    timestamp: Date.now() - 3 * 3_600_000,
-    read: false,
-    actionLabel: "View Application",
-    actionHref: "/partner-dashboard/applications?open=HH-APP-0239",
-  },
-  {
-    id: "notif-patrick-authorization",
-    professionalId: "patrick",
-    category: "authorization",
-    title: "Authorization Rejected",
-    body: "We couldn't verify your authorization for Gisozi Duplex.",
-    timestamp: Date.now() - 10 * 86_400_000,
-    read: false,
-    actionLabel: "View Property",
-    actionHref: "/partner-dashboard/properties/gisozi-duplex-independent",
-  },
-];
-
-const NOTIFICATION_READ_KEY = "hauxhunt-professional-notification-read-ids";
-const NOTIFICATION_SESSION_KEY = "hauxhunt-professional-session-notifications";
-
-function getNotificationReadIds(): Set<string> {
-  if (typeof window === "undefined") return new Set();
-  try {
-    const raw = window.sessionStorage.getItem(NOTIFICATION_READ_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed : []);
-  } catch {
-    return new Set();
-  }
+function toProfessionalNotification(
+  item: RemoteNotification,
+  professionalId: string,
+): ProfessionalNotification {
+  const link = (() => {
+    switch (item.entity) {
+      case "Enquiry":
+        return { category: "enquiry" as const, actionLabel: "View Enquiries", actionHref: "/partner-dashboard/enquiries" };
+      case "Viewing":
+        return { category: "viewing" as const, actionLabel: "View Enquiries", actionHref: "/partner-dashboard/enquiries" };
+      case "Application":
+      case "RentalSetup":
+        return { category: "application" as const, actionLabel: "View Applications", actionHref: "/partner-dashboard/applications" };
+      case "Payment":
+        return { category: "payment" as const, actionLabel: "View Payments", actionHref: "/partner-dashboard/payments" };
+      case "PayoutRequest":
+        return { category: "payment" as const, actionLabel: "View Finance", actionHref: "/partner-dashboard/finance" };
+      case "MaintenanceRequest":
+        return { category: "maintenance" as const, actionLabel: "View Maintenance", actionHref: "/partner-dashboard/maintenance" };
+      case "Verification":
+        return { category: "authorization" as const, actionLabel: "View Verification", actionHref: "/partner-dashboard/verification" };
+      case "Subscription":
+        return { category: "team" as const, actionLabel: "View Settings", actionHref: "/partner-dashboard/settings" };
+      default:
+        return { category: "message" as const };
+    }
+  })();
+  return {
+    id: item.id,
+    professionalId,
+    title: item.title,
+    body: bodyOf(item),
+    timestamp: timestampOf(item),
+    read: item.read,
+    ...link,
+  };
 }
 
-function saveNotificationReadIds(ids: Set<string>) {
-  if (typeof window === "undefined") return;
-  try {
-    window.sessionStorage.setItem(NOTIFICATION_READ_KEY, JSON.stringify(Array.from(ids)));
-  } catch {
-    // ignore
-  }
+// useSyncExternalStore needs the same reference until the feed changes.
+let notificationsCache: {
+  source: RemoteNotification[];
+  professionalId: string;
+  result: ProfessionalNotification[];
+  unread: number;
+} | null = null;
+
+/**
+ * The API records these events as notifications itself, so a local copy
+ * would duplicate them. Callers keep calling this; it now just refetches.
+ */
+export function pushProfessionalNotification(
+  _notification: Omit<ProfessionalNotification, "id" | "timestamp" | "read">,
+) {
+  void _notification;
+  void loadNotifications();
 }
 
-function getSessionNotifications(): ProfessionalNotification[] {
-  return readList(NOTIFICATION_SESSION_KEY, []);
-}
-
-// useSyncExternalStore (agent-notifications.tsx) requires its snapshot
-// getter to return the SAME reference when nothing has actually changed --
-// otherwise React sees "new data" on every read and can loop ("The result
-// of getServerSnapshot should be cached"). getProfessionalNotifications
-// used to build a fresh array on every call; cached here (one slot,
-// keyed by professionalId, matching notifications.ts's renter-side
-// pattern) and invalidated only by the three mutators below.
-let notificationsCache: { professionalId: string; result: ProfessionalNotification[] } | null = null;
-let unreadCountCache: { professionalId: string; result: number } | null = null;
-
-function invalidateNotificationsCache() {
-  notificationsCache = null;
-  unreadCountCache = null;
-}
-
-export function pushProfessionalNotification(notification: Omit<ProfessionalNotification, "id" | "timestamp" | "read">) {
-  const list = getSessionNotifications();
-  list.unshift({ ...notification, id: nextId("session-notif"), timestamp: Date.now(), read: false });
-  invalidateNotificationsCache();
-  writeList(NOTIFICATION_SESSION_KEY, list);
-}
-
+/** The signed-in partner's notifications from the API. */
 export function getProfessionalNotifications(professionalId: string): ProfessionalNotification[] {
-  if (notificationsCache && notificationsCache.professionalId === professionalId) return notificationsCache.result;
-  const readIds = getNotificationReadIds();
-  const seeded = SEED_NOTIFICATIONS.filter((n) => n.professionalId === professionalId).map((n) => ({ ...n, read: n.read || readIds.has(n.id) }));
-  const live = getSessionNotifications()
-    .filter((n) => n.professionalId === professionalId)
-    .map((n) => ({ ...n, read: n.read || readIds.has(n.id) }));
-  const result = [...live, ...seeded].sort((a, b) => b.timestamp - a.timestamp);
-  notificationsCache = { professionalId, result };
+  const source = remoteNotifications();
+  if (
+    notificationsCache &&
+    notificationsCache.source === source &&
+    notificationsCache.professionalId === professionalId
+  ) {
+    return notificationsCache.result;
+  }
+  const result = source.map((item) => toProfessionalNotification(item, professionalId));
+  notificationsCache = {
+    source,
+    professionalId,
+    result,
+    unread: result.filter((n) => !n.read).length,
+  };
   return result;
 }
 
 export function getProfessionalUnreadCount(professionalId: string): number {
-  if (unreadCountCache && unreadCountCache.professionalId === professionalId) return unreadCountCache.result;
-  const result = getProfessionalNotifications(professionalId).filter((n) => !n.read).length;
-  unreadCountCache = { professionalId, result };
-  return result;
+  getProfessionalNotifications(professionalId);
+  return notificationsCache?.unread ?? 0;
 }
 
 export function markProfessionalNotificationRead(id: string) {
-  const ids = getNotificationReadIds();
-  if (ids.has(id)) return;
-  ids.add(id);
-  saveNotificationReadIds(ids);
-  invalidateNotificationsCache();
-  window.dispatchEvent(new Event(WORK_EVENT));
+  markRemoteRead(id);
 }
 
-export function markAllProfessionalNotificationsRead(professionalId: string) {
-  const ids = getNotificationReadIds();
-  for (const n of getProfessionalNotifications(professionalId)) ids.add(n.id);
-  saveNotificationReadIds(ids);
-  invalidateNotificationsCache();
-  window.dispatchEvent(new Event(WORK_EVENT));
+export function markAllProfessionalNotificationsRead(_professionalId: string) {
+  void _professionalId;
+  markAllRemoteRead();
 }
 
 // Small formatting helpers reused by Overview/Enquiries/Applications so

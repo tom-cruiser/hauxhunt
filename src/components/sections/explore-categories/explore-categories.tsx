@@ -10,50 +10,53 @@ import {
 } from "lucide-react";
 
 import { CategoryCard } from "./category-card";
+import { PUBLIC_FLATMATES } from "@/data/public-flatmates";
+import { useListingStats } from "@/hooks/use-listing-stats";
 import { useTranslation } from "@/components/language/use-translation";
 
 const CATEGORIES = [
   {
     titleKey: "exploreCategories.categories.beachFront",
-    count: 86,
+    typeLabel: "Beach Front Apartments",
     href: "/search?type=Beach+Front+Apartments",
     icon: Waves,
   },
   {
     titleKey: "exploreCategories.categories.apartments",
-    count: 341,
+    typeLabel: "Apartment",
     href: "/search?type=Apartment",
     icon: Building2,
   },
   {
     titleKey: "exploreCategories.categories.houses",
-    count: 128,
+    typeLabel: "House",
     href: "/search?type=House",
     icon: House,
   },
   {
     titleKey: "exploreCategories.categories.duplexes",
-    count: 94,
+    typeLabel: "Duplex",
     href: "/search?type=Duplex",
     icon: PanelsTopLeft,
   },
   {
     titleKey: "exploreCategories.categories.villas",
-    count: 67,
+    typeLabel: "Villa",
     href: "/search?type=Villa",
     icon: Castle,
   },
   {
     titleKey: "exploreCategories.categories.flatmates",
-    count: 118,
     href: "/flatmates",
     icon: UsersRound,
+    typeLabel: undefined,
     countLabelKey: "exploreCategories.categories.flatmatesCountLabel",
   },
 ] as const;
 
 export function ExploreCategories() {
   const { t } = useTranslation();
+  const stats = useListingStats();
 
   return (
     <section
@@ -103,8 +106,16 @@ export function ExploreCategories() {
         </h2>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {CATEGORIES.map((category) => (
-            <CategoryCard key={category.titleKey} {...category} />
+          {CATEGORIES.map(({ typeLabel, ...category }) => (
+            <CategoryCard
+              key={category.titleKey}
+              {...category}
+              count={
+                typeLabel
+                  ? stats.countByType(typeLabel)
+                  : PUBLIC_FLATMATES.length
+              }
+            />
           ))}
         </div>
       </div>

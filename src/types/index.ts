@@ -42,6 +42,10 @@ export type PropertyPreview = {
   price: number;
   purpose: "rent" | "sale";
   bedrooms: number;
+  bathrooms: number;
+  areaM2: number;
+  furnished: boolean;
+  typeLabel: string;
   amenities: string[];
   verified: boolean;
   /** 0–100. Computed against the visitor's current filters, not fixed. */
