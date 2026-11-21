@@ -147,7 +147,7 @@
   "exploreCategories": {
     "title": "Explorer par catégorie",
     "defaultCountLabel": "biens disponibles",
-    "exploreAria": "Explorer {{count}}+ {{countLabel}} à {{title}}",
+    "exploreAria": "Explorer {{count}} {{countLabel}} à {{title}}",
     "categories": {
       "beachFront": "Appartements en bord de mer",
       "apartments": "Appartements",
@@ -156,14 +156,18 @@
       "villas": "Villas",
       "flatmates": "Trouver un colocataire",
       "flatmatesCountLabel": "personnes et logements partagés"
-    }
+    },
+    "comingSoon": "Bientôt disponible",
+    "defaultCountLabelOne": "logement disponible"
   },
   "trendingLocations": {
     "title": "Quartiers tendance",
     "subtitle": "Découvrez les logements les plus recherchés en ce moment, au Rwanda, au Nigéria et au Kenya.",
     "exploreMore": "Explorer davantage",
-    "exploreAria": "Explorer {{count}}+ maisons à {{name}}, {{country}}",
-    "housesSuffix": "maisons"
+    "exploreAria": "Explorer {{count}} maisons à {{name}}, {{country}}",
+    "housesSuffix": "maisons",
+    "housesSuffixOne": "maison",
+    "exploreAriaOne": "Explorer 1 maison à {{name}}, {{country}}"
   },
   "featuredListings": {
     "title": "Annonces en vedette",
@@ -377,17 +381,31 @@
       "favourites": {
         "title": "Vos logements favoris",
         "subtitle": "Gardez vos meilleures options à portée de main pour comparer.",
-        "viewAll": "Voir les logements favoris"
+        "viewAll": "Voir les logements favoris",
+        "empty": "Vous n'avez encore enregistré aucun logement. Touchez le cœur d'une annonce pour la garder ici."
       },
       "activity": {
         "visitsTitle": "Visites à venir",
-        "visitsDescription": "Deux visites de biens sont prévues cette semaine.",
-        "visitsUpdate": "Mar. 11 août · 16 h 30 · Visite programmée",
+        "visitsDescription": "Vos prochaines visites de biens.",
         "visitsAction": "Voir les visites",
         "applicationsTitle": "Suivi des candidatures",
         "applicationsDescription": "Restez informé des décisions et des informations demandées.",
-        "applicationsUpdate": "En cours d'examen · Mis à jour aujourd'hui",
-        "applicationsAction": "Voir les candidatures"
+        "applicationsAction": "Voir les candidatures",
+        "visitsCount": "{{count}} à venir",
+        "visitsNone": "Aucune visite à venir",
+        "visitsNoneHint": "Demandez une visite depuis une annonce.",
+        "applicationsNone": "Aucune candidature pour l'instant",
+        "applicationsNoneHint": "Postulez depuis une annonce qui vous plaît.",
+        "visitStatus": {
+          "awaiting_confirmation": "En attente de confirmation",
+          "confirmed": "Confirmée",
+          "new_time_suggested": "Nouvel horaire proposé",
+          "reschedule_requested": "Report demandé",
+          "completed": "Terminée",
+          "cancelled": "Annulée",
+          "viewing_unavailable": "Visite indisponible",
+          "not_interested": "Pas intéressé"
+        }
       },
       "ctaRequest": {
         "title": "Vous cherchez toujours le bon logement ?",
@@ -431,6 +449,1633 @@
       "emptyAllDescription": "Les mises à jour importantes sur votre activité RentUp apparaîtront ici.",
       "emptyUnreadTitle": "Aucune notification non lue",
       "emptyUnreadDescription": "Vous avez vu toutes vos dernières mises à jour."
+    },
+    "applicationsList": {
+      "statusLabels": {
+        "all": "Tous les statuts",
+        "draft": "Brouillon",
+        "submitted": "Envoyée",
+        "underReview": "En cours d'examen",
+        "actionRequired": "Action requise",
+        "decisionPending": "Décision en attente",
+        "approved": "Approuvée",
+        "notSelected": "Non retenue",
+        "completed": "Terminée",
+        "withdrawn": "Retirée"
+      },
+      "card": {
+        "applicationProgress": "Avancement de la candidature",
+        "deleteDraftAria": "Supprimer le brouillon",
+        "message": "Message",
+        "primary": {
+          "completeRequest": "Compléter la demande",
+          "continueApplication": "Continuer la candidature",
+          "startRentalSetup": "Commencer la mise en place de la location",
+          "viewApplication": "Voir la candidature",
+          "viewSimilarHomes": "Voir des logements similaires"
+        },
+        "progressComplete": "{{progress}} % terminé",
+        "viewListing": "Voir l'annonce",
+        "withdrawApplicationAria": "Retirer la candidature"
+      },
+      "confirmDialog": {
+        "closeAria": "Fermer la fenêtre",
+        "deleteBody": "Votre progression sur cette candidature sera supprimée.",
+        "deleteDraft": "Supprimer le brouillon",
+        "deleteIllustrationAlt": "Illustration de suppression du brouillon",
+        "deleteTitle": "Supprimer le brouillon ?",
+        "keepApplication": "Conserver la candidature",
+        "keepDraft": "Conserver le brouillon",
+        "withdraw": "Retirer",
+        "withdrawBody": "Votre candidature pour {{title}} ne sera plus prise en compte.",
+        "withdrawIllustrationAlt": "Illustration de retrait de candidature",
+        "withdrawTitle": "Retirer la candidature ?"
+      },
+      "empty": {
+        "active": {
+          "description": "Les candidatures que vous envoyez apparaîtront ici pour que vous puissiez suivre leur avancement.",
+          "title": "Aucune candidature active"
+        },
+        "browseListings": "Parcourir les annonces",
+        "drafts": {
+          "description": "Les candidatures que vous commencez et enregistrez pour plus tard apparaîtront ici.",
+          "title": "Aucun brouillon de candidature"
+        },
+        "past": {
+          "description": "Les candidatures terminées, retirées ou non retenues apparaîtront ici.",
+          "title": "Aucune candidature passée"
+        }
+      },
+      "heading": "Candidatures",
+      "noMatches": {
+        "clearFilters": "Réinitialiser les filtres",
+        "description": "Essayez un autre nom de bien ou un autre statut de candidature.",
+        "title": "Aucune candidature correspondante"
+      },
+      "searchAria": "Rechercher par nom de bien",
+      "searchPlaceholder": "Rechercher par nom de bien",
+      "statusFilterAria": "Filtrer par statut de candidature",
+      "statusMessages": {
+        "actionRequired": "Action requise",
+        "approved": "Approuvée",
+        "completed": "Terminée",
+        "decisionPending": "Décision en attente",
+        "notSelected": "Non retenue",
+        "submitted": "Envoyée",
+        "underReview": "En cours d'examen"
+      },
+      "subheading": "Suivez vos candidatures de location et voyez ce qui demande votre attention.",
+      "tabs": {
+        "active": "Actives",
+        "drafts": "Brouillons",
+        "past": "Passées"
+      },
+      "withdrawnMessage": "Vous avez retiré cette candidature."
+    },
+    "account": {
+      "actions": {
+        "cancel": "Annuler",
+        "saveChanges": "Enregistrer les modifications"
+      },
+      "heading": "Mon compte",
+      "methods": {
+        "addButton": "Ajouter un moyen de paiement",
+        "defaultBadge": "Par défaut",
+        "edit": "Modifier",
+        "heading": "Moyens de paiement",
+        "info": {
+          "description": "Comment vous payez.",
+          "label": "Moyens de paiement :",
+          "note": "Le loyer, les transactions et les reçus restent dans Mon logement → Paiements."
+        },
+        "remove": "Supprimer",
+        "setAsDefault": "Définir par défaut",
+        "subtitle": "Gérez les moyens de paiement que vous pouvez utiliser pour le loyer et les autres paiements de location.",
+        "toastAddBeforeRemoving": "Ajoutez un autre moyen de paiement avant de supprimer celui-ci",
+        "toastRemoved": "{{name}} supprimé",
+        "toastSetDefault": "{{name}} est désormais votre moyen par défaut"
+      },
+      "modal": {
+        "addMethod": {
+          "addButton": "Ajouter : {{kind}}",
+          "back": "Retour",
+          "kinds": {
+            "bankAccount": "Compte bancaire",
+            "card": "Carte",
+            "mobileMoney": "Mobile Money"
+          },
+          "title": "Ajouter un moyen de paiement",
+          "toastAdded": "Moyen de paiement ajouté"
+        },
+        "deleteAccount": {
+          "closeAria": "Fermer la fenêtre de suppression du compte",
+          "description": "Votre compte RentUp, votre profil et les données enregistrées de votre compte seront définitivement supprimés. Cette action est irréversible.",
+          "illustrationAlt": "Illustration de suppression du compte",
+          "title": "Supprimer le compte ?",
+          "toastRequested": "Suppression du compte demandée"
+        },
+        "editMethod": {
+          "title": "Modifier le moyen de paiement",
+          "toastUpdated": "Moyen de paiement mis à jour"
+        },
+        "fields": {
+          "accountName": "Nom du compte",
+          "accountNumber": "Numéro de compte",
+          "bank": "Banque",
+          "cardNumber": "Numéro de carte",
+          "cvv": "CVV",
+          "expiryDate": "Date d'expiration",
+          "mobileProvider": "Réseau mobile / opérateur",
+          "nameOnCard": "Nom sur la carte"
+        },
+        "generated": {
+          "bankNote": "Compte se terminant par {{last4}}",
+          "cardNote": "Expire le {{expiry}}"
+        },
+        "removeMethod": {
+          "closeAria": "Fermer la fenêtre de suppression du moyen de paiement",
+          "description": "{{name}} {{detail}} ne sera plus disponible pour les paiements de location.",
+          "illustrationAlt": "Illustration de suppression du moyen de paiement",
+          "title": "Supprimer le moyen de paiement ?"
+        },
+        "sessions": {
+          "description": "Vous resterez connecté sur cet appareil.",
+          "title": "Se déconnecter de tous les autres appareils ?",
+          "toastLoggedOut": "Autres sessions déconnectées"
+        }
+      },
+      "personal": {
+        "countryRegion": "Pays / Région",
+        "preferredLanguage": "Langue préférée",
+        "profilePhoto": {
+          "changePhoto": "Changer la photo",
+          "heading": "Photo de profil",
+          "noPhotoSr": "Aucune photo de profil sélectionnée",
+          "removePhoto": "Supprimer la photo",
+          "toastRemoved": "Photo de profil supprimée",
+          "toastUpdated": "Photo de profil mise à jour",
+          "uploadPhoto": "Téléverser une photo"
+        }
+      },
+      "plan": {
+        "features": {
+          "houseReviews": {
+            "free": "Verrouillé",
+            "label": "Avis sur les logements",
+            "paid": "Inclus"
+          },
+          "listingAccess": {
+            "free": "Toutes les annonces",
+            "label": "Accès aux annonces",
+            "paid": "Toutes les annonces"
+          },
+          "maintenanceRequests": {
+            "free": "Verrouillé",
+            "label": "Demandes de maintenance dans l'application",
+            "paid": "Inclus"
+          },
+          "mapView": {
+            "free": "Verrouillé",
+            "label": "Vue carte et lien de localisation",
+            "paid": "Inclus"
+          },
+          "messaging": {
+            "free": "Jusqu'à 3 par mois",
+            "label": "Messagerie avec agents/propriétaires",
+            "paid": "Illimitée"
+          },
+          "priorityAlerts": {
+            "free": "Verrouillé",
+            "label": "Alerte prioritaire sur les demandes",
+            "paid": "Inclus"
+          },
+          "viewingFee": {
+            "free": "Tarif du marché",
+            "label": "Frais de visite",
+            "paid": "Plafonnés à 5 000 RWF"
+          },
+          "whatsappAlerts": {
+            "free": "Verrouillé",
+            "label": "Alertes WhatsApp",
+            "paid": "Inclus"
+          }
+        }
+      },
+      "preferences": {
+        "channels": {
+          "email": "E-mail",
+          "inApp": "Dans l'application",
+          "sms": "SMS",
+          "whatsapp": "WhatsApp"
+        },
+        "columnNotification": "Notification",
+        "groups": {
+          "flatmates": {
+            "items": {
+              "newFlatmateMatch": "Nouvelle correspondance de colocataire",
+              "newFlatmateMessage": "Nouveau message d'un colocataire",
+              "someoneInterested": "Quelqu'un s'intéresse à votre profil"
+            },
+            "title": "Colocataires"
+          },
+          "hauxhuntUpdates": {
+            "items": {
+              "productUpdatesFeatures": "Mises à jour du produit et nouvelles fonctionnalités",
+              "tipsRecommendations": "Conseils et recommandations"
+            },
+            "title": "Actualités RentUp"
+          },
+          "messagePreferences": {
+            "items": {
+              "messageFromRepresentative": "Message d'un représentant du bien",
+              "newMessageReceived": "Nouveau message reçu"
+            },
+            "title": "Préférences de messagerie"
+          },
+          "propertySearch": {
+            "items": {
+              "availabilityChanges": "Changements de disponibilité des biens",
+              "newMatches": "Nouvelles correspondances des recherches enregistrées",
+              "priceChanges": "Changements de prix des biens favoris"
+            },
+            "title": "Recherche de biens"
+          },
+          "rentalPayments": {
+            "items": {
+              "maintenanceUpdates": "Mises à jour de maintenance",
+              "paymentSuccessFailed": "Paiement réussi ou échoué",
+              "rentDueSoon": "Loyer bientôt dû",
+              "rentalSetupUpdates": "Mises à jour de la mise en place de la location"
+            },
+            "title": "Location et paiements"
+          },
+          "viewingsApplications": {
+            "items": {
+              "additionalInfoRequested": "Informations supplémentaires demandées",
+              "applicationStatusUpdates": "Mises à jour du statut des candidatures",
+              "rentalInvitations": "Invitations à louer",
+              "viewingConfirmations": "Confirmations et changements de visites"
+            },
+            "title": "Visites et candidatures"
+          }
+        },
+        "whatsappAlertsLabel": "Alertes WhatsApp"
+      },
+      "sectionsNavAria": "Sections du compte",
+      "security": {
+        "accountData": {
+          "deleteAccountButton": "Supprimer le compte",
+          "deleteAccountDescription": "Supprimez définitivement votre compte RentUp, votre profil et les données enregistrées de votre compte. Cette action est irréversible.",
+          "deleteAccountHeading": "Supprimer le compte",
+          "title": "Données du compte"
+        },
+        "changePassword": {
+          "confirmNewPasswordLabel": "Confirmer le nouveau mot de passe",
+          "confirmNewPasswordPlaceholder": "Répétez le nouveau mot de passe",
+          "currentPasswordLabel": "Mot de passe actuel",
+          "currentPasswordPlaceholder": "Saisissez le mot de passe actuel",
+          "lastChanged": "Dernière modification le {{date}}",
+          "newPasswordLabel": "Nouveau mot de passe",
+          "newPasswordPlaceholder": "Au moins 8 caractères",
+          "title": "Changer le mot de passe",
+          "toastUpdated": "Mot de passe mis à jour",
+          "updateButton": "Mettre à jour le mot de passe"
+        },
+        "devices": {
+          "logOut": "Se déconnecter",
+          "logOutOthers": "Déconnecter les autres sessions",
+          "subtitle": "Activité récente de votre compte.",
+          "title": "Appareils sur lesquels vous êtes connecté",
+          "toastLoggedOut": "{{device}} déconnecté"
+        },
+        "updateContact": {
+          "emailPlaceholder": "Saisissez votre adresse e-mail",
+          "emailVerifiedToast": "Adresse e-mail vérifiée",
+          "otpDigitAria": "{{label}}, chiffre {{index}}",
+          "otpLabel": "Saisissez le code OTP envoyé à {{destination}} :",
+          "phoneVerifiedToast": "Numéro de téléphone vérifié",
+          "title": "Mettre à jour l'e-mail et le numéro de téléphone",
+          "verificationSentToast": "Code de vérification envoyé à {{destination}}"
+        }
+      },
+      "subheading": "Gérez votre profil, votre sécurité, vos moyens de paiement et vos préférences de communication.",
+      "tabs": {
+        "loginSecurity": "Connexion et sécurité",
+        "notificationsPreferences": "Notifications et préférences",
+        "paymentMethods": "Moyens de paiement",
+        "personalInformation": "Informations personnelles",
+        "planBilling": "Forfait et facturation"
+      },
+      "toast": {
+        "accountChangesSaved": "Modifications du compte enregistrées"
+      },
+      "verified": "Vérifié",
+      "verify": "Vérifier"
+    },
+    "applicationDetail": {
+      "actionRequired": {
+        "body": "{{representative}} a demandé votre {{documentType}}.",
+        "dueOn": "Échéance : 17 août 2026",
+        "heading": "Action requise",
+        "removeSelectedDocumentAria": "Retirer le document sélectionné",
+        "replaceDocument": "Remplacer le document",
+        "requestedOn": "Demandé le : 14 août 2026",
+        "submitDocument": "Envoyer le document",
+        "uploadDocument": "Téléverser le document"
+      },
+      "activity": {
+        "additionalDocumentRequested": "Document supplémentaire demandé",
+        "applicationSubmitted": "Candidature envoyée",
+        "dates": {
+          "aug10": "14 août",
+          "aug12": "14 août",
+          "aug14": "14 août"
+        },
+        "documentUploadedAndSubmitted": "{{documentName}} téléversé et envoyé",
+        "documentsUploaded": "Documents téléversés",
+        "movedToUnderReview": "Candidature passée en cours d'examen",
+        "today": "Aujourd'hui"
+      },
+      "applicationIdLabel": "N° de candidature",
+      "backToApplications": "Retour aux candidatures",
+      "documents": {
+        "identityDocument": "Pièce d'identité",
+        "noneAvailableDescription": "Aucun fichier téléversé n'est joint à cette candidature.",
+        "noneAvailableTitle": "Aucun document disponible",
+        "referenceDocument": "Document de référence",
+        "statusPending": "En attente",
+        "statusReceived": "Reçu",
+        "statusRequested": "Demandé",
+        "statusSelected": "Sélectionné",
+        "statusVerified": "Vérifié",
+        "upload": "Téléverser",
+        "view": "Voir"
+      },
+      "fallback": {
+        "date": "Envoyée aujourd'hui",
+        "message": "Votre candidature a bien été reçue."
+      },
+      "heading": "Candidature : {{title}}",
+      "preview": {
+        "ariaLabel": "Aperçu de {{name}}",
+        "closeAria": "Fermer l'aperçu du document",
+        "documentPreviewLabel": "Aperçu du document",
+        "unavailableDescription": "L'aperçu de {{name}} n'est pas disponible.",
+        "unavailableTitle": "Aperçu indisponible"
+      },
+      "progressCaption": {
+        "completeOn": "10 août · Terminé",
+        "current": "En cours",
+        "pending": "En attente"
+      },
+      "progressSteps": {
+        "actionRequired": "Action requise",
+        "applicationSubmitted": "Candidature envoyée",
+        "decision": "Décision en attente",
+        "decisionPending": "Décision en attente",
+        "documentsReceived": "Documents reçus",
+        "underReview": "En cours d'examen"
+      },
+      "reviewer": {
+        "heading": "Examinée par",
+        "message": "Message",
+        "propertyManagerFallbackRole": "Gestionnaire immobilier"
+      },
+      "sections": {
+        "activity": "Activité",
+        "documents": "Documents",
+        "progress": "Avancement de la candidature",
+        "summary": "Résumé de la candidature"
+      },
+      "statusLabels": {
+        "actionRequired": "Action requise",
+        "approved": "Approuvée",
+        "completed": "Terminée",
+        "decisionPending": "Décision en attente",
+        "draft": "Brouillon",
+        "notSelected": "Non retenue",
+        "submitted": "Envoyée",
+        "underReview": "En cours d'examen",
+        "withdrawn": "Retirée"
+      },
+      "summary": {
+        "applicant": "Candidat",
+        "coApplicant": "Co-candidat",
+        "employedFallback": "Salarié",
+        "moveInFallback": "Non renseigné",
+        "leaseFallback": "Non renseigné",
+        "incomeAndRentPayment": "Revenus et paiement du loyer",
+        "incomeRangeProvided": "Tranche de revenus indiquée",
+        "incomeSourceProvided": "Source de revenus indiquée",
+        "leaseLabel": "Bail : {{value}}",
+        "moveInLabel": "Emménagement : {{value}}",
+        "noCoApplicant": "Aucun co-candidat",
+        "noPets": "Aucun animal",
+        "occupantsCount": "{{count}} occupants",
+        "paymentMethodProvided": "Moyen de paiement indiqué",
+        "primaryApplicant": "Candidat principal",
+        "rentalPreferences": "Préférences de location"
+      },
+      "toasts": {
+        "documentUploaded": "Document téléversé avec succès.",
+        "readyToSubmit": "{{fileName}} est prêt à être envoyé."
+      },
+      "viewProperty": "Voir le bien"
+    },
+    "applicationNew": {
+      "alreadyApplied": {
+        "allApplications": "Toutes les candidatures",
+        "body": "Vous avez déjà postulé pour {{title}}. Ouvrez votre candidature pour suivre son avancement au lieu d'en envoyer une nouvelle.",
+        "heading": "Vous avez déjà postulé",
+        "illustrationAlt": "Illustration de candidature déjà reçue",
+        "viewApplication": "Voir la candidature"
+      },
+      "applicationsLink": "Candidatures",
+      "applyingFor": "Candidature pour",
+      "back": "Retour",
+      "coApplicantHelp": "Un co-candidat partage la responsabilité du bail et fournit ses propres informations.",
+      "continue": "Continuer",
+      "documents": {
+        "addedClickToReplace": "Ajouté · Cliquez pour remplacer",
+        "chooseFile": "Choisir un fichier",
+        "identityDocument": "Pièce d'identité",
+        "referenceDocument": "Document de référence",
+        "requirement": "Une pièce d'identité est requise. PDF, JPG ou PNG."
+      },
+      "draftSavedToast": "Candidature enregistrée dans les brouillons",
+      "employmentOptions": {
+        "employed": "Salarié",
+        "other": "Autre",
+        "retired": "Retraité",
+        "selfEmployed": "Indépendant",
+        "student": "Étudiant"
+      },
+      "fields": {
+        "coApplicant": "Co-candidat",
+        "email": "E-mail",
+        "employment": "Situation professionnelle",
+        "fullName": "Nom complet",
+        "income": "Revenu mensuel",
+        "incomeSource": "Source de revenus",
+        "lease": "Durée du bail",
+        "moveIn": "Date d'emménagement souhaitée",
+        "occupants": "Nombre d'occupants",
+        "pets": "Animaux",
+        "phone": "Numéro de téléphone",
+        "reason": "Motif du déménagement",
+        "referenceName": "Nom de la référence",
+        "referencePhone": "Téléphone de la référence",
+        "relationship": "Lien",
+        "rentPayment": "Comment paierez-vous le loyer ?"
+      },
+      "incomeRanges": {
+        "above": "Plus de {{amount}}",
+        "between": "Entre {{min}} et {{max}}",
+        "under": "Moins de {{amount}}"
+      },
+      "incomeSources": {
+        "familySupport": "Soutien familial",
+        "freelanceOrContractWork": "Travail indépendant ou contractuel",
+        "investmentsOrRentalIncome": "Investissements ou revenus locatifs",
+        "other": "Autre",
+        "pensionOrRetirementIncome": "Pension ou revenus de retraite",
+        "salaryOrWages": "Salaire",
+        "selfEmploymentOrBusiness": "Activité indépendante ou entreprise"
+      },
+      "occupantsHelp": "Comptez toutes les personnes qui vivront dans le logement, vous compris.",
+      "placeholders": {
+        "leaseLength": "Durée du bail",
+        "noPets": "Aucun animal",
+        "none": "Aucun",
+        "reasonForMoving": "Motif du déménagement",
+        "relationshipExample": "Lien"
+      },
+      "rentPaymentMethods": {
+        "bankTransfer": "Virement bancaire",
+        "cashDeposit": "Dépôt en espèces",
+        "employerPaidHousingAllowance": "Indemnité de logement payée par l'employeur",
+        "mobileMoney": "Mobile Money",
+        "other": "Autre",
+        "standingOrderOrDirectDebit": "Virement permanent ou prélèvement automatique"
+      },
+      "review": {
+        "applicant": "Candidat",
+        "consent": "Je confirme que les informations fournies sont exactes et j'accepte qu'elles soient partagées avec le représentant du bien.",
+        "documents": "Documents",
+        "documentsAttachedOne": "{{count}} document joint",
+        "documentsAttachedOther": "{{count}} documents joints",
+        "leaseLabel": "Bail : {{value}}",
+        "moveInLabel": "Emménagement : {{value}}",
+        "notProvided": "Non renseigné",
+        "occupantsLabel": "Occupants : {{value}}",
+        "property": "Bien",
+        "rentalDetails": "Détails de la location"
+      },
+      "saveDraft": "Enregistrer le brouillon",
+      "selectPrompts": {
+        "employment": "Sélectionnez la situation professionnelle",
+        "income": "Sélectionnez le revenu mensuel",
+        "incomeSource": "Sélectionnez la source de revenus",
+        "rentPayment": "Sélectionnez le moyen de paiement"
+      },
+      "stepProgress": "Étape {{current}} sur {{total}}",
+      "steps": {
+        "aboutYou": "À propos de vous",
+        "documents": "Documents",
+        "employment": "Emploi",
+        "household": "Foyer",
+        "references": "Références",
+        "rentalNeeds": "Besoins de location",
+        "review": "Vérification"
+      },
+      "submitApplication": "Envoyer la candidature",
+      "submitted": {
+        "applicationIdLabel": "N° de candidature",
+        "body": "Votre candidature pour {{title}} a été envoyée.",
+        "heading": "Candidature envoyée",
+        "illustrationAlt": "Illustration de candidature reçue",
+        "message": "Message",
+        "statusLabel": "Statut",
+        "statusValue": "Envoyée",
+        "viewApplication": "Voir la candidature"
+      }
+    },
+    "flatmateMatches": {
+      "backToCatalog": "Retour au catalogue",
+      "card": {
+        "browseHomesTogether": "Chercher un logement ensemble",
+        "discussLivingArrangement": "Discuter de la colocation",
+        "housingPlan": "Projet de logement",
+        "imInterestedToo": "Je suis intéressé aussi",
+        "interestedInYouNote": "Souhaite être votre colocataire",
+        "matchedToday": "Correspondance aujourd'hui",
+        "message": "Message",
+        "monthlyBudget": "Budget mensuel",
+        "moveInDate": "Date d'emménagement",
+        "notForMe": "Pas pour moi",
+        "perMonth": "/ mois",
+        "removeInterest": "Retirer mon intérêt",
+        "situation": {
+          "hasPlace": "A déjà un logement",
+          "looking": "Cherche un logement"
+        },
+        "viewProfile": "Voir le profil",
+        "waitingForResponse": "En attente de réponse"
+      },
+      "empty": {
+        "imageAlt": "Aucun résultat trouvé",
+        "matches": {
+          "description": "Lorsque vous et un autre locataire montrez tous deux de l'intérêt, vous le verrez ici.",
+          "title": "Aucune correspondance pour l'instant"
+        },
+        "received": {
+          "description": "Les locataires qui s'intéressent à vous apparaîtront ici.",
+          "title": "Aucun intérêt reçu"
+        },
+        "sent": {
+          "description": "Les locataires auxquels vous vous intéressez apparaîtront ici.",
+          "title": "Aucun intérêt envoyé"
+        }
+      },
+      "heading": "Correspondances de colocataires",
+      "modal": {
+        "combinedEstimate": "Estimation combinée : {{min}} – {{max}}",
+        "description": "Apprenez-en davantage sur {{name}} avant d'envisager de vivre ensemble.",
+        "expectedMonthlyShare": "Part mensuelle prévue",
+        "eyebrow": "Lien de colocation",
+        "imageAlt": "Illustration « C'est un match »",
+        "livingArrangementArea": "Zone de colocation",
+        "potentialCombinedBudget": "Budget combiné potentiel",
+        "preferredAreasOverlap": "Quartiers préférés en commun",
+        "startChat": "Démarrer la discussion",
+        "title": "C'est un match !"
+      },
+      "subheading": "Les personnes avec qui vous êtes en contact et celles qui s'intéressent à vous.",
+      "tabs": {
+        "matches": "Correspondances",
+        "received": "Reçus",
+        "sent": "Envoyés"
+      }
+    },
+    "flatmateProfile": {
+      "backToBrowse": "Retour aux colocataires",
+      "form": {
+        "common": {
+          "add": "Ajouter",
+          "female": "Femme",
+          "flexible": "Flexible",
+          "male": "Homme"
+        },
+        "example": "ex. {{value}}",
+        "housing": {
+          "areas": {
+            "addPlaceholder": "Ajouter un autre quartier...",
+            "label": "Zones / quartiers préférés"
+          },
+          "budget": {
+            "helperHasPlace": "Loyer mensuel que vous attendez du colocataire.",
+            "helperLooking": "Loyer maximal que vous êtes prêt à payer.",
+            "labelHasPlace": "Part attendue (RWF)",
+            "labelLooking": "Budget mensuel (RWF)"
+          },
+          "currentSituation": "Votre situation actuelle",
+          "furnishing": {
+            "label": "Ameublement",
+            "options": {
+              "furnishedPreferred": "Meublé de préférence",
+              "semiFurnished": "Semi-meublé"
+            }
+          },
+          "genderPreference": {
+            "label": "Préférence de genre"
+          },
+          "heading": "Situation de logement et budget",
+          "moveIn": {
+            "label": "Emménagement souhaité",
+            "options": {
+              "availableNow": "Disponible maintenant",
+              "nov2026": "Novembre 2026",
+              "oct2026": "Octobre 2026",
+              "sep2026": "Septembre 2026"
+            }
+          },
+          "propertyType": {
+            "label": "Type de bien préféré",
+            "options": {
+              "houseVilla": "Maison / Villa",
+              "penthouse": "Penthouse",
+              "sharedDuplex": "Duplex partagé"
+            }
+          },
+          "rentals": {
+            "apartmentPrivateParking": "Appartement 2 chambres avec parking privé (Lekki, Lagos)",
+            "familyHomeGarden": "Maison familiale 3 chambres avec jardin (Remera, Kigali)",
+            "modern2br": "2 chambres moderne (Nyarutarama, Kigali)"
+          },
+          "sharingRental": {
+            "helper": "Associe votre profil de colocataire à votre location actuelle (elle ne sera pas republiée).",
+            "label": "Laquelle de vos locations actuelles partagez-vous ?"
+          },
+          "situation": {
+            "hasPlace": {
+              "description": "Je loue actuellement un logement et j'ai une chambre disponible.",
+              "label": "J'ai déjà un logement"
+            },
+            "looking": {
+              "description": "Je veux trouver des colocataires et chercher un logement ensemble.",
+              "label": "Je cherche un logement"
+            }
+          },
+          "stay": {
+            "label": "Durée de séjour souhaitée",
+            "options": {
+              "sixToTwelve": "6–12 mois",
+              "twelvePlus": "12 mois et plus"
+            }
+          },
+          "subheading": "Quel type de colocation recherchez-vous ?"
+        },
+        "lifestyle": {
+          "addTagPlaceholder": "Ajouter une autre étiquette de mode de vie...",
+          "cleanliness": {
+            "label": "Propreté",
+            "options": {
+              "cleanSharedSpaces": "Espaces communs propres",
+              "veryTidy": "Très ordonné"
+            }
+          },
+          "description": "Choisissez les étiquettes qui décrivent le mieux votre mode de vie, vos routines et vos habitudes (trois maximum). Elles s'afficheront sur votre carte de profil.",
+          "detailsHeading": "Mode de vie et compatibilité",
+          "detailsSubheading": "Indiquez vos routines et préférences pour trouver des colocataires compatibles.",
+          "guests": {
+            "label": "Préférence pour les invités",
+            "options": {
+              "friendsOccasionally": "Des amis de temps en temps",
+              "noOvernightGuests": "Pas d'invités pour la nuit",
+              "occasionalVisitors": "Visiteurs occasionnels"
+            }
+          },
+          "heading": "Ce qui vous décrit le mieux",
+          "pets": {
+            "label": "Préférence pour les animaux",
+            "options": {
+              "cats": "D'accord avec les chats",
+              "dogs": "D'accord avec les chiens",
+              "none": "Pas d'animaux",
+              "smallPets": "D'accord avec les petits animaux"
+            }
+          },
+          "sleepSchedule": {
+            "label": "Rythme de sommeil",
+            "options": {
+              "earlyRiser": "Lève-tôt",
+              "earlySleeper": "Couche-tôt",
+              "nightOwl": "Oiseau de nuit"
+            }
+          },
+          "socialStyle": {
+            "label": "Style social",
+            "options": {
+              "balanced": "Équilibré",
+              "quietHome": "Logement calme",
+              "quietWeekdaysSocialWeekends": "Calme en semaine, sociable le week-end",
+              "socialHome": "Logement convivial / aime recevoir"
+            }
+          }
+        },
+        "personal": {
+          "age": "Âge",
+          "city": "Ville actuelle",
+          "country": "Pays",
+          "firstName": "Prénom",
+          "gender": "Votre genre",
+          "heading": "Profil personnel",
+          "occupation": "Profession",
+          "photoAlt": "Photo de {{name}}",
+          "verifiedPhoto": "Photo vérifiée · {{location}}"
+        }
+      },
+      "heading": "Mon profil de colocataire",
+      "publishProfile": "Publier le profil",
+      "subheading": "Indiquez vos préférences de logement et votre mode de vie pour que de futurs colocataires puissent vous trouver.",
+      "tabs": {
+        "edit": "Modifier le profil",
+        "preview": "Aperçu en direct"
+      },
+      "tags": {
+        "cooksAtHome": "Cuisine à la maison",
+        "fitnessEnthusiast": "Passionné de sport",
+        "hybridProfessional": "Travail hybride",
+        "nonSmoker": "Non-fumeur",
+        "remoteWorker": "Télétravailleur",
+        "respectfulOfPrivacy": "Respectueux de l'intimité",
+        "vegetarian": "Végétarien"
+      },
+      "toast": {
+        "published": "Votre profil de colocataire est publié et actif !"
+      }
+    },
+    "maintenanceDetail": {
+      "backLink": "Retour à la maintenance",
+      "cards": {
+        "issueDetailsTitle": "Détails du problème",
+        "issueResolvedTitle": "Problème résolu",
+        "propertyManagerTitle": "Gestionnaire immobilier",
+        "requestClosedTitle": "Demande clôturée",
+        "scheduledVisitTitle": "Intervention prévue",
+        "statusTimelineTitle": "Historique du statut",
+        "updatesTitle": "Mises à jour"
+      },
+      "dialog": {
+        "actions": {
+          "cancel": "Annuler la demande",
+          "information": "Envoyer les informations",
+          "reopen": "Rouvrir la demande",
+          "reschedule": "Demander un changement"
+        },
+        "addInfoDefaultText": "Ajoutez les détails demandés.",
+        "addPhotosLabel": "Ajouter des photos",
+        "cancelButton": "Annuler",
+        "cancelDescription": "{{title}} sera marquée comme annulée.",
+        "cancelReasonPlaceholder": "Le problème s'est réglé tout seul, plus nécessaire...",
+        "closeAria": "Fermer la fenêtre",
+        "currentAppointment": "Rendez-vous actuel : {{date}} · {{time}}",
+        "keepRequestButton": "Conserver la demande",
+        "noteLabel": "Note",
+        "notePlaceholder": "Ajoutez une note utile",
+        "preferredDateLabel": "Date souhaitée",
+        "reasonForRescheduleLabel": "Raison de la demande d'un autre horaire",
+        "reasonLabel": "Motif",
+        "reopenPrompt": "Dites-nous ce qui nécessite encore une intervention.",
+        "rescheduleReasonPlaceholder": "Expliquez pourquoi le rendez-vous actuel ne vous convient plus...",
+        "timeWindowLabel": "Créneau horaire",
+        "timeWindows": {
+          "afternoon": "Après-midi",
+          "evening": "Soir",
+          "morning": "Matin"
+        },
+        "titles": {
+          "cancel": "Annuler la demande de maintenance ?",
+          "reopen": "Rouvrir la demande de maintenance ?",
+          "reschedule": "Demander un autre horaire"
+        }
+      },
+      "fields": {
+        "category": "Catégorie",
+        "completed": "Terminé",
+        "date": "Date",
+        "issuePhotoAlt": "Photo du problème",
+        "maintenanceContact": "Contact maintenance",
+        "time": "Heure",
+        "urgency": "Urgence"
+      },
+      "informationNeeded": {
+        "addInformationButton": "Ajouter des informations",
+        "badge": "Informations requises",
+        "heading": "Le gestionnaire immobilier a demandé plus de détails.",
+        "messageManagerLink": "Écrire au gestionnaire",
+        "sentLabel": "Informations envoyées"
+      },
+      "maintenanceLabelPrefix": "Maintenance : {{title}}",
+      "managedThrough": "Géré par {{name}} · {{role}}",
+      "messagePropertyManagerLink": "Écrire au gestionnaire immobilier",
+      "moreActionsAria": "Autres actions sur la demande",
+      "openMessagesLink": "Ouvrir les messages",
+      "requestIdPrefix": "Demande {{id}}",
+      "requestNewTimeButton": "Demander un nouvel horaire",
+      "resolved": {
+        "confirmFixedButton": "Oui, c'est réparé",
+        "confirmQuestion": "Le problème est-il résolu ?",
+        "confirmedFixedMessage": "Vous avez confirmé que ce problème est réglé.",
+        "defaultResolutionText": "Les travaux de maintenance ont été effectués.",
+        "stillExistsButton": "Le problème persiste"
+      },
+      "status": {
+        "cancelled": "Annulée",
+        "inProgress": "En cours",
+        "resolved": "Résolue",
+        "scheduled": "Planifiée",
+        "submitted": "Envoyée",
+        "underReview": "En cours d'examen",
+        "waitingForRenter": "En attente du locataire"
+      },
+      "submittedPrefix": "Envoyée le {{date}}",
+      "timeline": {
+        "current": "En cours",
+        "pending": "En attente"
+      },
+      "toasts": {
+        "informationSent": "Informations envoyées",
+        "newTimeRequested": "Nouvel horaire demandé",
+        "requestCancelled": "Demande de maintenance annulée",
+        "requestClosed": "Demande clôturée",
+        "requestReopened": "Demande de maintenance rouverte"
+      },
+      "updates": {
+        "requestSubmitted": "Demande envoyée.",
+        "reviewedRequest": "Le gestionnaire immobilier a examiné la demande.",
+        "technicianAssigned": "Technicien assigné.",
+        "visitScheduled": "Intervention prévue le 17 août."
+      },
+      "urgency": {
+        "normal": "Normale",
+        "urgent": "Urgente"
+      }
+    },
+    "maintenanceList": {
+      "access": {
+        "contactMeFirst": "Me contacter d'abord",
+        "no": "Non",
+        "yes": "Oui"
+      },
+      "allRentalsOption": "Toutes les locations",
+      "areas": {
+        "balcony": "Balcon",
+        "bedroom": "Chambre",
+        "commonArea": "Partie commune",
+        "entrance": "Entrée",
+        "kitchen": "Cuisine",
+        "livingRoom": "Salon",
+        "mainBathroom": "Salle de bain principale",
+        "other": "Autre"
+      },
+      "card": {
+        "messageLink": "Message",
+        "viewDetailsLink": "Voir les détails",
+        "viewLink": "Voir"
+      },
+      "categories": {
+        "appliance": "Électroménager",
+        "bathroom": "Salle de bain",
+        "cleaningCommonArea": "Nettoyage / Parties communes",
+        "doorsLocks": "Portes / Serrures",
+        "electrical": "Électricité",
+        "heatingCooling": "Chauffage / Climatisation",
+        "internetUtilities": "Internet / Services",
+        "kitchen": "Cuisine",
+        "other": "Autre",
+        "pest": "Nuisibles",
+        "plumbing": "Plomberie",
+        "structural": "Structure",
+        "waterLeak": "Fuite d'eau"
+      },
+      "contactMethod": {
+        "email": "E-mail",
+        "hauxhuntMessages": "Messages RentUp",
+        "phone": "Téléphone"
+      },
+      "emptyResults": {
+        "description": "Les demandes pour cette location apparaîtront ici.",
+        "heading": "Aucune demande : {{status}}"
+      },
+      "emptyState": {
+        "clearCommunicationDescription": "Obtenez rapidement des retours sur vos demandes de maintenance, sans attendre indéfiniment.",
+        "clearCommunicationTitle": "Une communication claire",
+        "createSendDescription": "Envoyez vos demandes de maintenance à votre propriétaire dès qu'un problème survient.",
+        "createSendTitle": "Créez et envoyez des demandes de réparation",
+        "startRequest": "Commencer une demande",
+        "title": "Obtenez rapidement de l'aide pour la maintenance",
+        "trackProgressDescription": "Recevez des nouvelles de votre réparation du début à la fin.",
+        "trackProgressTitle": "Suivez l'avancement"
+      },
+      "fields": {
+        "accessQuestion": "Quelqu'un peut-il entrer en votre absence ?",
+        "category": "Catégorie",
+        "completed": "Terminé",
+        "contact": "Contact",
+        "describeProblem": "Décrivez le problème",
+        "describeProblemPlaceholder": "Le robinet de la cuisine fuit sans arrêt depuis hier...",
+        "issue": "Problème",
+        "issueCategory": "Catégorie du problème",
+        "issueTitle": "Titre du problème",
+        "issueTitlePlaceholder": "Robinet de cuisine qui fuit",
+        "latestUpdate": "Dernière mise à jour",
+        "photos": "Photos",
+        "photosAttached": "{{count}} jointe(s)",
+        "preferredContactMethod": "Moyen de contact préféré",
+        "preferredVisit": "Intervention souhaitée",
+        "preferredVisitTime": "Horaire d'intervention souhaité",
+        "property": "Bien",
+        "propertyAccess": "Accès au logement",
+        "rental": "Location",
+        "requestId": "N° de demande",
+        "status": "Statut",
+        "urgency": "Urgence",
+        "whereIsIssue": "Où se situe le problème ?"
+      },
+      "filterByRentalAria": "Filtrer par location",
+      "noActiveRental": {
+        "description": "Les demandes de maintenance sont disponibles dès que vous avez une location RentUp active.",
+        "title": "Aucune location active",
+        "viewMyRentals": "Voir mes locations"
+      },
+      "reportDialog": {
+        "addPhotos": {
+          "addLabel": "Ajouter",
+          "description": "Les photos aident le gestionnaire immobilier à comprendre le problème",
+          "previewAlt": "Aperçu du problème",
+          "removeAria": "Retirer la photo",
+          "title": "Ajouter des photos"
+        },
+        "cancelButton": "Annuler",
+        "closeAria": "Fermer la fenêtre",
+        "defaultLatestUpdate": "Demande reçue par le gestionnaire immobilier",
+        "review": {
+          "backButton": "Retour",
+          "submitButton": "Envoyer la demande"
+        },
+        "reviewRequestButton": "Vérifier la demande",
+        "stepLabels": {
+          "issueDetails": "Détails du problème",
+          "review": "Vérification"
+        },
+        "success": {
+          "backButton": "Retour à la maintenance",
+          "sentMessage": "Votre demande a été envoyée au gestionnaire immobilier.",
+          "toast": "Demande de maintenance envoyée",
+          "viewRequestButton": "Voir la demande"
+        },
+        "successTitle": "Demande de maintenance envoyée",
+        "title": "Signaler un problème de maintenance",
+        "urgentWarning": "En cas de danger immédiat, contactez les services d'urgence locaux ou directement votre gestionnaire immobilier. RentUp ne fournit pas de services d'urgence."
+      },
+      "reportIssueButton": "Signaler un problème",
+      "status": {
+        "cancelled": "Annulée",
+        "inProgress": "En cours",
+        "resolved": "Résolue",
+        "scheduled": "Planifiée",
+        "submitted": "Envoyée",
+        "underReview": "En cours d'examen",
+        "waitingForRenter": "En attente du locataire"
+      },
+      "subtitle": "Signalez et suivez les problèmes de maintenance de vos locations RentUp.",
+      "tabs": {
+        "all": "Toutes",
+        "open": "Ouvertes",
+        "resolved": "Résolues"
+      },
+      "timeOfDay": {
+        "afternoon": "Après-midi",
+        "evening": "Soir",
+        "morning": "Matin"
+      },
+      "urgency": {
+        "normal": "Normale",
+        "urgent": "Urgente"
+      }
+    },
+    "messages": {
+      "backToFlatmatesAria": "Retour aux colocataires",
+      "camera": {
+        "captureAria": "Prendre une photo",
+        "closeAria": "Fermer l'appareil photo",
+        "dialogAria": "Prendre une photo",
+        "permissionError": "Impossible d'accéder à votre appareil photo. Vérifiez l'autorisation de caméra de votre navigateur et réessayez."
+      },
+      "composer": {
+        "attachAria": "Joindre",
+        "camera": "Appareil photo",
+        "document": "Document",
+        "photo": "Photo",
+        "placeholder": "Écrivez un message",
+        "sendAria": "Envoyer le message"
+      },
+      "contextActions": {
+        "continueSetup": "Continuer la mise en place",
+        "viewApplication": "Voir la candidature",
+        "viewProfile": "Voir le profil",
+        "viewProperty": "Voir le bien",
+        "viewRental": "Voir la location",
+        "viewRequest": "Voir la demande",
+        "viewViewing": "Voir la visite"
+      },
+      "sidebar": {
+        "documentPreview": "📄 {{name}}",
+        "emptyState": {
+          "clearSearch": "Effacer la recherche",
+          "noConversationsUnderFilter": "Aucune conversation dans {{filter}} pour l'instant.",
+          "noMessagesBody": "Vous n'avez encore aucun message. Lorsque vous recevrez un message, il apparaîtra ici.",
+          "noMessagesTitle": "Aucun message",
+          "noReadBody": "Les messages que vous avez ouverts apparaîtront ici.",
+          "noReadTitle": "Aucun message lu",
+          "noResultsBody": "Essayez un autre nom ou un autre bien, ou effacez votre recherche.",
+          "noResultsTitle": "Aucun résultat pour « {{query}} »",
+          "noUnreadBody": "Vous êtes à jour. Les nouveaux messages apparaîtront ici.",
+          "noUnreadTitle": "Aucun message non lu"
+        },
+        "filters": {
+          "clearFilter": "Effacer le filtre",
+          "flatmateMatches": "Correspondances de colocataires",
+          "listingEnquiries": "Demandes sur les annonces",
+          "more": "Plus...",
+          "myRental": "Ma location",
+          "propertySearch": "Recherche de biens"
+        },
+        "noMessagesYet": "Aucun message pour l'instant",
+        "photoPreview": "📷 Photo",
+        "resizeAria": "Redimensionner la liste des conversations",
+        "searchAriaLabel": "Rechercher dans les messages",
+        "searchPlaceholder": "Rechercher",
+        "tabs": {
+          "all": "Tous",
+          "read": "Lus",
+          "unread": "Non lus"
+        }
+      },
+      "thread": {
+        "backAria": "Retour aux conversations",
+        "callAria": "Appeler {{name}}",
+        "closeSearchAria": "Fermer la recherche",
+        "moreOptionsAria": "Plus d'options",
+        "noResultsBody": "Aucun message ne correspond à « {{query}} » dans cette conversation.",
+        "noResultsTitle": "Aucun message trouvé",
+        "searchAria": "Rechercher dans la conversation",
+        "searchPlaceholder": "Rechercher dans la conversation avec {{name}}",
+        "selectConversationBody": "Choisissez une conversation dans la liste pour voir les messages.",
+        "selectConversationTitle": "Sélectionnez une conversation"
+      },
+      "time": {
+        "daysAgo": "Il y a {{count}} jours",
+        "justNow": "À l'instant"
+      },
+      "verifiedAria": "Vérifié"
+    },
+    "notificationsPage": {
+      "subtitle": "Mises à jour sur vos candidatures, visites, locations et paiements.",
+      "timeDaysAgo": "Il y a {{count}} jours",
+      "timeHoursAgo": "Il y a {{count}} h",
+      "timeJustNow": "À l'instant",
+      "timeMinutesAgo": "Il y a {{count}} min"
+    },
+    "rentalDetail": {
+      "activity": {
+        "items": {
+          "agreementAdded": {
+            "date": "15 août",
+            "description": "Contrat de location ajouté"
+          },
+          "applicationApproved": {
+            "date": "10 août",
+            "description": "Candidature approuvée"
+          },
+          "depositReceived": {
+            "date": "12 août",
+            "description": "Dépôt de garantie marqué comme reçu"
+          },
+          "viewingCompleted": {
+            "date": "8 août",
+            "description": "Visite effectuée"
+          }
+        }
+      },
+      "documents": {
+        "closePreviewAria": "Fermer l'aperçu du document",
+        "depositReceipt": "Reçu du dépôt de garantie",
+        "depositReceiptDescription": "Confirmation de la réception du dépôt de garantie pour cette location.",
+        "documentStatusLabel": "Statut du document",
+        "managedByLabel": "Géré par",
+        "monthlyRentLabel": "Loyer mensuel",
+        "moveInReport": "État des lieux d'entrée",
+        "moveInReportDescription": "Un relevé de l'état du logement, des équipements et des compteurs à l'emménagement.",
+        "paymentReceipts": "Reçus de paiement",
+        "paymentReceiptsDescription": "Un récapitulatif des loyers enregistrés pour cette location.",
+        "previewLabel": "Aperçu du document",
+        "propertyManagerLabel": "Gestionnaire immobilier",
+        "propertyRepresentativeLabel": "Représentant du bien",
+        "rentalAgreement": "Contrat de location",
+        "rentalIdLabel": "N° de location",
+        "rentalLabel": "Location",
+        "rentalPeriodLabel": "Période de location",
+        "rentalTerms": "Conditions de location",
+        "rentalTermsBody": "Le loyer est payable chaque mois pendant la période de location indiquée ci-dessus. Le locataire s'engage à entretenir le logement et à signaler rapidement les problèmes de maintenance.",
+        "renterSignatureLabel": "Signature du locataire",
+        "statusAvailable": "Disponible",
+        "statusLabel": "Statut",
+        "statusPending": "En attente",
+        "statusSigned": "Signé",
+        "view": "Voir",
+        "viewAriaLabel": "Voir {{name}}"
+      },
+      "endingSoon": {
+        "currentAgreementEnds": "Fin du contrat actuel",
+        "description": "Votre contrat pour {{title}} se termine le {{end}}. Demandez un renouvellement et votre représentant confirmera les nouvelles dates, le loyer et les conditions du contrat.",
+        "enabledAfterRenewal": "Disponible une fois le renouvellement confirmé",
+        "eyebrow": "Location bientôt terminée",
+        "renewalRequested": "Renouvellement demandé",
+        "requestRenewal": "Demander le renouvellement",
+        "septemberPaymentLabel": "Paiement de septembre",
+        "title": "Renouvelez votre contrat de location"
+      },
+      "maintenance": {
+        "exampleIssue": "Robinet de cuisine qui fuit · En cours",
+        "historyAvailable": "Historique de maintenance disponible",
+        "noOpenRequests": "Aucune demande ouverte",
+        "oneOpenRequest": "1 demande ouverte",
+        "reportIssue": "Signaler un problème",
+        "viewMaintenance": "Voir la maintenance"
+      },
+      "messageManager": "Écrire au gestionnaire",
+      "moveIn": {
+        "checklist": {
+          "agreementReviewed": "Contrat de location relu",
+          "depositPaid": "Dépôt de garantie payé",
+          "firstRentPaid": "Premier loyer payé",
+          "inspectionPending": "État des lieux d'entrée en attente",
+          "keysPending": "Remise des clés en attente"
+        },
+        "contactInstructions": "Contactez {{manager}} pour les instructions d'emménagement.",
+        "dateLabel": "Date d'emménagement :"
+      },
+      "overview": {
+        "deposit": "Dépôt de garantie",
+        "monthlyRent": "Loyer mensuel",
+        "nextPayment": "Prochain paiement",
+        "occupants": "Occupants",
+        "rentalEnd": "Fin de la location",
+        "rentalStart": "Début de la location"
+      },
+      "payments": {
+        "makePayment": "Effectuer un paiement",
+        "nextDue": "Prochaine échéance : {{date}}",
+        "noPaymentDue": "Aucun paiement n'est dû après la fin du contrat actuel. Un nouvel échéancier apparaîtra si le renouvellement est confirmé.",
+        "viewAll": "Voir tous les paiements"
+      },
+      "pendingRenewal": "Renouvellement en attente",
+      "property": {
+        "bathroomsCount": " · {{count}} salles de bain",
+        "bedroomsCount": "{{count}} chambres",
+        "bedroomsPending": "Détails des chambres à venir",
+        "residentialHome": "Logement résidentiel",
+        "viewFullProperty": "Voir le bien complet"
+      },
+      "propertyOwnerFallback": "le propriétaire",
+      "renewalToast": "Demande de renouvellement envoyée à {{recipient}}.",
+      "rentPerMonth": "{{amount}} / mois",
+      "sections": {
+        "documents": "Documents",
+        "maintenance": "Maintenance",
+        "managedBy": "Géré par",
+        "moveIn": "Emménagement",
+        "overview": "Aperçu de la location",
+        "payments": "Paiements",
+        "property": "Bien",
+        "recentActivity": "Activité récente",
+        "timeline": "Chronologie de la location"
+      },
+      "statusBadge": {
+        "active": "Active",
+        "ended": "Terminée",
+        "endingSoon": "Se termine bientôt",
+        "upcoming": "À venir"
+      },
+      "timeline": {
+        "steps": {
+          "activeRental": "Location active",
+          "applicationApproved": "Candidature approuvée",
+          "leaseEnd": "Fin du bail",
+          "moveIn": "Emménagement",
+          "rentalConfirmed": "Location confirmée"
+        }
+      }
+    },
+    "rentalSetup": {
+      "agreement": {
+        "continueToPayments": "Continuer vers les paiements",
+        "documentTitle": "Contrat de location – {{property}}",
+        "endDateToBeConfirmed": "Date de fin à confirmer",
+        "keyTerms": "Conditions principales",
+        "readCheckbox": "J'ai lu et examiné le contrat de location.",
+        "rows": {
+          "deposit": "Dépôt de garantie",
+          "monthlyRent": "Loyer mensuel",
+          "noticePeriod": "Préavis",
+          "rentDue": "Échéance du loyer",
+          "thirtyDays": "30 jours"
+        },
+        "signButton": "Signer le contrat",
+        "signedLabel": "Contrat signé · {{date}}",
+        "subtitle": "Lisez attentivement votre contrat de location avant de le signer.",
+        "understoodCheckbox": "Je comprends les conditions et obligations de la location.",
+        "viewFull": "Voir le contrat complet"
+      },
+      "agreementDocument": {
+        "awaitingSignature": "En attente de signature",
+        "fields": {
+          "propertyRepresentative": "Représentant du bien",
+          "propertyRepresentativeSignature": "Représentant du bien",
+          "rentalPeriod": "Période de location",
+          "renter": "Locataire",
+          "renterSignature": "Signature du locataire"
+        },
+        "representativeSigned": "Signé par {{manager}}",
+        "sections": {
+          "careOfProperty": "3. Entretien du logement",
+          "careOfPropertyBody": "Le locataire s'engage à maintenir le logement en bon état et à signaler rapidement les problèmes de maintenance.",
+          "notice": "4. Préavis",
+          "noticeBody": "Chaque partie doit donner un préavis d'au moins 30 jours lorsque le contrat le permet.",
+          "rentAndDeposit": "2. Loyer et dépôt de garantie",
+          "rentAndDepositBody": "Le loyer de {{rent}} est payable le {{dueDay}}. Un dépôt de garantie de {{deposit}} est à verser avant l'emménagement.",
+          "rentalTerm": "1. Durée de la location",
+          "rentalTermOpenEnd": "La location commence le {{start}}. La date de fin reste à confirmer.",
+          "rentalTermWithEnd": "La location commence le {{start}} et se termine le {{end}}."
+        },
+        "title": "Contrat de location résidentielle",
+        "uploadedBy": "Téléversé par {{manager}}"
+      },
+      "complete": {
+        "description": "Votre location pour {{property}} est confirmée. Votre date d'emménagement est le {{startDate}}.",
+        "goToMyRentals": "Aller à mes locations",
+        "imageAlt": "Contrat de location finalisé",
+        "title": "Votre location est prête"
+      },
+      "dateUnavailable": "Date indisponible",
+      "declineInvitation": "Refuser l'invitation",
+      "declined": {
+        "textWithProperty": "Vous avez choisi de ne pas poursuivre la mise en place de la location pour {{property}}.",
+        "title": "Invitation refusée",
+        "viewApplication": "Voir la candidature"
+      },
+      "details": {
+        "continueToAgreement": "Continuer vers le contrat",
+        "questionLink": "Quelque chose ne semble pas correct",
+        "reviewedCheckbox": "J'ai vérifié les détails de la location ci-dessus.",
+        "rows": {
+          "managedBy": "Géré par",
+          "monthly": "Mensuel",
+          "monthlyRent": "Loyer mensuel",
+          "paymentFrequency": "Fréquence de paiement",
+          "property": "Bien",
+          "rentDue": "Échéance du loyer",
+          "rentalEnd": "Fin de la location",
+          "rentalStart": "Début de la location",
+          "securityDeposit": "Dépôt de garantie"
+        },
+        "subtitle": "Vérifiez les conditions fournies par le représentant vérifié du bien."
+      },
+      "invitedBy": "Invité par ",
+      "messageManager": "Écrire au gestionnaire",
+      "modal": {
+        "confirmMockPayment": "Confirmer le paiement fictif",
+        "confirmSign": "Confirmer et signer",
+        "declineTitle": "Refuser cette invitation à louer ?",
+        "paymentBody": "Le paiement de {{amount}} couvre votre dépôt de garantie et le premier mois de loyer.",
+        "paymentTitle": "Payer le dépôt de garantie et le premier mois",
+        "questionBody": "Contactez le représentant du bien avant de continuer si le loyer, les dates, le dépôt ou les conditions sont incorrects.",
+        "questionTitle": "Contester ces détails de location ?",
+        "receiptBody": "{{amount}} · Dépôt de garantie et premier mois de loyer · {{reference}}",
+        "receiptTitle": "Reçu de paiement",
+        "signTitle": "Signer le contrat de location",
+        "typeYourName": "Saisissez votre nom complet pour confirmer votre signature."
+      },
+      "moveIn": {
+        "checklist": {
+          "keysPending": "Remise des clés en attente",
+          "moveInInspectionPending": "État des lieux d'entrée en attente",
+          "rentalAgreementSigned": "Contrat de location signé",
+          "rentalDetailsConfirmed": "Détails de la location confirmés",
+          "requiredPaymentCompleted": "Paiement requis effectué"
+        },
+        "completeSetup": "Terminer la mise en place",
+        "instructions": "Instructions",
+        "instructionsList": {
+          "bringId": "Apportez une pièce d'identité.",
+          "completeInspection": "Effectuez l'état des lieux avant d'accepter les clés.",
+          "meetManager": "Retrouvez {{manager}} au logement."
+        },
+        "keyHandoverTime": "Au logement · 10 h 00",
+        "notStarted": "Non commencé",
+        "rows": {
+          "contact": "Contact",
+          "keyHandover": "Remise des clés",
+          "moveInDate": "Date d'emménagement",
+          "moveInInspection": "État des lieux d'entrée"
+        },
+        "title": "Détails de l'emménagement"
+      },
+      "notReady": {
+        "backToApplications": "Retour aux candidatures",
+        "description": "Votre candidature a été approuvée, mais votre gestionnaire immobilier n'a pas encore envoyé la mise en place de votre location. Revenez bientôt.",
+        "title": "Mise en place de la location pas encore prête"
+      },
+      "payments": {
+        "continueToMoveIn": "Continuer vers l'emménagement",
+        "payButton": "Payer le dépôt et le premier mois",
+        "reference": "Référence {{reference}}",
+        "rows": {
+          "firstMonthsRent": "Premier mois de loyer",
+          "totalDueNow": "Total à payer maintenant"
+        },
+        "status": {
+          "paid": "Payé",
+          "pending": "En attente"
+        },
+        "successful": "Paiement réussi",
+        "title": "Paiements requis",
+        "viewReceipt": "Voir le reçu"
+      },
+      "requirementsProgress": "{{completed}} exigences sur 4 remplies",
+      "statusBadge": {
+        "inProgress": "Mise en place en cours",
+        "readyForMoveIn": "Prêt pour l'emménagement"
+      },
+      "steps": {
+        "complete": "Terminé",
+        "moveIn": "Emménagement",
+        "payments": "Paiements",
+        "rentalAgreement": "Contrat de location",
+        "rentalDetails": "Détails de la location"
+      },
+      "toBeConfirmed": "À confirmer",
+      "verifiedRoleLabel": "{{role}} vérifié",
+      "viewProperty": "Voir le bien"
+    },
+    "rentalsList": {
+      "bathAbbrev": " · {{count}} sdb",
+      "bedAbbrev": " · {{count}} ch.",
+      "emptyState": {
+        "description": "Dès que vous serez invité à finaliser un contrat de location ou à gérer votre loyer via RentUp, votre logement apparaîtra ici.",
+        "findHome": "Trouver un logement",
+        "pastDescription": "Vos anciennes locations RentUp apparaîtront ici une fois terminées.",
+        "pastTitle": "Aucune location passée",
+        "title": "Aucune location pour l'instant",
+        "viewApplications": "Voir les candidatures"
+      },
+      "noMatch": {
+        "description": "Essayez un autre nom de bien ou un autre statut de location.",
+        "title": "Aucune location correspondante"
+      },
+      "pendingRenewal": "Renouvellement en attente",
+      "periodTo": "au {{end}}",
+      "searchByPropertyAria": "Rechercher par nom de bien",
+      "sharedRentalFallback": {
+        "nextPaymentSetupPaid": "Mise en place payée · prochain loyer dû après l'emménagement",
+        "propertyRepresentative": "Votre représentant du bien"
+      },
+      "statusBadge": {
+        "active": "Active",
+        "ended": "Terminée",
+        "endingSoon": "Se termine bientôt",
+        "upcoming": "À venir"
+      },
+      "statusFilterAria": "Filtrer par statut de location",
+      "statusOptions": {
+        "active": "Active",
+        "all": "Tous les statuts",
+        "ended": "Terminée",
+        "endingSoon": "Se termine bientôt",
+        "upcoming": "À venir"
+      },
+      "subtitle": "Gérez les logements que vous louez actuellement et consultez l'historique de vos locations.",
+      "table": {
+        "managedBy": "Géré par",
+        "monthlyRent": "Loyer mensuel",
+        "nextPayment": "Prochain paiement",
+        "property": "Bien",
+        "rentalPeriod": "Période de location",
+        "status": "Statut"
+      },
+      "tabs": {
+        "current": "En cours",
+        "past": "Passées"
+      },
+      "viewMoreInfo": "Plus d'informations"
+    },
+    "saved": {
+      "alreadyFavourited": "Ce logement est déjà dans vos favoris",
+      "countOne": "1 logement favori",
+      "countOther": "{{count}} logements favoris",
+      "emptyState": {
+        "action": "Parcourir les logements",
+        "description": "Touchez le cœur d'un logement qui vous plaît et il apparaîtra ici pour faciliter la comparaison.",
+        "imageAlt": "Aucun logement favori",
+        "title": "Aucun logement favori pour l'instant"
+      },
+      "heading": "Logements favoris",
+      "sortLabel": "Trier :",
+      "sortOptions": {
+        "newest": "Plus récents d'abord",
+        "oldest": "Plus anciens d'abord"
+      },
+      "subtitle": "Rassemblez les logements prometteurs, revoyez leurs détails et retirez ceux qui ne conviennent plus."
+    },
+    "savedSearches": {
+      "card": {
+        "alertStatus": {
+          "daily": "Alertes quotidiennes",
+          "instant": "Alertes instantanées",
+          "paused": "Alertes en pause",
+          "weekly": "Alertes hebdomadaires"
+        },
+        "deleteSearch": "Supprimer la recherche",
+        "editCriteria": "Modifier les critères",
+        "mapTitle": "Carte de {{location}}",
+        "matchesOne": "1 logement correspondant",
+        "matchesOther": "{{count}} logements correspondants",
+        "newBadge": "{{count}} nouveaux",
+        "noMatches": "Aucun logement correspondant",
+        "pauseAlertsAria": "Mettre les alertes en pause",
+        "renameAria": "Renommer {{name}}",
+        "resumeAlertsAria": "Reprendre les alertes",
+        "seeResults": "Voir les résultats"
+      },
+      "createRequest": "Créer une demande de bien",
+      "dialog": {
+        "cancel": "Annuler",
+        "deleteConfirmText": "sera retirée de vos recherches enregistrées et vous ne recevrez plus d'alertes pour celle-ci.",
+        "deleteTitle": "Supprimer la recherche enregistrée ?",
+        "editTitle": "Modifier la recherche",
+        "homeTypeLabel": "Type de logement",
+        "renameTitle": "Renommer la recherche enregistrée",
+        "save": "Enregistrer",
+        "saveChanges": "Enregistrer les modifications",
+        "searchNameLabel": "Nom de la recherche"
+      },
+      "emptyRequests": {
+        "title": "Aucune demande de bien pour l'instant"
+      },
+      "emptySearches": {
+        "action": "Nouvelle recherche",
+        "description": "Enregistrez votre lieu, votre budget et vos préférences de bien pour y revenir facilement et découvrir de nouveaux logements correspondants.",
+        "title": "Enregistrez une recherche et laissez RentUp continuer à chercher"
+      },
+      "mapAttribution": "© contributeurs d'OpenStreetMap",
+      "myRequestsHeading": "Mes demandes",
+      "newSearch": "Nouvelle recherche",
+      "request": {
+        "bedOne": "1 chambre",
+        "bedOther": "{{count}} chambres",
+        "delete": "Supprimer",
+        "moveIn": "Emménagement {{date}}",
+        "pendingBadge": "En attente",
+        "priorityAlertLabel": "Alerte prioritaire",
+        "priorityAlertSent": "Alerte prioritaire envoyée",
+        "submitted": "Envoyée le {{date}}",
+        "titleTemplate": "{{type}} à {{city}}"
+      },
+      "requestsSubtitle": "Dites-nous ce dont vous avez besoin et laissez des partenaires immobiliers vérifiés vous répondre avec des options pertinentes.",
+      "searchesSubtitle": "Suivez les recherches qui comptent pour vous et soyez averti lorsque de nouveaux logements correspondent à vos préférences."
+    },
+    "visits": {
+      "allStatuses": "Tous les statuts",
+      "card": {
+        "actions": {
+          "acceptNewTime": "Accepter le nouvel horaire",
+          "applyNow": "Postuler maintenant",
+          "cancelRequest": "Annuler la demande",
+          "cancelViewing": "Annuler la visite",
+          "changeRequestedTime": "Modifier l'horaire demandé",
+          "getDirections": "Itinéraire",
+          "message": "Message",
+          "notInterested": "Pas intéressé",
+          "requestAnotherTime": "Demander un autre horaire",
+          "reschedule": "Reporter",
+          "suggestAnotherTime": "Proposer un autre horaire",
+          "viewDetails": "Voir les détails",
+          "viewListing": "Voir l'annonce"
+        },
+        "awaitingConfirmationNotice": "Le représentant du bien n'a pas encore confirmé cette visite.",
+        "newTimeSuggestedLabel": "Nouvel horaire proposé",
+        "verified": "Vérifié"
+      },
+      "dialog": {
+        "cancel": "Annuler",
+        "cancelNotice": "Le représentant du bien sera informé que vous ne pouvez plus assister à cette visite.",
+        "cancelTitle": "Annuler cette visite ?",
+        "cancelledIllustrationAlt": "Illustration de rendez-vous annulé",
+        "closeCancelDialogAria": "Fermer la fenêtre d'annulation de visite",
+        "closeRescheduleDialogAria": "Fermer la fenêtre de report",
+        "currentSlot": "Actuel : {{date}} · {{time}}",
+        "detailsTitle": "Détails de la visite",
+        "markNotInterested": "Marquer comme pas intéressé",
+        "noReason": "Aucune raison",
+        "notInterestedDescription": "Cela aide à garder votre historique de visites organisé. La raison est facultative.",
+        "notInterestedTitle": "Marquer comme pas intéressé ?",
+        "notesLabel": "Notes",
+        "reasons": {
+          "foundAnotherProperty": "J'ai trouvé un autre bien",
+          "other": "Autre",
+          "propertyCondition": "État du bien",
+          "sizeLayout": "Taille/agencement",
+          "tooExpensive": "Trop cher"
+        },
+        "requestNewTime": "Demander un nouvel horaire",
+        "rescheduleNotice": "Le représentant du bien devra confirmer le nouvel horaire.",
+        "rescheduleTitle": "Choisissez une autre date et un autre horaire",
+        "saveNote": "Enregistrer la note",
+        "scheduleIllustrationAlt": "Illustration de calendrier et d'horloge",
+        "viewFullListing": "Voir l'annonce complète",
+        "viewingSectionTitle": "Visite"
+      },
+      "emptyState": {
+        "past": {
+          "action": "Trouver un logement",
+          "description": "Les biens que vous avez visités apparaîtront ici.",
+          "title": "Aucun historique de visites pour l'instant"
+        },
+        "pending": {
+          "description": "Les demandes de visite en attente de confirmation apparaîtront ici.",
+          "title": "Aucune demande de visite en attente"
+        },
+        "upcoming": {
+          "action": "Parcourir les annonces",
+          "description": "Vous avez trouvé un logement qui vous plaît ? Demandez une visite pour le voir en personne.",
+          "title": "Aucune visite à venir"
+        }
+      },
+      "heading": "Mes visites",
+      "noMatching": {
+        "clearFilters": "Réinitialiser les filtres",
+        "description": "Essayez un autre nom de bien ou un autre statut de visite.",
+        "title": "Aucune visite correspondante"
+      },
+      "roles": {
+        "agent": "Agent",
+        "propertyManager": "Gestionnaire immobilier",
+        "verifiedAgent": "Agent vérifié"
+      },
+      "searchByPropertyName": "Rechercher par nom de bien",
+      "status": {
+        "awaitingConfirmation": "En attente de confirmation",
+        "cancelled": "Annulée",
+        "completed": "Terminée",
+        "confirmed": "Confirmée",
+        "newTimeSuggested": "Nouvel horaire proposé",
+        "notInterested": "Pas intéressé",
+        "rescheduleRequested": "Report demandé",
+        "viewingUnavailable": "Visite indisponible"
+      },
+      "statusFilterAria": "Filtrer par statut de visite",
+      "subtitle": "Gérez vos prochaines visites de biens et gardez une trace des logements déjà visités.",
+      "tabs": {
+        "past": "Passées",
+        "pending": "En attente",
+        "upcoming": "À venir"
+      }
+    }
+  },
+  "notifications": {
+    "titles": {
+      "applicationUpdated": "Votre candidature a été mise à jour",
+      "rentalSetupSent": "Votre dossier de location est prêt à être examiné",
+      "viewingUpdated": "Votre visite a été mise à jour",
+      "paymentCollection": "Le paiement de votre loyer a été demandé",
+      "paymentDue": "Votre loyer arrive bientôt à échéance",
+      "paymentFailed": "Votre paiement n'a pas abouti",
+      "paymentOverdue": "Votre loyer est en retard",
+      "planUpgraded": "Votre forfait payant est activé",
+      "planEnded": "Votre forfait payant a pris fin",
+      "maintenanceUpdated": "Votre demande de maintenance a été mise à jour"
+    },
+    "newStatus": "Nouveau statut : {{status}}.",
+    "actionRequired": "Action requise",
+    "actions": {
+      "viewApplication": "Voir la candidature",
+      "viewApplications": "Voir les candidatures",
+      "viewViewings": "Voir les visites",
+      "viewPayments": "Voir les paiements",
+      "viewRequest": "Voir la demande",
+      "viewPlan": "Voir le forfait"
     }
   }
 }

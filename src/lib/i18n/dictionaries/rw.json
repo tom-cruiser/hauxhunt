@@ -147,7 +147,7 @@
   "exploreCategories": {
     "title": "Reba ubwoko bw'amazu",
     "defaultCountLabel": "amazu ahari",
-    "exploreAria": "Reba {{count}}+ {{countLabel}} muri {{title}}",
+    "exploreAria": "Reba {{count}} {{countLabel}} muri {{title}}",
     "categories": {
       "beachFront": "Amazu ari ku nkombe y'inyanja",
       "apartments": "Apartimenti",
@@ -156,14 +156,18 @@
       "villas": "Villa",
       "flatmates": "Shaka uwo musangira inzu",
       "flatmatesCountLabel": "abantu n'amazu asangiwe"
-    }
+    },
+    "comingSoon": "Biraza vuba",
+    "defaultCountLabelOne": "inzu ihari"
   },
   "trendingLocations": {
     "title": "Ahantu hakundwa",
     "subtitle": "Reba amazu abakodesha bariko barashakisha ubu, mu Rwanda, muri Nigeria no muri Kenya.",
     "exploreMore": "Reba ibindi",
-    "exploreAria": "Reba amazu {{count}}+ i {{name}}, {{country}}",
-    "housesSuffix": "amazu"
+    "exploreAria": "Reba amazu {{count}} i {{name}}, {{country}}",
+    "housesSuffix": "amazu",
+    "housesSuffixOne": "inzu",
+    "exploreAriaOne": "Reba inzu 1 i {{name}}, {{country}}"
   },
   "featuredListings": {
     "title": "Amatangazo yatoranyijwe",
@@ -377,17 +381,31 @@
       "favourites": {
         "title": "Amazu Ukunda",
         "subtitle": "Bika hafi amahitamo yawe akomeye kugira ngo ubigereranye.",
-        "viewAll": "Reba amazu ukunda"
+        "viewAll": "Reba amazu ukunda",
+        "empty": "Nturabika inzu n'imwe. Kanda umutima ku nzu kugira ngo uyibike hano."
       },
       "activity": {
         "visitsTitle": "Gusura Biteganyijwe",
-        "visitsDescription": "Gusura amazu abiri biteganyijwe iki cyumweru.",
-        "visitsUpdate": "Ku wa Kabiri, itariki 11 Kanama · Saa 10:30 · Gusura byateganyijwe",
+        "visitsDescription": "Amazu uteganya gusura.",
         "visitsAction": "Reba gusura",
         "applicationsTitle": "Amakuru ku Byifuzo",
         "applicationsDescription": "Komeza kumenya ibyemezo n'amakuru asabwa.",
-        "applicationsUpdate": "Birimo gusuzumwa · Byavuguruwe uyu munsi",
-        "applicationsAction": "Reba ibyifuzo"
+        "applicationsAction": "Reba ibyifuzo",
+        "visitsCount": "{{count}} biteganyijwe",
+        "visitsNone": "Nta gusura biteganyijwe",
+        "visitsNoneHint": "Saba gusura uhereye ku nzu iyo ari yo yose.",
+        "applicationsNone": "Nta byifuzo uratanga",
+        "applicationsNoneHint": "Saba inzu ukunda.",
+        "visitStatus": {
+          "awaiting_confirmation": "Bitegereje kwemezwa",
+          "confirmed": "Byemejwe",
+          "new_time_suggested": "Hasabwe ikindi gihe",
+          "reschedule_requested": "Hasabwe kwimura",
+          "completed": "Byarangiye",
+          "cancelled": "Byahagaritswe",
+          "viewing_unavailable": "Gusura ntibishoboka",
+          "not_interested": "Ntabishaka"
+        }
       },
       "ctaRequest": {
         "title": "Uracyashaka inzu ikwiye?",
@@ -431,6 +449,1633 @@
       "emptyAllDescription": "Amakuru y'ingenzi ku bikorwa byawe kuri RentUp azagaragara hano.",
       "emptyUnreadTitle": "Nta makuru atarasomwa",
       "emptyUnreadDescription": "Wabonye amakuru yawe yose agezweho."
+    },
+    "applicationsList": {
+      "statusLabels": {
+        "all": "Uko bihagaze kose",
+        "draft": "Umushinga",
+        "submitted": "Byoherejwe",
+        "underReview": "Birimo gusuzumwa",
+        "actionRequired": "Hari icyo usabwa",
+        "decisionPending": "Gutegereza icyemezo",
+        "approved": "Byemejwe",
+        "notSelected": "Ntibyatoranyijwe",
+        "completed": "Byarangiye",
+        "withdrawn": "Byakuweho"
+      },
+      "card": {
+        "applicationProgress": "Aho icyifuzo kigeze",
+        "deleteDraftAria": "Siba umushinga",
+        "message": "Ubutumwa",
+        "primary": {
+          "completeRequest": "Uzuza ibisabwa",
+          "continueApplication": "Komeza icyifuzo",
+          "startRentalSetup": "Tangira gutegura ubukode",
+          "viewApplication": "Reba icyifuzo",
+          "viewSimilarHomes": "Reba amazu asa na yo"
+        },
+        "progressComplete": "{{progress}}% byarangiye",
+        "viewListing": "Reba itangazo",
+        "withdrawApplicationAria": "Kuraho icyifuzo"
+      },
+      "confirmDialog": {
+        "closeAria": "Funga idirishya",
+        "deleteBody": "Ibyo wari umaze kuzuza kuri iki cyifuzo bizasibwa.",
+        "deleteDraft": "Siba umushinga",
+        "deleteIllustrationAlt": "Ishusho yo gusiba umushinga",
+        "deleteTitle": "Gusiba umushinga?",
+        "keepApplication": "Gumana icyifuzo",
+        "keepDraft": "Gumana umushinga",
+        "withdraw": "Kuraho",
+        "withdrawBody": "Icyifuzo cyawe cya {{title}} ntikizongera kwitabwaho.",
+        "withdrawIllustrationAlt": "Ishusho yo gukuraho icyifuzo",
+        "withdrawTitle": "Gukuraho icyifuzo?"
+      },
+      "empty": {
+        "active": {
+          "description": "Ibyifuzo wohereje bizagaragara hano kugira ngo ukurikirane aho bigeze.",
+          "title": "Nta byifuzo bikora"
+        },
+        "browseListings": "Reba amatangazo",
+        "drafts": {
+          "description": "Ibyifuzo watangiye ukabibika ngo uzabirangize nyuma bizagaragara hano.",
+          "title": "Nta mishinga y'ibyifuzo"
+        },
+        "past": {
+          "description": "Ibyifuzo byarangiye, ibyakuweho n'ibitaratoranyijwe bizagaragara hano.",
+          "title": "Nta byifuzo byashize"
+        }
+      },
+      "heading": "Ibyifuzo",
+      "noMatches": {
+        "clearFilters": "Siba ibyashyizweho",
+        "description": "Gerageza irindi zina ry'inzu cyangwa ikindi cyiciro cy'icyifuzo.",
+        "title": "Nta byifuzo bihuye"
+      },
+      "searchAria": "Shakisha ukoresheje izina ry'inzu",
+      "searchPlaceholder": "Shakisha ukoresheje izina ry'inzu",
+      "statusFilterAria": "Shungura ukurikije uko icyifuzo gihagaze",
+      "statusMessages": {
+        "actionRequired": "Hari icyo usabwa",
+        "approved": "Byemejwe",
+        "completed": "Byarangiye",
+        "decisionPending": "Gutegereza icyemezo",
+        "notSelected": "Ntibyatoranyijwe",
+        "submitted": "Byoherejwe",
+        "underReview": "Birimo gusuzumwa"
+      },
+      "subheading": "Kurikirana ibyifuzo byawe by'ubukode urebe ibikeneye ko ubyitaho.",
+      "tabs": {
+        "active": "Bikora",
+        "drafts": "Imishinga",
+        "past": "Byashize"
+      },
+      "withdrawnMessage": "Wakuyeho iki cyifuzo."
+    },
+    "account": {
+      "actions": {
+        "cancel": "Hagarika",
+        "saveChanges": "Bika impinduka"
+      },
+      "heading": "Konti Yanjye",
+      "methods": {
+        "addButton": "Ongeraho uburyo bwo kwishyura",
+        "defaultBadge": "Busanzwe",
+        "edit": "Hindura",
+        "heading": "Uburyo bwo Kwishyura",
+        "info": {
+          "description": "Uko wishyura.",
+          "label": "Uburyo bwo kwishyura:",
+          "note": "Ubukode, ibyishyuwe n'inyemezabwishyu biguma muri Inzu Yanjye → Kwishyura."
+        },
+        "remove": "Kuraho",
+        "setAsDefault": "Bigire ubusanzwe",
+        "subtitle": "Cunga uburyo bwo kwishyura ushobora gukoresha wishyura ubukode n'ibindi byishyurwa by'inzu ukodesha.",
+        "toastAddBeforeRemoving": "Banza wongereho ubundi buryo bwo kwishyura mbere yo gukuraho ubu",
+        "toastRemoved": "{{name}} yakuweho",
+        "toastSetDefault": "{{name}} ubu ni bwo buryo bwawe busanzwe"
+      },
+      "modal": {
+        "addMethod": {
+          "addButton": "Ongeraho {{kind}}",
+          "back": "Subira inyuma",
+          "kinds": {
+            "bankAccount": "Konti ya banki",
+            "card": "Ikarita",
+            "mobileMoney": "Mobile Money"
+          },
+          "title": "Ongeraho uburyo bwo kwishyura",
+          "toastAdded": "Uburyo bwo kwishyura bwongeweho"
+        },
+        "deleteAccount": {
+          "closeAria": "Funga idirishya ryo gusiba konti",
+          "description": "Konti yawe ya RentUp, umwirondoro wawe n'amakuru yabitswe kuri konti bizasibwa burundu. Ibi ntibishobora gusubizwa inyuma.",
+          "illustrationAlt": "Ishusho yo gusiba konti",
+          "title": "Gusiba konti?",
+          "toastRequested": "Gusiba konti byasabwe"
+        },
+        "editMethod": {
+          "title": "Hindura uburyo bwo kwishyura",
+          "toastUpdated": "Uburyo bwo kwishyura bwavuguruwe"
+        },
+        "fields": {
+          "accountName": "Izina rya konti",
+          "accountNumber": "Nimero ya konti",
+          "bank": "Banki",
+          "cardNumber": "Nimero y'ikarita",
+          "cvv": "CVV",
+          "expiryDate": "Itariki irangiriraho",
+          "mobileProvider": "Umuyoboro wa telefoni / utanga serivisi",
+          "nameOnCard": "Izina riri ku ikarita"
+        },
+        "generated": {
+          "bankNote": "Konti irangizwa na {{last4}}",
+          "cardNote": "Irangira {{expiry}}"
+        },
+        "removeMethod": {
+          "closeAria": "Funga idirishya ryo gukuraho uburyo bwo kwishyura",
+          "description": "{{name}} {{detail}} ntizongera gukoreshwa mu kwishyura ubukode.",
+          "illustrationAlt": "Ishusho yo gukuraho uburyo bwo kwishyura",
+          "title": "Gukuraho uburyo bwo kwishyura?"
+        },
+        "sessions": {
+          "description": "Uzaguma winjiye kuri iki gikoresho.",
+          "title": "Gusohoka ku bindi bikoresho byose?",
+          "toastLoggedOut": "Wasohotse ku bindi bikoresho"
+        }
+      },
+      "personal": {
+        "countryRegion": "Igihugu / Akarere",
+        "preferredLanguage": "Ururimi ukunda",
+        "profilePhoto": {
+          "changePhoto": "Hindura ifoto",
+          "heading": "Ifoto y'umwirondoro",
+          "noPhotoSr": "Nta foto y'umwirondoro yatoranyijwe",
+          "removePhoto": "Kuraho ifoto",
+          "toastRemoved": "Ifoto y'umwirondoro yakuweho",
+          "toastUpdated": "Ifoto y'umwirondoro yavuguruwe",
+          "uploadPhoto": "Shyiraho ifoto"
+        }
+      },
+      "plan": {
+        "features": {
+          "houseReviews": {
+            "free": "Birafunze",
+            "label": "Isuzuma ry'amazu",
+            "paid": "Birimo"
+          },
+          "listingAccess": {
+            "free": "Amatangazo yose",
+            "label": "Kubona amatangazo",
+            "paid": "Amatangazo yose"
+          },
+          "maintenanceRequests": {
+            "free": "Birafunze",
+            "label": "Gusaba isana muri porogaramu",
+            "paid": "Birimo"
+          },
+          "mapView": {
+            "free": "Birafunze",
+            "label": "Ikarita n'umuyoboro w'aho inzu iri",
+            "paid": "Birimo"
+          },
+          "messaging": {
+            "free": "Kugeza kuri 3 ku kwezi",
+            "label": "Kwandikirana n'ajenti/nyir'inzu",
+            "paid": "Nta mupaka"
+          },
+          "priorityAlerts": {
+            "free": "Birafunze",
+            "label": "Kumenyeshwa mbere ku byifuzo",
+            "paid": "Birimo"
+          },
+          "viewingFee": {
+            "free": "Igiciro cy'isoko",
+            "label": "Amafaranga yo gusura",
+            "paid": "Ntarenga 5,000 RWF"
+          },
+          "whatsappAlerts": {
+            "free": "Birafunze",
+            "label": "Kumenyeshwa kuri WhatsApp",
+            "paid": "Birimo"
+          }
+        }
+      },
+      "preferences": {
+        "channels": {
+          "email": "Imeri",
+          "inApp": "Muri porogaramu",
+          "sms": "SMS",
+          "whatsapp": "WhatsApp"
+        },
+        "columnNotification": "Amakuru",
+        "groups": {
+          "flatmates": {
+            "items": {
+              "newFlatmateMatch": "Uwo mushobora gusangira inzu mushya",
+              "newFlatmateMessage": "Ubutumwa bushya bw'uwo musangira inzu",
+              "someoneInterested": "Hari ushishikajwe n'umwirondoro wawe"
+            },
+            "title": "Abasangira inzu"
+          },
+          "hauxhuntUpdates": {
+            "items": {
+              "productUpdatesFeatures": "Amakuru ya porogaramu n'ibintu bishya",
+              "tipsRecommendations": "Inama n'ibyifuzo"
+            },
+            "title": "Amakuru ya RentUp"
+          },
+          "messagePreferences": {
+            "items": {
+              "messageFromRepresentative": "Ubutumwa buvuye ku uhagarariye inzu",
+              "newMessageReceived": "Ubutumwa bushya bwakiriwe"
+            },
+            "title": "Ibyo Ukunda ku Butumwa"
+          },
+          "propertySearch": {
+            "items": {
+              "availabilityChanges": "Impinduka ku kuboneka kw'amazu",
+              "newMatches": "Ibihuye bishya biva mu mashakisha yabitswe",
+              "priceChanges": "Impinduka z'ibiciro ku mazu ukunda"
+            },
+            "title": "Gushakisha Amazu"
+          },
+          "rentalPayments": {
+            "items": {
+              "maintenanceUpdates": "Amakuru ku isana",
+              "paymentSuccessFailed": "Kwishyura byagenze neza cyangwa byanze",
+              "rentDueSoon": "Ubukode bugiye kugera igihe",
+              "rentalSetupUpdates": "Amakuru ku itegurwa ry'ubukode"
+            },
+            "title": "Ubukode no Kwishyura"
+          },
+          "viewingsApplications": {
+            "items": {
+              "additionalInfoRequested": "Hasabwe amakuru y'inyongera",
+              "applicationStatusUpdates": "Amakuru ku byifuzo uko bihagaze",
+              "rentalInvitations": "Ubutumire bwo gukodesha",
+              "viewingConfirmations": "Kwemeza gusura n'impinduka"
+            },
+            "title": "Gusura n'Ibyifuzo"
+          }
+        },
+        "whatsappAlertsLabel": "Kumenyeshwa kuri WhatsApp"
+      },
+      "sectionsNavAria": "Ibice bya konti",
+      "security": {
+        "accountData": {
+          "deleteAccountButton": "Siba konti",
+          "deleteAccountDescription": "Siba burundu konti yawe ya RentUp, umwirondoro wawe n'amakuru yabitswe kuri konti. Ibi ntibishobora gusubizwa inyuma.",
+          "deleteAccountHeading": "Siba konti",
+          "title": "Amakuru ya Konti"
+        },
+        "changePassword": {
+          "confirmNewPasswordLabel": "Emeza ijambo ry'ibanga rishya",
+          "confirmNewPasswordPlaceholder": "Ongera wandike ijambo ry'ibanga rishya",
+          "currentPasswordLabel": "Ijambo ry'ibanga usanzwe ukoresha",
+          "currentPasswordPlaceholder": "Andika ijambo ry'ibanga usanzwe ukoresha",
+          "lastChanged": "Ryahinduwe bwa nyuma {{date}}",
+          "newPasswordLabel": "Ijambo ry'ibanga rishya",
+          "newPasswordPlaceholder": "Nibura inyuguti 8",
+          "title": "Hindura ijambo ry'ibanga",
+          "toastUpdated": "Ijambo ry'ibanga ryavuguruwe",
+          "updateButton": "Vugurura ijambo ry'ibanga"
+        },
+        "devices": {
+          "logOut": "Sohoka",
+          "logOutOthers": "Sohoka ku bindi bikoresho",
+          "subtitle": "Ibikorwa biheruka kuri konti yawe.",
+          "title": "Ibikoresho winjiriyeho",
+          "toastLoggedOut": "{{device}} yasohowemo"
+        },
+        "updateContact": {
+          "emailPlaceholder": "Andika aderesi yawe ya imeri",
+          "emailVerifiedToast": "Aderesi ya imeri yemejwe",
+          "otpDigitAria": "{{label}}, umubare wa {{index}}",
+          "otpLabel": "Andika kode ya OTP yoherejwe kuri {{destination}}:",
+          "phoneVerifiedToast": "Nimero ya telefoni yemejwe",
+          "title": "Vugurura imeri na nimero ya telefoni",
+          "verificationSentToast": "Kode yo kwemeza yoherejwe kuri {{destination}}"
+        }
+      },
+      "subheading": "Cunga umwirondoro wawe, umutekano, uburyo bwo kwishyura n'uko ukunda kumenyeshwa.",
+      "tabs": {
+        "loginSecurity": "Kwinjira n'Umutekano",
+        "notificationsPreferences": "Amakuru n'Ibyo Ukunda",
+        "paymentMethods": "Uburyo bwo Kwishyura",
+        "personalInformation": "Amakuru Bwite",
+        "planBilling": "Ifatabuguzi no Kwishyura"
+      },
+      "toast": {
+        "accountChangesSaved": "Impinduka kuri konti zabitswe"
+      },
+      "verified": "Byemejwe",
+      "verify": "Emeza"
+    },
+    "applicationDetail": {
+      "actionRequired": {
+        "body": "{{representative}} yasabye {{documentType}} yawe.",
+        "dueOn": "Itariki ntarengwa: 17 Kanama 2026",
+        "heading": "Hari icyo usabwa",
+        "removeSelectedDocumentAria": "Kuraho inyandiko yatoranyijwe",
+        "replaceDocument": "Simbuza inyandiko",
+        "requestedOn": "Yasabwe: 14 Kanama 2026",
+        "submitDocument": "Ohereza inyandiko",
+        "uploadDocument": "Shyiraho inyandiko"
+      },
+      "activity": {
+        "additionalDocumentRequested": "Hasabwe indi nyandiko",
+        "applicationSubmitted": "Icyifuzo cyoherejwe",
+        "dates": {
+          "aug10": "14 Kan",
+          "aug12": "14 Kan",
+          "aug14": "14 Kan"
+        },
+        "documentUploadedAndSubmitted": "{{documentName}} yashyizweho iroherezwa",
+        "documentsUploaded": "Inyandiko zashyizweho",
+        "movedToUnderReview": "Icyifuzo cyatangiye gusuzumwa",
+        "today": "Uyu munsi"
+      },
+      "applicationIdLabel": "Nimero y'icyifuzo",
+      "backToApplications": "Subira ku byifuzo",
+      "documents": {
+        "identityDocument": "Indangamuntu",
+        "noneAvailableDescription": "Nta dosiye yashyizweho ifatanye n'iki cyifuzo.",
+        "noneAvailableTitle": "Nta nyandiko zihari",
+        "referenceDocument": "Inyandiko y'umwishingizi",
+        "statusPending": "Bitegerejwe",
+        "statusReceived": "Yakiriwe",
+        "statusRequested": "Yasabwe",
+        "statusSelected": "Yatoranyijwe",
+        "statusVerified": "Yemejwe",
+        "upload": "Shyiraho",
+        "view": "Reba"
+      },
+      "fallback": {
+        "date": "Cyoherejwe uyu munsi",
+        "message": "Icyifuzo cyawe cyakiriwe."
+      },
+      "heading": "Icyifuzo cya {{title}}",
+      "preview": {
+        "ariaLabel": "Reba {{name}}",
+        "closeAria": "Funga igaragaza ry'inyandiko",
+        "documentPreviewLabel": "Igaragaza ry'inyandiko",
+        "unavailableDescription": "Ntibishoboka kugaragaza {{name}}.",
+        "unavailableTitle": "Ntibishoboka kugaragaza"
+      },
+      "progressCaption": {
+        "completeOn": "10 Kan · Byarangiye",
+        "current": "Ubu",
+        "pending": "Bitegerejwe"
+      },
+      "progressSteps": {
+        "actionRequired": "Hari icyo usabwa",
+        "applicationSubmitted": "Icyifuzo cyoherejwe",
+        "decision": "Gutegereza icyemezo",
+        "decisionPending": "Gutegereza icyemezo",
+        "documentsReceived": "Inyandiko zakiriwe",
+        "underReview": "Birimo gusuzumwa"
+      },
+      "reviewer": {
+        "heading": "Byasuzumwe na",
+        "message": "Ubutumwa",
+        "propertyManagerFallbackRole": "Ucunga inzu"
+      },
+      "sections": {
+        "activity": "Ibikorwa",
+        "documents": "Inyandiko",
+        "progress": "Aho icyifuzo kigeze",
+        "summary": "Incamake y'icyifuzo"
+      },
+      "statusLabels": {
+        "actionRequired": "Hari icyo usabwa",
+        "approved": "Byemejwe",
+        "completed": "Byarangiye",
+        "decisionPending": "Gutegereza icyemezo",
+        "draft": "Umushinga",
+        "notSelected": "Ntibyatoranyijwe",
+        "submitted": "Byoherejwe",
+        "underReview": "Birimo gusuzumwa",
+        "withdrawn": "Byakuweho"
+      },
+      "summary": {
+        "applicant": "Usaba",
+        "coApplicant": "Musabana",
+        "employedFallback": "Afite akazi",
+        "moveInFallback": "Ntibyatanzwe",
+        "leaseFallback": "Ntibyatanzwe",
+        "incomeAndRentPayment": "Amafaranga yinjiza no kwishyura ubukode",
+        "incomeRangeProvided": "Ingano y'amafaranga yinjiza yatanzwe",
+        "incomeSourceProvided": "Aho amafaranga ava hatanzwe",
+        "leaseLabel": "Amasezerano: {{value}}",
+        "moveInLabel": "Kwimukira: {{value}}",
+        "noCoApplicant": "Nta musabana",
+        "noPets": "Nta matungo",
+        "occupantsCount": "Abazayibamo {{count}}",
+        "paymentMethodProvided": "Uburyo bwo kwishyura bwatanzwe",
+        "primaryApplicant": "Usaba w'ibanze",
+        "rentalPreferences": "Ibyo ukunda mu bukode"
+      },
+      "toasts": {
+        "documentUploaded": "Inyandiko yashyizweho neza.",
+        "readyToSubmit": "{{fileName}} yiteguye koherezwa."
+      },
+      "viewProperty": "Reba inzu"
+    },
+    "applicationNew": {
+      "alreadyApplied": {
+        "allApplications": "Ibyifuzo byose",
+        "body": "Wamaze gusaba {{title}}. Fungura icyifuzo cyawe urebe aho kigeze aho kohereza ikindi gisa na cyo.",
+        "heading": "Wamaze gusaba",
+        "illustrationAlt": "Ishusho y'icyifuzo cyamaze kwakirwa",
+        "viewApplication": "Reba icyifuzo"
+      },
+      "applicationsLink": "Ibyifuzo",
+      "applyingFor": "Usaba",
+      "back": "Subira inyuma",
+      "coApplicantHelp": "Musabana mufatanya inshingano z'amasezerano y'ubukode kandi atanga amakuru ye bwite.",
+      "continue": "Komeza",
+      "documents": {
+        "addedClickToReplace": "Yongeweho · Kanda kugira ngo uyisimbuze",
+        "chooseFile": "Hitamo dosiye",
+        "identityDocument": "Indangamuntu",
+        "referenceDocument": "Inyandiko y'umwishingizi",
+        "requirement": "Indangamuntu irakenewe. PDF, JPG cyangwa PNG."
+      },
+      "draftSavedToast": "Icyifuzo cyabitswe mu mishinga",
+      "employmentOptions": {
+        "employed": "Mfite akazi",
+        "other": "Ibindi",
+        "retired": "Narasezerewe",
+        "selfEmployed": "Nikorera",
+        "student": "Umunyeshuri"
+      },
+      "fields": {
+        "coApplicant": "Musabana",
+        "email": "Imeri",
+        "employment": "Uko uhagaze ku kazi",
+        "fullName": "Amazina yombi",
+        "income": "Amafaranga yinjiza ku kwezi",
+        "incomeSource": "Aho amafaranga ava",
+        "lease": "Igihe cy'amasezerano y'ubukode",
+        "moveIn": "Itariki wifuza kwimukiraho",
+        "occupants": "Umubare w'abazayibamo",
+        "pets": "Amatungo",
+        "phone": "Nimero ya telefoni",
+        "reason": "Impamvu wimuka",
+        "referenceName": "Izina ry'umwishingizi",
+        "referencePhone": "Telefoni y'umwishingizi",
+        "relationship": "Isano",
+        "rentPayment": "Uzishyura ubukode ute?"
+      },
+      "incomeRanges": {
+        "above": "Hejuru ya {{amount}}",
+        "between": "Hagati ya {{min}} na {{max}}",
+        "under": "Munsi ya {{amount}}"
+      },
+      "incomeSources": {
+        "familySupport": "Inkunga y'umuryango",
+        "freelanceOrContractWork": "Akazi k'ubwigenge cyangwa ak'amasezerano",
+        "investmentsOrRentalIncome": "Ishoramari cyangwa amafaranga y'ubukode",
+        "other": "Ibindi",
+        "pensionOrRetirementIncome": "Pansiyo",
+        "salaryOrWages": "Umushahara",
+        "selfEmploymentOrBusiness": "Kwikorera cyangwa ubucuruzi"
+      },
+      "occupantsHelp": "Bara abantu bose bazaba muri iyo nzu, nawe urimo.",
+      "placeholders": {
+        "leaseLength": "Igihe cy'amasezerano",
+        "noPets": "Nta matungo",
+        "none": "Nta na kimwe",
+        "reasonForMoving": "Impamvu wimuka",
+        "relationshipExample": "Isano"
+      },
+      "rentPaymentMethods": {
+        "bankTransfer": "Kohereza muri banki",
+        "cashDeposit": "Kubitsa amafaranga mu ntoki",
+        "employerPaidHousingAllowance": "Amafaranga y'icumbi yishyurwa n'umukoresha",
+        "mobileMoney": "Mobile Money",
+        "other": "Ibindi",
+        "standingOrderOrDirectDebit": "Kwishyura byikora buri gihe"
+      },
+      "review": {
+        "applicant": "Usaba",
+        "consent": "Nemeje ko amakuru natanze ari ukuri kandi nemeye ko asangizwa uhagarariye inzu.",
+        "documents": "Inyandiko",
+        "documentsAttachedOne": "Inyandiko {{count}} yometseho",
+        "documentsAttachedOther": "Inyandiko {{count}} zometseho",
+        "leaseLabel": "Amasezerano: {{value}}",
+        "moveInLabel": "Kwimukira: {{value}}",
+        "notProvided": "Ntibyatanzwe",
+        "occupantsLabel": "Abazayibamo: {{value}}",
+        "property": "Inzu",
+        "rentalDetails": "Ibisobanuro by'ubukode"
+      },
+      "saveDraft": "Bika umushinga",
+      "selectPrompts": {
+        "employment": "Hitamo uko uhagaze ku kazi",
+        "income": "Hitamo amafaranga yinjiza ku kwezi",
+        "incomeSource": "Hitamo aho amafaranga ava",
+        "rentPayment": "Hitamo uburyo bwo kwishyura"
+      },
+      "stepProgress": "Intambwe ya {{current}} muri {{total}}",
+      "steps": {
+        "aboutYou": "Ibyawe",
+        "documents": "Inyandiko",
+        "employment": "Akazi",
+        "household": "Abo mubana",
+        "references": "Abakwishingira",
+        "rentalNeeds": "Ibyo ukeneye mu bukode",
+        "review": "Gusuzuma"
+      },
+      "submitApplication": "Ohereza icyifuzo",
+      "submitted": {
+        "applicationIdLabel": "Nimero y'icyifuzo",
+        "body": "Icyifuzo cyawe cya {{title}} cyoherejwe.",
+        "heading": "Icyifuzo cyoherejwe",
+        "illustrationAlt": "Ishusho y'icyifuzo cyakiriwe",
+        "message": "Ubutumwa",
+        "statusLabel": "Uko bihagaze",
+        "statusValue": "Byoherejwe",
+        "viewApplication": "Reba icyifuzo"
+      }
+    },
+    "flatmateMatches": {
+      "backToCatalog": "Subira ku rutonde",
+      "card": {
+        "browseHomesTogether": "Mushakire hamwe amazu",
+        "discussLivingArrangement": "Muganire ku buryo bwo kubana",
+        "housingPlan": "Gahunda y'icumbi",
+        "imInterestedToo": "Nanjye ndabishaka",
+        "interestedInYouNote": "Yifuza ko musangira inzu",
+        "matchedToday": "Mwahuye uyu munsi",
+        "message": "Ubutumwa",
+        "monthlyBudget": "Amafaranga ateganyijwe ku kwezi",
+        "moveInDate": "Itariki yo kwimukira",
+        "notForMe": "Ntibimbereye",
+        "perMonth": "/ ukwezi",
+        "removeInterest": "Kuraho ubushake",
+        "situation": {
+          "hasPlace": "Asanzwe afite inzu",
+          "looking": "Arashaka inzu"
+        },
+        "viewProfile": "Reba umwirondoro",
+        "waitingForResponse": "Bitegereje igisubizo"
+      },
+      "empty": {
+        "imageAlt": "Nta byabonetse",
+        "matches": {
+          "description": "Nimwe n'undi ukodesha mwembi mugaragaza ubushake, muzamubona hano.",
+          "title": "Nta muntu muhuye uraboneka"
+        },
+        "received": {
+          "description": "Abakodesha bagaragaje ko bagushaka bazagaragara hano.",
+          "title": "Nta bushake bwakiriwe"
+        },
+        "sent": {
+          "description": "Abakodesha wagaragarije ubushake bazagaragara hano.",
+          "title": "Nta bushake bwoherejwe"
+        }
+      },
+      "heading": "Abo Muhuye Gusangira Inzu",
+      "modal": {
+        "combinedEstimate": "Igiteranyo giteganyijwe: {{min}} – {{max}}",
+        "description": "Menya byinshi kuri {{name}} mbere yo gutekereza kubana.",
+        "expectedMonthlyShare": "Umugabane uteganyijwe ku kwezi",
+        "eyebrow": "Guhuza abasangira inzu",
+        "imageAlt": "Ishusho igaragaza ko muhuye",
+        "livingArrangementArea": "Agace mwabamo",
+        "potentialCombinedBudget": "Amafaranga mwese hamwe mushobora gutanga",
+        "preferredAreasOverlap": "Ahantu mwembi mukunda",
+        "startChat": "Tangira kuganira",
+        "title": "Murahuye!"
+      },
+      "subheading": "Abo mwahuye n'abagaragaje ko bagushaka.",
+      "tabs": {
+        "matches": "Abo muhuye",
+        "received": "Byakiriwe",
+        "sent": "Byoherejwe"
+      }
+    },
+    "flatmateProfile": {
+      "backToBrowse": "Subira ku basangira inzu",
+      "form": {
+        "common": {
+          "add": "Ongeraho",
+          "female": "Gore",
+          "flexible": "Byose birashoboka",
+          "male": "Gabo"
+        },
+        "example": "urugero: {{value}}",
+        "housing": {
+          "areas": {
+            "addPlaceholder": "Ongeraho akandi gace...",
+            "label": "Uduce ukunda"
+          },
+          "budget": {
+            "helperHasPlace": "Ubukode bwa buri kwezi witeze ko uwo musangira azishyura.",
+            "helperLooking": "Ubukode ntarengwa wakwemera gutanga.",
+            "labelHasPlace": "Umugabane witezwe (RWF)",
+            "labelLooking": "Amafaranga ateganyijwe ku kwezi (RWF)"
+          },
+          "currentSituation": "Uko uhagaze ubu",
+          "furnishing": {
+            "label": "Ibikoresho byo mu nzu",
+            "options": {
+              "furnishedPreferred": "Nkunda ifite ibikoresho",
+              "semiFurnished": "Ifite bimwe mu bikoresho"
+            }
+          },
+          "genderPreference": {
+            "label": "Igitsina ukunda"
+          },
+          "heading": "Icumbi n'Amafaranga Uteganya",
+          "moveIn": {
+            "label": "Igihe wifuza kwimukira",
+            "options": {
+              "availableNow": "Ndahari ubu",
+              "nov2026": "Ugushyingo 2026",
+              "oct2026": "Ukwakira 2026",
+              "sep2026": "Nzeri 2026"
+            }
+          },
+          "propertyType": {
+            "label": "Ubwoko bw'inzu ukunda",
+            "options": {
+              "houseVilla": "Inzu / Villa",
+              "penthouse": "Penthouse",
+              "sharedDuplex": "Duplex isangiwe"
+            }
+          },
+          "rentals": {
+            "apartmentPrivateParking": "Apartimenti ifite ibyumba 2 na parikingi yihariye (Lekki, Lagos)",
+            "familyHomeGarden": "Inzu y'umuryango ifite ibyumba 3 n'ubusitani (Remera, Kigali)",
+            "modern2br": "Inzu igezweho ifite ibyumba 2 (Nyarutarama, Kigali)"
+          },
+          "sharingRental": {
+            "helper": "Ihuza umwirondoro wawe w'uwo musangira inzu n'inzu ukodesha ubu (ntizongera gutangazwa ku mugaragaro).",
+            "label": "Ni iyihe nzu ukodesha ubu ushaka gusangira?"
+          },
+          "situation": {
+            "hasPlace": {
+              "description": "Ubu nkodesha inzu kandi mfite icyumba kidakoreshwa.",
+              "label": "Nsanzwe mfite inzu"
+            },
+            "looking": {
+              "description": "Ndashaka kubona abo dusangira inzu tugashakira hamwe inzu.",
+              "label": "Ndashaka inzu"
+            }
+          },
+          "stay": {
+            "label": "Igihe wifuza kumara",
+            "options": {
+              "sixToTwelve": "Amezi 6–12",
+              "twelvePlus": "Amezi 12+"
+            }
+          },
+          "subheading": "Ni ubuhe buryo bwo kubana ushaka?"
+        },
+        "lifestyle": {
+          "addTagPlaceholder": "Ongeraho ikindi kiranga imibereho...",
+          "cleanliness": {
+            "label": "Isuku",
+            "options": {
+              "cleanSharedSpaces": "Ahasangiwe hasukuye",
+              "veryTidy": "Ngira isuku cyane"
+            }
+          },
+          "description": "Hitamo ibiranga bisobanura neza imibereho yawe, gahunda zawe n'imico yawe (bitarenze bitatu). Bizagaragara ku ikarita y'umwirondoro wawe.",
+          "detailsHeading": "Imibereho n'Uko Muhuza",
+          "detailsSubheading": "Shyiraho gahunda zawe n'ibyo ukunda kugira ngo ubone abo mushobora gusangira inzu muhuza.",
+          "guests": {
+            "label": "Ku bijyanye n'abashyitsi",
+            "options": {
+              "friendsOccasionally": "Inshuti rimwe na rimwe",
+              "noOvernightGuests": "Nta bashyitsi barara",
+              "occasionalVisitors": "Abashyitsi rimwe na rimwe"
+            }
+          },
+          "heading": "Ibigusobanura Neza",
+          "pets": {
+            "label": "Ku bijyanye n'amatungo",
+            "options": {
+              "cats": "Nta kibazo n'injangwe",
+              "dogs": "Nta kibazo n'imbwa",
+              "none": "Nta matungo",
+              "smallPets": "Nta kibazo n'amatungo mato"
+            }
+          },
+          "sleepSchedule": {
+            "label": "Gahunda yo kuryama",
+            "options": {
+              "earlyRiser": "Mbyuka kare",
+              "earlySleeper": "Ndyama kare",
+              "nightOwl": "Ndara amajoro"
+            }
+          },
+          "socialStyle": {
+            "label": "Imibanire",
+            "options": {
+              "balanced": "Biringaniye",
+              "quietHome": "Inzu ituje",
+              "quietWeekdaysSocialWeekends": "Ituze mu mibyizi, gusabana mu mpera z'icyumweru",
+              "socialHome": "Inzu isabana / Nkunda kwakira abashyitsi"
+            }
+          }
+        },
+        "personal": {
+          "age": "Imyaka",
+          "city": "Umujyi utuyemo",
+          "country": "Igihugu",
+          "firstName": "Izina",
+          "gender": "Igitsina cyawe",
+          "heading": "Umwirondoro Bwite",
+          "occupation": "Umwuga",
+          "photoAlt": "Ifoto ya {{name}}",
+          "verifiedPhoto": "Ifoto yemejwe · {{location}}"
+        }
+      },
+      "heading": "Umwirondoro Wanjye w'Uwo Dusangira Inzu",
+      "publishProfile": "Tangaza umwirondoro",
+      "subheading": "Shyiraho ibyo ukunda ku icumbi n'imibereho yawe kugira ngo abo mushobora gusangira inzu bakubone.",
+      "tabs": {
+        "edit": "Hindura umwirondoro",
+        "preview": "Uko bigaragara"
+      },
+      "tags": {
+        "cooksAtHome": "Ntekera mu rugo",
+        "fitnessEnthusiast": "Nkunda siporo",
+        "hybridProfessional": "Nkorera mu biro no mu rugo",
+        "nonSmoker": "Sinywa itabi",
+        "remoteWorker": "Nkorera kure",
+        "respectfulOfPrivacy": "Nubaha ubuzima bwite bw'abandi",
+        "vegetarian": "Sinrya inyama"
+      },
+      "toast": {
+        "published": "Umwirondoro wawe w'uwo musangira inzu watangajwe kandi urakora!"
+      }
+    },
+    "maintenanceDetail": {
+      "backLink": "Subira ku isana",
+      "cards": {
+        "issueDetailsTitle": "Ibisobanuro by'ikibazo",
+        "issueResolvedTitle": "Ikibazo cyakemutse",
+        "propertyManagerTitle": "Ucunga inzu",
+        "requestClosedTitle": "Ubusabe bwafunzwe",
+        "scheduledVisitTitle": "Gusura biteganyijwe",
+        "statusTimelineTitle": "Aho ubusabe bugeze",
+        "updatesTitle": "Amakuru mashya"
+      },
+      "dialog": {
+        "actions": {
+          "cancel": "Hagarika ubusabe",
+          "information": "Ohereza amakuru",
+          "reopen": "Ongera ufungure ubusabe",
+          "reschedule": "Saba impinduka"
+        },
+        "addInfoDefaultText": "Ongeraho amakuru yasabwe.",
+        "addPhotosLabel": "Ongeraho amafoto",
+        "cancelButton": "Hagarika",
+        "cancelDescription": "{{title}} izashyirwa mu byahagaritswe.",
+        "cancelReasonPlaceholder": "Ikibazo cyikemuye, ntibikenewe ukundi...",
+        "closeAria": "Funga idirishya",
+        "currentAppointment": "Gahunda iriho: {{date}} · {{time}}",
+        "keepRequestButton": "Gumana ubusabe",
+        "noteLabel": "Icyitonderwa",
+        "notePlaceholder": "Ongeraho icyitonderwa gifasha",
+        "preferredDateLabel": "Itariki wifuza",
+        "reasonForRescheduleLabel": "Impamvu usaba ikindi gihe",
+        "reasonLabel": "Impamvu",
+        "reopenPrompt": "Tubwire ibigikeneye kwitabwaho.",
+        "rescheduleReasonPlaceholder": "Sobanura impamvu gahunda iriho itakikubereye...",
+        "timeWindowLabel": "Igihe cy'umunsi",
+        "timeWindows": {
+          "afternoon": "Nyuma ya saa sita",
+          "evening": "Nimugoroba",
+          "morning": "Mu gitondo"
+        },
+        "titles": {
+          "cancel": "Guhagarika ubusabe bw'isana?",
+          "reopen": "Kongera gufungura ubusabe bw'isana?",
+          "reschedule": "Saba ikindi gihe"
+        }
+      },
+      "fields": {
+        "category": "Icyiciro",
+        "completed": "Byarangiye",
+        "date": "Itariki",
+        "issuePhotoAlt": "Ifoto y'ikibazo",
+        "maintenanceContact": "Ushinzwe isana",
+        "time": "Isaha",
+        "urgency": "Uko byihutirwa"
+      },
+      "informationNeeded": {
+        "addInformationButton": "Ongeraho amakuru",
+        "badge": "Hakenewe amakuru",
+        "heading": "Ucunga inzu yasabye amakuru y'inyongera.",
+        "messageManagerLink": "Andikira ucunga inzu",
+        "sentLabel": "Amakuru yoherejwe"
+      },
+      "maintenanceLabelPrefix": "Isana: {{title}}",
+      "managedThrough": "Bicungwa na {{name}} · {{role}}",
+      "messagePropertyManagerLink": "Andikira ucunga inzu",
+      "moreActionsAria": "Ibindi bikorwa ku busabe",
+      "openMessagesLink": "Fungura ubutumwa",
+      "requestIdPrefix": "Ubusabe {{id}}",
+      "requestNewTimeButton": "Saba ikindi gihe",
+      "resolved": {
+        "confirmFixedButton": "Yego, byakemutse",
+        "confirmQuestion": "Ikibazo cyakemutse?",
+        "confirmedFixedMessage": "Wemeje ko iki kibazo cyakemutse.",
+        "defaultResolutionText": "Imirimo y'isana yarangiye.",
+        "stillExistsButton": "Ikibazo kiracyahari"
+      },
+      "status": {
+        "cancelled": "Byahagaritswe",
+        "inProgress": "Birakorwa",
+        "resolved": "Byakemutse",
+        "scheduled": "Biteganyijwe",
+        "submitted": "Byoherejwe",
+        "underReview": "Birimo gusuzumwa",
+        "waitingForRenter": "Bitegereje ukodesha"
+      },
+      "submittedPrefix": "Byoherejwe {{date}}",
+      "timeline": {
+        "current": "Ubu",
+        "pending": "Bitegerejwe"
+      },
+      "toasts": {
+        "informationSent": "Amakuru yoherejwe",
+        "newTimeRequested": "Ikindi gihe cyasabwe",
+        "requestCancelled": "Ubusabe bw'isana bwahagaritswe",
+        "requestClosed": "Ubusabe bwafunzwe",
+        "requestReopened": "Ubusabe bw'isana bwongeye gufungurwa"
+      },
+      "updates": {
+        "requestSubmitted": "Ubusabe bwoherejwe.",
+        "reviewedRequest": "Ucunga inzu yasuzumye ubusabe.",
+        "technicianAssigned": "Umutekinisiye yashyizweho.",
+        "visitScheduled": "Gusura biteganyijwe ku wa 17 Kanama."
+      },
+      "urgency": {
+        "normal": "Bisanzwe",
+        "urgent": "Byihutirwa"
+      }
+    },
+    "maintenanceList": {
+      "access": {
+        "contactMeFirst": "Banza umvugishe",
+        "no": "Oya",
+        "yes": "Yego"
+      },
+      "allRentalsOption": "Amazu yose nkodesha",
+      "areas": {
+        "balcony": "Baranda",
+        "bedroom": "Icyumba cyo kuraramo",
+        "commonArea": "Ahasangiwe",
+        "entrance": "Ku muryango",
+        "kitchen": "Igikoni",
+        "livingRoom": "Uruganiriro",
+        "mainBathroom": "Ubwogero bukuru",
+        "other": "Ahandi"
+      },
+      "card": {
+        "messageLink": "Ubutumwa",
+        "viewDetailsLink": "Reba ibisobanuro",
+        "viewLink": "Reba"
+      },
+      "categories": {
+        "appliance": "Ibikoresho byo mu nzu",
+        "bathroom": "Ubwogero",
+        "cleaningCommonArea": "Isuku / Ahasangiwe",
+        "doorsLocks": "Inzugi / Ingufuri",
+        "electrical": "Amashanyarazi",
+        "heatingCooling": "Gushyushya / Gukonjesha",
+        "internetUtilities": "Interineti / Serivisi z'ibanze",
+        "kitchen": "Igikoni",
+        "other": "Ibindi",
+        "pest": "Udukoko",
+        "plumbing": "Amazi n'imiyoboro",
+        "structural": "Inyubako",
+        "waterLeak": "Amazi ava"
+      },
+      "contactMethod": {
+        "email": "Imeri",
+        "hauxhuntMessages": "Ubutumwa bwa RentUp",
+        "phone": "Telefoni"
+      },
+      "emptyResults": {
+        "description": "Ubusabe bw'iyi nzu ukodesha buzagaragara hano.",
+        "heading": "Nta busabe: {{status}}"
+      },
+      "emptyState": {
+        "clearCommunicationDescription": "Bona vuba ibisubizo ku busabe bw'isana utarinze gutegereza igihe kirekire.",
+        "clearCommunicationTitle": "Itumanaho Risobanutse",
+        "createSendDescription": "Oherereza nyir'inzu ubusabe bw'isana ako kanya ikibazo kikivuka.",
+        "createSendTitle": "Kora kandi wohereze ubusabe bwo gusana",
+        "startRequest": "Tangira ubusabe",
+        "title": "Bona Ubufasha bw'Isana Vuba",
+        "trackProgressDescription": "Bona amakuru y'aho isana rigeze kuva ritangiye kugeza rirangiye.",
+        "trackProgressTitle": "Kurikirana aho bigeze"
+      },
+      "fields": {
+        "accessQuestion": "Hari umuntu wakwinjira mu nzu udahari?",
+        "category": "Icyiciro",
+        "completed": "Byarangiye",
+        "contact": "Uwo kuvugisha",
+        "describeProblem": "Sobanura ikibazo",
+        "describeProblemPlaceholder": "Robine yo mu gikoni imaze kuva amazi ubudahagarara kuva ejo...",
+        "issue": "Ikibazo",
+        "issueCategory": "Icyiciro cy'ikibazo",
+        "issueTitle": "Umutwe w'ikibazo",
+        "issueTitlePlaceholder": "Robine yo mu gikoni iva",
+        "latestUpdate": "Amakuru aheruka",
+        "photos": "Amafoto",
+        "photosAttached": "{{count}} yometseho",
+        "preferredContactMethod": "Uburyo ukunda kuvugishwamo",
+        "preferredVisit": "Gusura wifuza",
+        "preferredVisitTime": "Igihe wifuza gusurwa",
+        "property": "Inzu",
+        "propertyAccess": "Kwinjira mu nzu",
+        "rental": "Inzu ukodesha",
+        "requestId": "Nimero y'ubusabe",
+        "status": "Uko bihagaze",
+        "urgency": "Uko byihutirwa",
+        "whereIsIssue": "Ikibazo kiri he?"
+      },
+      "filterByRentalAria": "Shungura ukurikije inzu ukodesha",
+      "noActiveRental": {
+        "description": "Ubusabe bw'isana buboneka iyo ufite inzu ukodesha ikora kuri RentUp.",
+        "title": "Nta nzu ukodesha ikora",
+        "viewMyRentals": "Reba amazu nkodesha"
+      },
+      "reportDialog": {
+        "addPhotos": {
+          "addLabel": "Ongeraho",
+          "description": "Amafoto ashobora gufasha ucunga inzu gusobanukirwa ikibazo",
+          "previewAlt": "Igaragaza ry'ikibazo",
+          "removeAria": "Kuraho ifoto",
+          "title": "Ongeraho amafoto"
+        },
+        "cancelButton": "Hagarika",
+        "closeAria": "Funga idirishya",
+        "defaultLatestUpdate": "Ubusabe bwakiriwe n'ucunga inzu",
+        "review": {
+          "backButton": "Subira inyuma",
+          "submitButton": "Ohereza ubusabe"
+        },
+        "reviewRequestButton": "Suzuma ubusabe",
+        "stepLabels": {
+          "issueDetails": "Ibisobanuro by'ikibazo",
+          "review": "Gusuzuma"
+        },
+        "success": {
+          "backButton": "Subira ku isana",
+          "sentMessage": "Ubusabe bwawe bwoherejwe ku ucunga inzu.",
+          "toast": "Ubusabe bw'isana bwoherejwe",
+          "viewRequestButton": "Reba ubusabe"
+        },
+        "successTitle": "Ubusabe bw'Isana Bwoherejwe",
+        "title": "Menyesha ikibazo gikeneye isana",
+        "urgentWarning": "Mu gihe hari akaga kihutirwa, hamagara serivisi z'ubutabazi zo hafi cyangwa ucunga inzu yawe ako kanya. RentUp ntitanga serivisi z'ubutabazi bwihutirwa."
+      },
+      "reportIssueButton": "Menyesha ikibazo",
+      "status": {
+        "cancelled": "Byahagaritswe",
+        "inProgress": "Birakorwa",
+        "resolved": "Byakemutse",
+        "scheduled": "Biteganyijwe",
+        "submitted": "Byoherejwe",
+        "underReview": "Birimo gusuzumwa",
+        "waitingForRenter": "Bitegereje ukodesha"
+      },
+      "subtitle": "Menyesha kandi ukurikirane ibibazo by'isana ku mazu ukodesha kuri RentUp.",
+      "tabs": {
+        "all": "Byose",
+        "open": "Bifunguye",
+        "resolved": "Byakemutse"
+      },
+      "timeOfDay": {
+        "afternoon": "Nyuma ya saa sita",
+        "evening": "Nimugoroba",
+        "morning": "Mu gitondo"
+      },
+      "urgency": {
+        "normal": "Bisanzwe",
+        "urgent": "Byihutirwa"
+      }
+    },
+    "messages": {
+      "backToFlatmatesAria": "Subira ku basangira inzu",
+      "camera": {
+        "captureAria": "Fata ifoto",
+        "closeAria": "Funga kamera",
+        "dialogAria": "Fata ifoto",
+        "permissionError": "Ntitwashoboye kugera kuri kamera yawe. Reba uburenganzira bwa kamera kuri porogaramu ushakishirizamo maze wongere ugerageze."
+      },
+      "composer": {
+        "attachAria": "Ometsaho",
+        "camera": "Kamera",
+        "document": "Inyandiko",
+        "photo": "Ifoto",
+        "placeholder": "Andika ubutumwa",
+        "sendAria": "Ohereza ubutumwa"
+      },
+      "contextActions": {
+        "continueSetup": "Komeza gutegura",
+        "viewApplication": "Reba icyifuzo",
+        "viewProfile": "Reba umwirondoro",
+        "viewProperty": "Reba inzu",
+        "viewRental": "Reba inzu ukodesha",
+        "viewRequest": "Reba ubusabe",
+        "viewViewing": "Reba gusura"
+      },
+      "sidebar": {
+        "documentPreview": "📄 {{name}}",
+        "emptyState": {
+          "clearSearch": "Siba ishakisha",
+          "noConversationsUnderFilter": "Nta biganiro biri muri {{filter}} kugeza ubu.",
+          "noMessagesBody": "Nta butumwa urabona. Nubona ubutumwa, buzagaragara hano.",
+          "noMessagesTitle": "Nta Butumwa",
+          "noReadBody": "Ubutumwa wafunguye buzagaragara hano.",
+          "noReadTitle": "Nta Butumwa Bwasomwe",
+          "noResultsBody": "Gerageza irindi zina cyangwa indi nzu, cyangwa usibe ishakisha.",
+          "noResultsTitle": "Nta byabonetse kuri \"{{query}}\"",
+          "noUnreadBody": "Wabonye byose. Ubutumwa bushya buzagaragara hano.",
+          "noUnreadTitle": "Nta Butumwa Butarasomwa"
+        },
+        "filters": {
+          "clearFilter": "Siba igishungura",
+          "flatmateMatches": "Abo Muhuye Gusangira Inzu",
+          "listingEnquiries": "Ibibazo ku Matangazo",
+          "more": "Ibindi...",
+          "myRental": "Inzu Nkodesha",
+          "propertySearch": "Gushakisha Amazu"
+        },
+        "noMessagesYet": "Nta butumwa kugeza ubu",
+        "photoPreview": "📷 Ifoto",
+        "resizeAria": "Hindura ingano y'urutonde rw'ibiganiro",
+        "searchAriaLabel": "Shakisha mu butumwa",
+        "searchPlaceholder": "Shakisha",
+        "tabs": {
+          "all": "Byose",
+          "read": "Bwasomwe",
+          "unread": "Butarasomwa"
+        }
+      },
+      "thread": {
+        "backAria": "Subira ku biganiro",
+        "callAria": "Hamagara {{name}}",
+        "closeSearchAria": "Funga ishakisha",
+        "moreOptionsAria": "Andi mahitamo",
+        "noResultsBody": "Nta butumwa buhuye na \"{{query}}\" muri iki kiganiro.",
+        "noResultsTitle": "Nta butumwa bwabonetse",
+        "searchAria": "Shakisha mu kiganiro",
+        "searchPlaceholder": "Shakisha mu kiganiro na {{name}}",
+        "selectConversationBody": "Hitamo ikiganiro ku rutonde kugira ngo urebe ubutumwa.",
+        "selectConversationTitle": "Hitamo ikiganiro"
+      },
+      "time": {
+        "daysAgo": "Hashize iminsi {{count}}",
+        "justNow": "Nonaha"
+      },
+      "verifiedAria": "Byemejwe"
+    },
+    "notificationsPage": {
+      "subtitle": "Amakuru ku byifuzo byawe, gusura, amazu ukodesha no kwishyura.",
+      "timeDaysAgo": "Hashize iminsi {{count}}",
+      "timeHoursAgo": "Hashize amasaha {{count}}",
+      "timeJustNow": "Nonaha",
+      "timeMinutesAgo": "Hashize iminota {{count}}"
+    },
+    "rentalDetail": {
+      "activity": {
+        "items": {
+          "agreementAdded": {
+            "date": "15 Kan",
+            "description": "Amasezerano y'ubukode yongeweho"
+          },
+          "applicationApproved": {
+            "date": "10 Kan",
+            "description": "Icyifuzo cyemejwe"
+          },
+          "depositReceived": {
+            "date": "12 Kan",
+            "description": "Ingwate yashyizweho ko yakiriwe"
+          },
+          "viewingCompleted": {
+            "date": "8 Kan",
+            "description": "Gusura byarangiye"
+          }
+        }
+      },
+      "documents": {
+        "closePreviewAria": "Funga igaragaza ry'inyandiko",
+        "depositReceipt": "Inyemezabwishyu y'ingwate",
+        "depositReceiptDescription": "Icyemezo cy'uko ingwate y'iyi nzu ukodesha yakiriwe.",
+        "documentStatusLabel": "Uko inyandiko ihagaze",
+        "managedByLabel": "Icungwa na",
+        "monthlyRentLabel": "Ubukode bwa buri kwezi",
+        "moveInReport": "Raporo yo kwinjira mu nzu",
+        "moveInReportDescription": "Inyandiko igaragaza uko inzu yari imeze, ibikoresho byayo n'ibipimo bya mubazi igihe winjiraga.",
+        "paymentReceipts": "Inyemezabwishyu",
+        "paymentReceiptsDescription": "Incamake y'ubukode bwishyuwe kuri iyi nzu.",
+        "previewLabel": "Igaragaza ry'inyandiko",
+        "propertyManagerLabel": "Ucunga inzu",
+        "propertyRepresentativeLabel": "Uhagarariye inzu",
+        "rentalAgreement": "Amasezerano y'ubukode",
+        "rentalIdLabel": "Nimero y'ubukode",
+        "rentalLabel": "Inzu ukodesha",
+        "rentalPeriodLabel": "Igihe cy'ubukode",
+        "rentalTerms": "Amabwiriza y'ubukode",
+        "rentalTermsBody": "Ubukode bwishyurwa buri kwezi mu gihe cy'ubukode kigaragara haruguru. Ukodesha yemera kwita ku nzu no kumenyekanisha vuba ibibazo bikeneye isana.",
+        "renterSignatureLabel": "Umukono w'ukodesha",
+        "statusAvailable": "Irahari",
+        "statusLabel": "Uko bihagaze",
+        "statusPending": "Bitegerejwe",
+        "statusSigned": "Yashyizweho umukono",
+        "view": "Reba",
+        "viewAriaLabel": "Reba {{name}}"
+      },
+      "endingSoon": {
+        "currentAgreementEnds": "Amasezerano ariho arangira",
+        "description": "Amasezerano yawe ya {{title}} arangira ku wa {{end}}. Saba kuyavugurura maze uguhagarariye azemeze amatariki mashya, ubukode n'amabwiriza y'amasezerano.",
+        "enabledAfterRenewal": "Bizakora nyuma yo kwemeza ivugururwa",
+        "eyebrow": "Ubukode bugiye kurangira",
+        "renewalRequested": "Ivugururwa ryasabwe",
+        "requestRenewal": "Saba kuvugurura",
+        "septemberPaymentLabel": "Kwishyura kwa Nzeri",
+        "title": "Vugurura amasezerano yawe y'ubukode"
+      },
+      "maintenance": {
+        "exampleIssue": "Robine yo mu gikoni iva · Birakorwa",
+        "historyAvailable": "Amateka y'isana arahari",
+        "noOpenRequests": "Nta busabe bufunguye",
+        "oneOpenRequest": "Ubusabe 1 bufunguye",
+        "reportIssue": "Menyesha ikibazo",
+        "viewMaintenance": "Reba isana"
+      },
+      "messageManager": "Andikira ucunga inzu",
+      "moveIn": {
+        "checklist": {
+          "agreementReviewed": "Amasezerano y'ubukode yasuzumwe",
+          "depositPaid": "Ingwate yishyuwe",
+          "firstRentPaid": "Ubukode bwa mbere bwishyuwe",
+          "inspectionPending": "Igenzura ryo kwinjira riracyategerejwe",
+          "keysPending": "Imfunguzo ziracyategerejwe"
+        },
+        "contactInstructions": "Vugisha {{manager}} ubone amabwiriza yo kwinjira mu nzu.",
+        "dateLabel": "Itariki yo kwimukira:"
+      },
+      "overview": {
+        "deposit": "Ingwate",
+        "monthlyRent": "Ubukode bwa Buri Kwezi",
+        "nextPayment": "Ubwishyu Bukurikira",
+        "occupants": "Abayibamo",
+        "rentalEnd": "Ubukode Burangira",
+        "rentalStart": "Ubukode Butangira"
+      },
+      "payments": {
+        "makePayment": "Ishyura",
+        "nextDue": "Ubwishyu bukurikira: {{date}}",
+        "noPaymentDue": "Nta bwishyu busabwa nyuma y'uko amasezerano ariho arangira. Gahunda nshya izagaragara nibyemezwa ko avugururwa.",
+        "viewAll": "Reba ubwishyu bwose"
+      },
+      "pendingRenewal": "Ivugururwa ritegerejwe",
+      "property": {
+        "bathroomsCount": " · ubwogero {{count}}",
+        "bedroomsCount": "Ibyumba {{count}} byo kuraramo",
+        "bedroomsPending": "Amakuru y'ibyumba ategerejwe",
+        "residentialHome": "Inzu yo guturamo",
+        "viewFullProperty": "Reba inzu yose"
+      },
+      "propertyOwnerFallback": "nyir'inzu",
+      "renewalToast": "Ubusabe bwo kuvugurura bwoherejwe kuri {{recipient}}.",
+      "rentPerMonth": "{{amount}} / ukwezi",
+      "sections": {
+        "documents": "Inyandiko",
+        "maintenance": "Isana",
+        "managedBy": "Icungwa na",
+        "moveIn": "Kwimukira",
+        "overview": "Incamake y'ubukode",
+        "payments": "Kwishyura",
+        "property": "Inzu",
+        "recentActivity": "Ibikorwa biheruka",
+        "timeline": "Uko ubukode bwagenze"
+      },
+      "statusBadge": {
+        "active": "Burakora",
+        "ended": "Bwarangiye",
+        "endingSoon": "Bugiye kurangira",
+        "upcoming": "Buteganyijwe"
+      },
+      "timeline": {
+        "steps": {
+          "activeRental": "Ubukode burakora",
+          "applicationApproved": "Icyifuzo cyemejwe",
+          "leaseEnd": "Amasezerano arangira",
+          "moveIn": "Kwimukira",
+          "rentalConfirmed": "Ubukode bwemejwe"
+        }
+      }
+    },
+    "rentalSetup": {
+      "agreement": {
+        "continueToPayments": "Komeza ujye kwishyura",
+        "documentTitle": "Amasezerano y'ubukode ya {{property}}",
+        "endDateToBeConfirmed": "Itariki irangiriraho izemezwa",
+        "keyTerms": "Amabwiriza y'ingenzi",
+        "readCheckbox": "Nasomye kandi nasuzumye amasezerano y'ubukode.",
+        "rows": {
+          "deposit": "Ingwate",
+          "monthlyRent": "Ubukode bwa buri kwezi",
+          "noticePeriod": "Igihe cyo kumenyesha mbere",
+          "rentDue": "Igihe cyo kwishyura ubukode",
+          "thirtyDays": "Iminsi 30"
+        },
+        "signButton": "Shyira umukono ku masezerano",
+        "signedLabel": "Amasezerano yashyizweho umukono · {{date}}",
+        "subtitle": "Suzuma neza amasezerano yawe y'ubukode mbere yo gushyiraho umukono.",
+        "understoodCheckbox": "Numvise amabwiriza n'inshingano z'ubukode.",
+        "viewFull": "Reba amasezerano yose"
+      },
+      "agreementDocument": {
+        "awaitingSignature": "Bitegereje umukono",
+        "fields": {
+          "propertyRepresentative": "Uhagarariye inzu",
+          "propertyRepresentativeSignature": "Uhagarariye inzu",
+          "rentalPeriod": "Igihe cy'ubukode",
+          "renter": "Ukodesha",
+          "renterSignature": "Umukono w'ukodesha"
+        },
+        "representativeSigned": "Byashyizweho umukono na {{manager}}",
+        "sections": {
+          "careOfProperty": "3. Kwita ku nzu",
+          "careOfPropertyBody": "Ukodesha yemera kubungabunga inzu mu buryo bukwiye no kumenyekanisha vuba ibibazo bikeneye isana.",
+          "notice": "4. Kumenyesha mbere",
+          "noticeBody": "Buri ruhande rugomba kumenyesha nibura iminsi 30 mbere, igihe amasezerano abyemera.",
+          "rentAndDeposit": "2. Ubukode n'ingwate",
+          "rentAndDepositBody": "Ubukode bwa {{rent}} bwishyurwa ku wa {{dueDay}}. Ingwate ya {{deposit}} yishyurwa mbere yo kwimukira mu nzu.",
+          "rentalTerm": "1. Igihe cy'ubukode",
+          "rentalTermOpenEnd": "Ubukode butangira ku wa {{start}}. Itariki burangiriraho izemezwa.",
+          "rentalTermWithEnd": "Ubukode butangira ku wa {{start}} bukarangira ku wa {{end}}."
+        },
+        "title": "Amasezerano y'Ubukode bw'Inzu yo Guturamo",
+        "uploadedBy": "Byashyizweho na {{manager}}"
+      },
+      "complete": {
+        "description": "Ubukode bwawe bwa {{property}} bwemejwe. Itariki yo kwimukira ni {{startDate}}.",
+        "goToMyRentals": "Jya ku mazu nkodesha",
+        "imageAlt": "Amasezerano y'ubukode yarangiye",
+        "title": "Ubukode Bwawe Buriteguye"
+      },
+      "dateUnavailable": "Itariki ntiboneka",
+      "declineInvitation": "Wanga ubutumire",
+      "declined": {
+        "textWithProperty": "Wahisemo kudakomeza gutegura ubukode bwa {{property}}.",
+        "title": "Ubutumire bwanzwe",
+        "viewApplication": "Reba icyifuzo"
+      },
+      "details": {
+        "continueToAgreement": "Komeza ujye ku masezerano",
+        "questionLink": "Hari ikintu kidasa neza",
+        "reviewedCheckbox": "Nasuzumye ibisobanuro by'ubukode biri haruguru.",
+        "rows": {
+          "managedBy": "Icungwa na",
+          "monthly": "Buri kwezi",
+          "monthlyRent": "Ubukode bwa Buri Kwezi",
+          "paymentFrequency": "Inshuro zo Kwishyura",
+          "property": "Inzu",
+          "rentDue": "Igihe cyo Kwishyura Ubukode",
+          "rentalEnd": "Ubukode Burangira",
+          "rentalStart": "Ubukode Butangira",
+          "securityDeposit": "Ingwate"
+        },
+        "subtitle": "Suzuma amabwiriza yatanzwe n'uhagarariye inzu wemejwe."
+      },
+      "invitedBy": "Watumiwe na ",
+      "messageManager": "Andikira ucunga inzu",
+      "modal": {
+        "confirmMockPayment": "Emeza ubwishyu bw'igerageza",
+        "confirmSign": "Emeza kandi ushyireho umukono",
+        "declineTitle": "Kwanga ubu butumire bwo gukodesha?",
+        "paymentBody": "Ubwishyu bwa {{amount}} burimo ingwate yawe n'ubukode bw'ukwezi kwa mbere.",
+        "paymentTitle": "Ishyura Ingwate n'Ukwezi kwa Mbere",
+        "questionBody": "Vugisha uhagarariye inzu mbere yo gukomeza niba ubukode, amatariki, ingwate cyangwa amabwiriza bitari byo.",
+        "questionTitle": "Hari icyo wibaza kuri ibi bisobanuro by'ubukode?",
+        "receiptBody": "{{amount}} · Ingwate n'ubukode bw'ukwezi kwa mbere · {{reference}}",
+        "receiptTitle": "Inyemezabwishyu",
+        "signTitle": "Shyira Umukono ku Masezerano y'Ubukode",
+        "typeYourName": "Andika amazina yawe yombi kugira ngo wemeze umukono wawe."
+      },
+      "moveIn": {
+        "checklist": {
+          "keysPending": "Imfunguzo ziracyategerejwe",
+          "moveInInspectionPending": "Igenzura ryo kwinjira riracyategerejwe",
+          "rentalAgreementSigned": "Amasezerano y'ubukode yashyizweho umukono",
+          "rentalDetailsConfirmed": "Ibisobanuro by'ubukode byemejwe",
+          "requiredPaymentCompleted": "Ubwishyu busabwa bwarangiye"
+        },
+        "completeSetup": "Soza itegurwa",
+        "instructions": "Amabwiriza",
+        "instructionsList": {
+          "bringId": "Zana indangamuntu.",
+          "completeInspection": "Kora igenzura mbere yo kwakira imfunguzo.",
+          "meetManager": "Hurira na {{manager}} ku nzu."
+        },
+        "keyHandoverTime": "Ku nzu · saa 10:00 za mu gitondo",
+        "notStarted": "Ntibiratangira",
+        "rows": {
+          "contact": "Uwo kuvugisha",
+          "keyHandover": "Gutanga Imfunguzo",
+          "moveInDate": "Itariki yo Kwimukira",
+          "moveInInspection": "Igenzura ryo Kwinjira"
+        },
+        "title": "Ibisobanuro byo Kwimukira"
+      },
+      "notReady": {
+        "backToApplications": "Subira ku byifuzo",
+        "description": "Icyifuzo cyawe cyemejwe, ariko ucunga inzu ntarohereza ibijyanye no gutegura ubukode bwawe. Uzagaruke vuba.",
+        "title": "Gutegura ubukode ntibiraboneka"
+      },
+      "payments": {
+        "continueToMoveIn": "Komeza ujye ku kwimukira",
+        "payButton": "Ishyura ingwate n'ukwezi kwa mbere",
+        "reference": "Inomero {{reference}}",
+        "rows": {
+          "firstMonthsRent": "Ubukode bw'Ukwezi kwa Mbere",
+          "totalDueNow": "Igiteranyo Cyishyurwa Ubu"
+        },
+        "status": {
+          "paid": "Byishyuwe",
+          "pending": "Bitegerejwe"
+        },
+        "successful": "Kwishyura byagenze neza",
+        "title": "Ubwishyu Busabwa",
+        "viewReceipt": "Reba inyemezabwishyu"
+      },
+      "requirementsProgress": "Ibisabwa {{completed}} muri 4 byarangiye",
+      "statusBadge": {
+        "inProgress": "Itegurwa rirakomeje",
+        "readyForMoveIn": "Biteguye kwimukira"
+      },
+      "steps": {
+        "complete": "Byarangiye",
+        "moveIn": "Kwimukira",
+        "payments": "Kwishyura",
+        "rentalAgreement": "Amasezerano y'Ubukode",
+        "rentalDetails": "Ibisobanuro by'Ubukode"
+      },
+      "toBeConfirmed": "Bizemezwa",
+      "verifiedRoleLabel": "{{role}} wemejwe",
+      "viewProperty": "Reba inzu"
+    },
+    "rentalsList": {
+      "bathAbbrev": " · ubwogero {{count}}",
+      "bedAbbrev": " · ibyumba {{count}}",
+      "emptyState": {
+        "description": "Nibagutumira kurangiza amasezerano y'ubukode cyangwa gucunga ubukode binyuze kuri RentUp, inzu yawe izagaragara hano.",
+        "findHome": "Shaka inzu",
+        "pastDescription": "Amazu wakodesheje kuri RentUp azagaragara hano igihe ubukode burangiye.",
+        "pastTitle": "Nta Mazu Wakodesheje Mbere",
+        "title": "Nta Mazu Ukodesha Kugeza Ubu",
+        "viewApplications": "Reba ibyifuzo"
+      },
+      "noMatch": {
+        "description": "Gerageza irindi zina ry'inzu cyangwa ikindi cyiciro cy'ubukode.",
+        "title": "Nta mazu ukodesha ahuye"
+      },
+      "pendingRenewal": "Ivugururwa ritegerejwe",
+      "periodTo": "kugeza {{end}}",
+      "searchByPropertyAria": "Shakisha ukoresheje izina ry'inzu",
+      "sharedRentalFallback": {
+        "nextPaymentSetupPaid": "Itegurwa ryishyuwe · ubukode bukurikira bwishyurwa nyuma yo kwimukira",
+        "propertyRepresentative": "Uhagarariye inzu yawe"
+      },
+      "statusBadge": {
+        "active": "Burakora",
+        "ended": "Bwarangiye",
+        "endingSoon": "Bugiye kurangira",
+        "upcoming": "Buteganyijwe"
+      },
+      "statusFilterAria": "Shungura ukurikije uko ubukode buhagaze",
+      "statusOptions": {
+        "active": "Burakora",
+        "all": "Uko bihagaze kose",
+        "ended": "Bwarangiye",
+        "endingSoon": "Bugiye kurangira",
+        "upcoming": "Buteganyijwe"
+      },
+      "subtitle": "Cunga amazu ukodesha ubu kandi urebe amateka y'ubukode bwawe.",
+      "table": {
+        "managedBy": "Icungwa na",
+        "monthlyRent": "Ubukode bwa buri kwezi",
+        "nextPayment": "Ubwishyu bukurikira",
+        "property": "Inzu",
+        "rentalPeriod": "Igihe cy'ubukode",
+        "status": "Uko bihagaze"
+      },
+      "tabs": {
+        "current": "Ubu",
+        "past": "Byashize"
+      },
+      "viewMoreInfo": "Reba andi makuru"
+    },
+    "saved": {
+      "alreadyFavourited": "Iyi nzu isanzwe iri mu zo ukunda",
+      "countOne": "Inzu 1 ukunda",
+      "countOther": "Amazu {{count}} ukunda",
+      "emptyState": {
+        "action": "Reba Amazu",
+        "description": "Kanda umutima ku nzu ukunda maze izagaragara hano kugira ngo uyigereranye byoroshye.",
+        "imageAlt": "Nta mazu ukunda",
+        "title": "Nturabika inzu ukunda"
+      },
+      "heading": "Amazu Ukunda",
+      "sortLabel": "Tondeka:",
+      "sortOptions": {
+        "newest": "Ibishya mbere",
+        "oldest": "Ibya kera mbere"
+      },
+      "subtitle": "Bika hamwe amazu atanga icyizere, wongere urebe ibisobanuro byayo, kandi ukureho atakikubereye."
+    },
+    "savedSearches": {
+      "card": {
+        "alertStatus": {
+          "daily": "Kumenyeshwa buri munsi",
+          "instant": "Kumenyeshwa ako kanya",
+          "paused": "Kumenyeshwa byahagaritswe",
+          "weekly": "Kumenyeshwa buri cyumweru"
+        },
+        "deleteSearch": "Siba ishakisha",
+        "editCriteria": "Hindura ibigenderwaho",
+        "mapTitle": "Ikarita ya {{location}}",
+        "matchesOne": "Inzu 1 ihuye",
+        "matchesOther": "Amazu {{count}} ahuye",
+        "newBadge": "{{count}} mashya",
+        "noMatches": "Nta mazu ahuye",
+        "pauseAlertsAria": "Hagarika kumenyeshwa",
+        "renameAria": "Hindura izina rya {{name}}",
+        "resumeAlertsAria": "Subukura kumenyeshwa",
+        "seeResults": "Reba ibyavuyemo"
+      },
+      "createRequest": "Tanga icyifuzo cy'inzu",
+      "dialog": {
+        "cancel": "Hagarika",
+        "deleteConfirmText": "rizakurwa mu mashakisha yabitswe kandi ntuzongera kumenyeshwa ibirijyanye.",
+        "deleteTitle": "Gusiba ishakisha ryabitswe?",
+        "editTitle": "Hindura ishakisha",
+        "homeTypeLabel": "Ubwoko bw'inzu",
+        "renameTitle": "Hindura izina ry'ishakisha ryabitswe",
+        "save": "Bika",
+        "saveChanges": "Bika impinduka",
+        "searchNameLabel": "Izina ry'ishakisha"
+      },
+      "emptyRequests": {
+        "title": "Nta byifuzo by'inzu uratanga"
+      },
+      "emptySearches": {
+        "action": "Ishakisha Rishya",
+        "description": "Bika aho ukunda, amafaranga uteganya n'ibyo ushaka mu nzu kugira ngo ubigarukeho byoroshye kandi ubone amazu mashya ahuye na byo.",
+        "title": "Bika ishakisha maze RentUp ikomeze igushakire"
+      },
+      "mapAttribution": "© Abagize uruhare muri OpenStreetMap",
+      "myRequestsHeading": "Ibyifuzo Byanjye",
+      "newSearch": "Ishakisha Rishya",
+      "request": {
+        "bedOne": "Icyumba 1",
+        "bedOther": "Ibyumba {{count}}",
+        "delete": "Siba",
+        "moveIn": "Kwimukira {{date}}",
+        "pendingBadge": "Bitegerejwe",
+        "priorityAlertLabel": "Kumenyeshwa mbere",
+        "priorityAlertSent": "Kumenyeshwa mbere byoherejwe",
+        "submitted": "Byoherejwe {{date}}",
+        "titleTemplate": "{{type}} i {{city}}"
+      },
+      "requestsSubtitle": "Tubwire icyo ukeneye maze abafatanyabikorwa b'amazu bemejwe bakubwire amahitamo abereye.",
+      "searchesSubtitle": "Kurikirana amashakisha akureba kandi umenyeshwe igihe amazu mashya ahuye n'ibyo ukunda."
+    },
+    "visits": {
+      "allStatuses": "Uko bihagaze kose",
+      "card": {
+        "actions": {
+          "acceptNewTime": "Emera igihe gishya",
+          "applyNow": "Saba ubu",
+          "cancelRequest": "Hagarika ubusabe",
+          "cancelViewing": "Hagarika gusura",
+          "changeRequestedTime": "Hindura igihe wasabye",
+          "getDirections": "Erekwa inzira",
+          "message": "Ubutumwa",
+          "notInterested": "Ntabishaka",
+          "requestAnotherTime": "Saba ikindi gihe",
+          "reschedule": "Imura igihe",
+          "suggestAnotherTime": "Tanga ikindi gihe",
+          "viewDetails": "Reba ibisobanuro",
+          "viewListing": "Reba itangazo"
+        },
+        "awaitingConfirmationNotice": "Uhagarariye inzu ntaremeza uku gusura.",
+        "newTimeSuggestedLabel": "Hasabwe ikindi gihe",
+        "verified": "Byemejwe"
+      },
+      "dialog": {
+        "cancel": "Hagarika",
+        "cancelNotice": "Uhagarariye inzu azamenyeshwa ko utakibashije kuza gusura.",
+        "cancelTitle": "Guhagarika uku gusura?",
+        "cancelledIllustrationAlt": "Ishusho ya gahunda yahagaritswe",
+        "closeCancelDialogAria": "Funga idirishya ryo guhagarika gusura",
+        "closeRescheduleDialogAria": "Funga idirishya ryo kwimura igihe",
+        "currentSlot": "Igihe kiriho: {{date}} · {{time}}",
+        "detailsTitle": "Ibisobanuro byo Gusura",
+        "markNotInterested": "Shyiraho ko utabishaka",
+        "noReason": "Nta mpamvu",
+        "notInterestedDescription": "Ibi bifasha gutunganya amateka yawe yo gusura. Gutanga impamvu si itegeko.",
+        "notInterestedTitle": "Gushyiraho ko utabishaka?",
+        "notesLabel": "Ibyitonderwa",
+        "reasons": {
+          "foundAnotherProperty": "Nabonye indi nzu",
+          "other": "Ibindi",
+          "propertyCondition": "Uko inzu imeze",
+          "sizeLayout": "Ingano/imiterere",
+          "tooExpensive": "Irahenze cyane"
+        },
+        "requestNewTime": "Saba ikindi gihe",
+        "rescheduleNotice": "Uhagarariye inzu azakenera kwemeza igihe gishya.",
+        "rescheduleTitle": "Hitamo indi tariki n'isaha",
+        "saveNote": "Bika icyitonderwa",
+        "scheduleIllustrationAlt": "Ishusho ya kalendari n'isaha",
+        "viewFullListing": "Reba itangazo ryose",
+        "viewingSectionTitle": "Gusura"
+      },
+      "emptyState": {
+        "past": {
+          "action": "Shaka inzu",
+          "description": "Amazu wasuye azagaragara hano.",
+          "title": "Nta mateka yo gusura arahari"
+        },
+        "pending": {
+          "description": "Ubusabe bwo gusura butegereje kwemezwa buzagaragara hano.",
+          "title": "Nta busabe bwo gusura butegereje"
+        },
+        "upcoming": {
+          "action": "Reba amatangazo",
+          "description": "Wabonye inzu ukunda? Saba gusura kugira ngo uyirebe imbonankubone.",
+          "title": "Nta gusura biteganyijwe"
+        }
+      },
+      "heading": "Gusura Amazu",
+      "noMatching": {
+        "clearFilters": "Siba ibyashyizweho",
+        "description": "Gerageza irindi zina ry'inzu cyangwa ikindi cyiciro cyo gusura.",
+        "title": "Nta gusura guhuye"
+      },
+      "roles": {
+        "agent": "Ajenti",
+        "propertyManager": "Ucunga inzu",
+        "verifiedAgent": "Ajenti wemejwe"
+      },
+      "searchByPropertyName": "Shakisha ukoresheje izina ry'inzu",
+      "status": {
+        "awaitingConfirmation": "Bitegereje kwemezwa",
+        "cancelled": "Byahagaritswe",
+        "completed": "Byarangiye",
+        "confirmed": "Byemejwe",
+        "newTimeSuggested": "Hasabwe ikindi gihe",
+        "notInterested": "Ntabishaka",
+        "rescheduleRequested": "Hasabwe kwimura",
+        "viewingUnavailable": "Gusura ntibishoboka"
+      },
+      "statusFilterAria": "Shungura ukurikije uko gusura guhagaze",
+      "subtitle": "Cunga gahunda zawe zo gusura amazu kandi ukurikirane amazu wamaze gusura.",
+      "tabs": {
+        "past": "Byashize",
+        "pending": "Bitegerejwe",
+        "upcoming": "Biteganyijwe"
+      }
+    }
+  },
+  "notifications": {
+    "titles": {
+      "applicationUpdated": "Icyifuzo cyawe cyavuguruwe",
+      "rentalSetupSent": "Amasezerano y'ubukode yawe yiteguye gusuzumwa",
+      "viewingUpdated": "Gusura kwawe kwavuguruwe",
+      "paymentCollection": "Wasabwe kwishyura ubukode",
+      "paymentDue": "Igihe cyo kwishyura ubukode kiri hafi",
+      "paymentFailed": "Kwishyura kwawe ntikwakunze",
+      "paymentOverdue": "Ubukode bwawe bwarengeje igihe",
+      "planUpgraded": "Ifatabuguzi ryawe ryishyurwa ryatangiye",
+      "planEnded": "Ifatabuguzi ryawe ryishyurwa ryarangiye",
+      "maintenanceUpdated": "Icyifuzo cyawe cyo gusana cyavuguruwe"
+    },
+    "newStatus": "Uko bihagaze ubu: {{status}}.",
+    "actionRequired": "Hari icyo usabwa gukora",
+    "actions": {
+      "viewApplication": "Reba icyifuzo",
+      "viewApplications": "Reba ibyifuzo",
+      "viewViewings": "Reba gusura",
+      "viewPayments": "Reba kwishyura",
+      "viewRequest": "Reba ubusabe",
+      "viewPlan": "Reba ifatabuguzi"
     }
   }
 }

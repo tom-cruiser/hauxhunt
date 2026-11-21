@@ -147,7 +147,7 @@
   "exploreCategories": {
     "title": "Explore by Category",
     "defaultCountLabel": "properties available",
-    "exploreAria": "Explore {{count}}+ {{countLabel}} in {{title}}",
+    "exploreAria": "Explore {{count}} {{countLabel}} in {{title}}",
     "categories": {
       "beachFront": "Beach Front Apartments",
       "apartments": "Apartments",
@@ -156,14 +156,18 @@
       "villas": "Villas",
       "flatmates": "Find a flatmate",
       "flatmatesCountLabel": "people and shared homes"
-    }
+    },
+    "comingSoon": "Coming soon",
+    "defaultCountLabelOne": "property available"
   },
   "trendingLocations": {
     "title": "Trending Locations",
     "subtitle": "Explore homes where renters are looking now, across Rwanda, Nigeria, and Kenya.",
     "exploreMore": "Explore more",
-    "exploreAria": "Explore {{count}}+ houses in {{name}}, {{country}}",
-    "housesSuffix": "houses"
+    "exploreAria": "Explore {{count}} houses in {{name}}, {{country}}",
+    "housesSuffix": "houses",
+    "housesSuffixOne": "house",
+    "exploreAriaOne": "Explore 1 house in {{name}}, {{country}}"
   },
   "featuredListings": {
     "title": "Featured Listings",
@@ -377,17 +381,31 @@
       "favourites": {
         "title": "Your favourite homes",
         "subtitle": "Keep your strongest options close while you compare.",
-        "viewAll": "View favourite homes"
+        "viewAll": "View favourite homes",
+        "empty": "You haven't saved any homes yet. Tap the heart on a listing to keep it here."
       },
       "activity": {
         "visitsTitle": "Upcoming visits",
-        "visitsDescription": "Two property visits are scheduled this week.",
-        "visitsUpdate": "Tue, 11 Aug · 4:30 PM · Visit scheduled",
+        "visitsDescription": "Your next property visits.",
         "visitsAction": "View visits",
         "applicationsTitle": "Application updates",
         "applicationsDescription": "Stay on top of decisions and requested information.",
-        "applicationsUpdate": "Under review · Updated today",
-        "applicationsAction": "View applications"
+        "applicationsAction": "View applications",
+        "visitsCount": "{{count}} upcoming",
+        "visitsNone": "No upcoming visits",
+        "visitsNoneHint": "Request a viewing from any listing.",
+        "applicationsNone": "No applications yet",
+        "applicationsNoneHint": "Apply from a listing you like.",
+        "visitStatus": {
+          "awaiting_confirmation": "Awaiting confirmation",
+          "confirmed": "Confirmed",
+          "new_time_suggested": "New time suggested",
+          "reschedule_requested": "Reschedule requested",
+          "completed": "Completed",
+          "cancelled": "Cancelled",
+          "viewing_unavailable": "Viewing unavailable",
+          "not_interested": "Not interested"
+        }
       },
       "ctaRequest": {
         "title": "Still looking for the right home?",
@@ -762,6 +780,8 @@
         "applicant": "Applicant",
         "coApplicant": "Co-applicant",
         "employedFallback": "Employed",
+        "moveInFallback": "Not provided",
+        "leaseFallback": "Not provided",
         "incomeAndRentPayment": "Income & Rent Payment",
         "incomeRangeProvided": "Income range provided",
         "incomeSourceProvided": "Income source provided",
@@ -2032,6 +2052,30 @@
         "pending": "Pending",
         "upcoming": "Upcoming"
       }
+    }
+  },
+  "notifications": {
+    "titles": {
+      "applicationUpdated": "Your application was updated",
+      "rentalSetupSent": "Your rental setup is ready to review",
+      "viewingUpdated": "Your viewing was updated",
+      "paymentCollection": "Your rent payment was requested",
+      "paymentDue": "Your rent is due soon",
+      "paymentFailed": "Your payment did not go through",
+      "paymentOverdue": "Your rent is overdue",
+      "planUpgraded": "Your Paid plan is on",
+      "planEnded": "Your Paid plan has ended",
+      "maintenanceUpdated": "Your maintenance request was updated"
+    },
+    "newStatus": "New status: {{status}}.",
+    "actionRequired": "Action required",
+    "actions": {
+      "viewApplication": "View application",
+      "viewApplications": "View applications",
+      "viewViewings": "View viewings",
+      "viewPayments": "View payments",
+      "viewRequest": "View request",
+      "viewPlan": "View plan"
     }
   }
 }
