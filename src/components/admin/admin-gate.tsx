@@ -8,11 +8,30 @@ import { fetchMe, logout, type Me } from "@/lib/api/session";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  ["/admin", "Overview"],
-  ["/admin/listings", "Listings"],
-  ["/admin/revisions", "Revisions"],
-  ["/admin/verifications", "Verifications"],
-  ["/admin/authorizations", "Authorizations"],
+  [
+    "Review",
+    [
+      ["/admin", "Overview"],
+      ["/admin/listings", "Listings"],
+      ["/admin/revisions", "Revisions"],
+      ["/admin/verifications", "Verifications"],
+      ["/admin/authorizations", "Authorizations"],
+      ["/admin/reports", "Reports"],
+    ],
+  ],
+  [
+    "Manage",
+    [
+      ["/admin/users", "Users"],
+      ["/admin/records/payments", "Payments"],
+      ["/admin/records/payouts", "Payouts"],
+      ["/admin/records/subscriptions", "Subscriptions"],
+      ["/admin/records/rentals", "Rentals"],
+      ["/admin/records/applications", "Applications"],
+      ["/admin/records/maintenance", "Maintenance"],
+      ["/admin/records/audit", "Audit log"],
+    ],
+  ],
 ] as const;
 
 /**
@@ -67,21 +86,32 @@ export function AdminGate({ children }: { children: ReactNode }) {
           Sign out
         </button>
       </header>
-      <nav aria-label="Admin" className="mt-5 flex flex-wrap gap-2">
-        {NAV.map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === href ? "page" : undefined}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium",
-              pathname === href
-                ? "bg-black text-white"
-                : "text-carbon-600 border border-black/10 bg-white",
-            )}
-          >
-            {label}
-          </Link>
+      <nav aria-label="Admin" className="mt-5 space-y-2">
+        {NAV.map(([group, links]) => (
+          <div key={group} className="flex flex-wrap items-center gap-2">
+            <span className="text-carbon-400 w-16 text-xs">{group}</span>
+            {links.map(([href, label]) => {
+              const active =
+                href === "/admin"
+                  ? pathname === href
+                  : pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "rounded-full px-4 py-2 text-sm font-medium",
+                    active
+                      ? "bg-black text-white"
+                      : "text-carbon-600 border border-black/10 bg-white",
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
         ))}
       </nav>
       <main className="mt-6 pb-16">{children}</main>

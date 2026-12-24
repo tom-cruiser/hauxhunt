@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import {
+  listingDocuments,
+  listingDocumentUrl,
+  restoreListing,
+  takeDownListing,
   decideListing,
   type AdminListing,
   type ListingStatus,
@@ -10,6 +15,8 @@ import {
 import {
   Card,
   Decision,
+  DocumentButton,
+  errorText,
   Fields,
   formatDate,
   label,
@@ -26,9 +33,59 @@ const STATUSES: readonly ListingStatus[] = [
   "archived",
 ];
 
+const FILTERS = [...STATUSES, "taken_down"] as const;
+
+/** The proof the lister submitted. Approving without reading it is blind. */
+function AuthorityDocuments({ id }: { id: string }) {
+  const [documents, setDocuments] = useState<Awaited<
+    ReturnType<typeof listingDocuments>
+  > | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    listingDocuments(id)
+      .then(setDocuments)
+      .catch((reason: unknown) => setError(errorText(reason)));
+  }, [id]);
+
+  return (
+    <div className="mt-4">
+      <h3 className="text-carbon-900 text-sm font-medium">
+        Proof of authority
+      </h3>
+      {error ? (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      ) : !documents ? (
+        <p className="text-carbon-500 text-sm">Loading…</p>
+      ) : documents.length === 0 ? (
+        <p className="text-sm text-red-700">No document attached.</p>
+      ) : (
+        <ul className="mt-1 space-y-1">
+          {documents.map((document) => (
+            <li key={document.id} className="text-sm">
+              <span className="text-carbon-500">{label(document.kind)}: </span>
+              <DocumentButton
+                name={document.fileName}
+                getUrl={() => listingDocumentUrl(id, document.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function AdminListingsPage() {
-  const [status, setStatus] = useState<ListingStatus>("in_review");
-  const queue = useQueue<AdminListing>("/admin/listings", status);
+  const [status, setStatus] = useState<(typeof FILTERS)[number]>("in_review");
+  const takenDown = status === "taken_down";
+  const queue = useQueue<AdminListing>(
+    "/admin/listings",
+    takenDown ? undefined : (status as ListingStatus),
+    { blocked: takenDown ? "true" : undefined },
+  );
 
   return (
     <Queue
@@ -37,7 +94,7 @@ export default function AdminListingsPage() {
       empty={`No listings with status “${label(status)}”.`}
       filter={
         <StatusFilter
-          options={STATUSES}
+          options={FILTERS}
           value={status}
           onChange={(value) => {
             setStatus(value);
@@ -53,6 +110,21 @@ export default function AdminListingsPage() {
           </h2>
           <p className="text-carbon-500 text-sm">
             {listing.location} · {listing.country}
+          </p>
+          <p className="text-sm">
+            <Link
+              href={`/admin/users/${(listing.owner ?? listing.createdBy).id}`}
+              className="underline"
+            >
+              {(listing.owner ?? listing.createdBy).fullName}
+            </Link>
+            <span className="text-carbon-500">
+              {" "}
+              · {listing.owner ? "Owner" : "Listed for an owner"} ·
+              Verification:{" "}
+              {label((listing.owner ?? listing.createdBy).verificationStatus)}
+              {listing.streetAddress ? ` · ${listing.streetAddress}` : ""}
+            </span>
           </p>
           {listing.photos.length > 0 ? (
             <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -106,6 +178,12 @@ export default function AdminListingsPage() {
               ["Amenities", listing.amenities.map(label).join(", ")],
             ]}
           />
+          <AuthorityDocuments id={listing.id} />
+          {listing.blockedAt ? (
+            <p className="mt-3 text-sm text-red-700">
+              Taken down {formatDate(listing.blockedAt)}: {listing.blockReason}
+            </p>
+          ) : null}
           {listing.status === "in_review" ? (
             <Decision
               onDone={queue.reload}
@@ -119,6 +197,22 @@ export default function AdminListingsPage() {
                   needsNote: true,
                   run: (note) => decideListing(listing.id, false, note),
                 },
+              ]}
+            />
+          ) : listing.status !== "draft" ? (
+            <Decision
+              onDone={queue.reload}
+              actions={[
+                listing.blockedAt
+                  ? {
+                      name: "Restore",
+                      run: () => restoreListing(listing.id),
+                    }
+                  : {
+                      name: "Take down",
+                      needsNote: true,
+                      run: (note) => takeDownListing(listing.id, note),
+                    },
               ]}
             />
           ) : null}

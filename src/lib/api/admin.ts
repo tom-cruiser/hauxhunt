@@ -10,10 +10,21 @@ export type Paginated<T> = {
 export type ListingStatus =
   "draft" | "in_review" | "live" | "paused" | "archived";
 
+export type AdminPerson = {
+  id: string;
+  fullName: string;
+  verificationStatus: string;
+};
+
 export type AdminListing = {
   id: string;
   slug: string;
   ownerId: string | null;
+  owner: AdminPerson | null;
+  createdBy: AdminPerson;
+  streetAddress: string | null;
+  blockedAt: string | null;
+  blockReason: string | null;
   status: ListingStatus;
   title: string;
   description: string;
@@ -75,6 +86,9 @@ export type AuthorizationStatus =
 export type AdminAuthorization = {
   id: string;
   propertyId: string;
+  propertyTitle: string;
+  propertyCity: string;
+  professionalName: string;
   professionalId: string;
   professionalRole: string;
   ownerName: string;
@@ -151,3 +165,108 @@ export async function findListings(ids: string[]) {
   }
   return found;
 }
+
+export type AdminUser = {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  country: string;
+  role: string;
+  status: "active" | "suspended";
+  plan: "free" | "paid";
+  agencyName: string | null;
+  verificationStatus: string;
+  lastLoginAt: string | null;
+  createdAt: string;
+};
+
+type Named = { id: string; fullName: string };
+
+export type AdminUserRecord = AdminUser & {
+  listings: {
+    id: string;
+    title: string;
+    status: ListingStatus;
+    blockedAt: string | null;
+  }[];
+  team: {
+    name: string;
+    memberships: { role: string; status: string; professional: Named }[];
+  } | null;
+  memberships: {
+    role: string;
+    status: string;
+    team: { name: string; owner: Named };
+  }[];
+  rentals: {
+    id: string;
+    status: string;
+    monthlyRent: number;
+    currency: string;
+    property: { title: string };
+    renter: Named;
+  }[];
+  subscription: { status: string; currentPeriodEnd: string | null } | null;
+  reports: { id: string; reason: string; status: string; createdAt: string }[];
+  history: { id: string; action: string; at: string }[];
+};
+
+export type ReportStatus = "open" | "resolved" | "dismissed";
+
+export type AdminReportSummary = {
+  id: string;
+  reason: string;
+  status: ReportStatus;
+  resolution: string | null;
+  createdAt: string;
+  listing: { id: string; title: string };
+};
+
+export type AdminReportCase = {
+  details: string;
+  reportedBy: string;
+  otherReports: number;
+  listing: {
+    id: string;
+    title: string;
+    description: string;
+    status: ListingStatus;
+    blockedAt: string | null;
+    priceUsd: number;
+    location: string;
+    photos: { id: string; url: string }[];
+  };
+  account: AdminPerson & { role: string; status: string };
+};
+
+export const takeDownListing = (id: string, reason: string) =>
+  post(`/admin/listings/${id}/takedown`, { reason });
+
+export const restoreListing = (id: string) =>
+  post(`/admin/listings/${id}/restore`);
+
+export const userAction = (id: string, action: string, body?: unknown) =>
+  post(`/admin/users/${id}/${action}`, body);
+
+export const createAdmin = (body: {
+  fullName: string;
+  email: string;
+  phone: string;
+}) => post("/admin/admins", body);
+
+export const resolveReport = (
+  id: string,
+  outcome: "resolved" | "dismissed",
+  note: string,
+) => post(`/admin/reports/${id}/resolve`, { outcome, note });
+
+export const listingDocuments = (id: string) =>
+  api<{ data: { id: string; kind: string; fileName: string }[] }>(
+    `/admin/listings/${id}/authority-documents`,
+  ).then(({ data }) => data);
+
+export const listingDocumentUrl = (id: string, documentId: string) =>
+  api<{ url: string }>(
+    `/admin/listings/${id}/authority-documents/${documentId}/url`,
+  ).then(({ url }) => url);

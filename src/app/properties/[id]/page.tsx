@@ -27,6 +27,7 @@ import { PropertyGallery } from "@/components/properties/property-gallery";
 import { SavePropertyButton } from "@/components/properties/save-property-button";
 import { PropertyLocationMap } from "@/components/properties/property-location-map";
 import { HouseReviews } from "@/components/properties/house-reviews";
+import { ReportListing } from "@/components/properties/report-listing";
 import { CurrencyAmount } from "@/components/currency/currency-selector";
 import { RenterCatalogueTopBar } from "@/components/renter/renter-catalogue-top-bar";
 import { RequestViewingButton } from "@/components/renter/request-viewing-button";
@@ -397,6 +398,10 @@ export default async function PropertyPage({
                   <HouseReviews propertyId={property.id} />
                 </div>
               </section>
+
+              <div className="border-t border-black/10 py-6">
+                <ReportListing idOrSlug={id} />
+              </div>
             </div>
 
             <aside className="border-border-default sticky top-24 rounded-3xl border bg-white p-6 shadow-[0_24px_60px_rgba(0,0,0,0.09)] sm:p-7">

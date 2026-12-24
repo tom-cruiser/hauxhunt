@@ -8,6 +8,7 @@ import {
   type AdminListing,
   type AdminRevision,
 } from "@/lib/api/admin";
+import { ApiError } from "@/lib/api/client";
 import {
   Card,
   Decision,
@@ -36,6 +37,10 @@ export default function AdminRevisionsPage() {
   const queue = useQueue<AdminRevision>("/admin/revisions");
   const [listings, setListings] = useState<Record<string, AdminListing>>({});
   const [listingError, setListingError] = useState("");
+  const reloadIfReplaced = (error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) queue.reload();
+    throw error;
+  };
   const ids = queue.items.map((item) => item.listingId).join(",");
 
   useEffect(() => {
@@ -111,17 +116,24 @@ export default function AdminRevisionsPage() {
                 </tbody>
               </table>
             </div>
+            {/* A newer edit replaces this one and gets a new id, so reload. */}
             <Decision
               onDone={queue.reload}
               actions={[
                 {
                   name: "Approve",
-                  run: () => decideRevision(revision.id, true, ""),
+                  run: () =>
+                    decideRevision(revision.id, true, "").catch(
+                      reloadIfReplaced,
+                    ),
                 },
                 {
                   name: "Reject",
                   needsNote: true,
-                  run: (note) => decideRevision(revision.id, false, note),
+                  run: (note) =>
+                    decideRevision(revision.id, false, note).catch(
+                      reloadIfReplaced,
+                    ),
                 },
               ]}
             />

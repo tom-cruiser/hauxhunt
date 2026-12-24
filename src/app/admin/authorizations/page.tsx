@@ -60,8 +60,8 @@ export default function AdminAuthorizationsPage() {
             entries={[
               ["Owner phone", item.ownerPhone],
               ["Owner email", item.ownerEmail],
-              ["Property reference", item.propertyId],
-              ["Professional reference", item.professionalId],
+              ["Property", `${item.propertyTitle}, ${item.propertyCity}`],
+              ["Submitted by", item.professionalName],
               [
                 "Proof of authority",
                 <DocumentButton

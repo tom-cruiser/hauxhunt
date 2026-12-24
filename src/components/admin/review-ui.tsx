@@ -23,7 +23,11 @@ export const errorText = (error: unknown) =>
   error instanceof Error ? error.message : "Please try again.";
 
 /** One page of an admin queue. `reload` refetches it after a decision. */
-export function useQueue<T>(path: string, status?: string) {
+export function useQueue<T>(
+  path: string,
+  status?: string,
+  extra: Record<string, string | undefined> = {},
+) {
   const [page, setPage] = useState(1);
   const [version, setVersion] = useState(0);
   const [result, setResult] = useState<{
@@ -31,12 +35,18 @@ export function useQueue<T>(path: string, status?: string) {
     value?: Paginated<T>;
     error?: string;
   }>({ key: "" });
-  const key = `${path}|${status ?? ""}|${page}|${version}`;
+  const extraKey = JSON.stringify(extra);
+  const key = `${path}|${status ?? ""}|${extraKey}|${page}|${version}`;
 
   useEffect(() => {
     let cancelled = false;
     api<Paginated<T>>(path, {
-      query: { status, page, pageSize: PAGE_SIZE },
+      query: {
+        status,
+        page,
+        pageSize: PAGE_SIZE,
+        ...(JSON.parse(extraKey) as Record<string, string>),
+      },
     })
       .then((value) => {
         if (cancelled) return;
@@ -50,7 +60,7 @@ export function useQueue<T>(path: string, status?: string) {
     return () => {
       cancelled = true;
     };
-  }, [key, path, status, page]);
+  }, [key, path, status, extraKey, page]);
 
   const reload = useCallback(() => setVersion((value) => value + 1), []);
   const current = result.key === key;
@@ -249,10 +259,12 @@ export type Action = {
   name: string;
   /** Actions that turn something down must say why. */
   needsNote?: boolean;
+  noteLabel?: string;
+  maxLength?: number;
   run: (note: string) => Promise<unknown>;
 };
 
-/** Every decision takes a second click, because none of them can be undone here. */
+/** Every decision takes a second click, so nothing happens by a stray click. */
 export function Decision({
   actions,
   onDone,
@@ -287,11 +299,11 @@ export function Decision({
         <div className="space-y-3">
           {chosen.needsNote ? (
             <label className="block text-sm">
-              Reason, shown to the applicant
+              {chosen.noteLabel ?? "Reason, shown to the user"}
               <textarea
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
-                maxLength={1000}
+                maxLength={chosen.maxLength ?? 1000}
                 rows={3}
                 autoFocus
                 className="mt-1 w-full rounded-xl border border-black/15 p-3 text-sm"
