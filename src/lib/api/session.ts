@@ -37,7 +37,7 @@ const ROLE_KEY = "hauxhunt-authenticated-role";
 export function dashboardFor(role: Me["role"]) {
   if (role === "renter") return "/renter-dashboard";
   if (role === "owner") return "/owner-dashboard";
-  if (role === "admin") return "/";
+  if (role === "admin") return "/admin";
   return "/partner-dashboard";
 }
 

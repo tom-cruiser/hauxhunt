@@ -20,6 +20,7 @@ const DASHBOARDS: [prefix: string, roles: Me["role"][]][] = [
   ["/renter-dashboard", ["renter"]],
   ["/owner-dashboard", ["owner"]],
   ["/partner-dashboard", ["property_manager", "agent"]],
+  ["/admin", ["admin"]],
 ];
 
 /**
