@@ -30,6 +30,7 @@ const NAV = [
       ["/admin/records/applications", "Applications"],
       ["/admin/records/maintenance", "Maintenance"],
       ["/admin/records/audit", "Audit log"],
+      ["/admin/system", "System health"],
     ],
   ],
 ] as const;
